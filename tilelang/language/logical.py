@@ -20,6 +20,8 @@ def any_of(buffer: BufferLikeType) -> tirx.PrimExpr:
     """
     return_type: str = "bool"
     if isinstance(buffer, Buffer):
+        if not buffer.shape:
+            return BufferLoad(buffer, []) != 0
         elems = get_buffer_elems(buffer)
         return T.call_intrin(return_type, tirx.op.Op.get("tl.any_of"), T.access_ptr(buffer, "r"), elems)
     elif isinstance(buffer, BufferRegion):
@@ -59,6 +61,8 @@ def all_of(buffer: BufferLikeType) -> tirx.PrimExpr:
     """
     return_type: str = "bool"
     if isinstance(buffer, Buffer):
+        if not buffer.shape:
+            return BufferLoad(buffer, []) != 0
         elems = get_buffer_elems(buffer)
         return T.call_intrin(return_type, tirx.op.Op.get("tl.all_of"), T.access_ptr(buffer, "r"), elems)
     elif isinstance(buffer, BufferRegion):

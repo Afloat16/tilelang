@@ -211,6 +211,28 @@ def test_cpu_logical_single_element_inside_grid(target, execution_backend, op):
 
 @pytest.mark.parametrize("target,execution_backend", _TARGETS)
 @pytest.mark.parametrize("op", ["any_of", "all_of"])
+@pytest.mark.parametrize("scope", ["global", "local"])
+@pytest.mark.parametrize("dtype", ["bool", "int32", "float32"])
+def test_cpu_logical_scalar_buffer(target, execution_backend, op, scope, dtype):
+    @T.prim_func
+    def main(A: T.Tensor((), dtype), B: T.Tensor((1,), "bool")):
+        with T.Kernel(1):
+            if scope == "local":
+                buf = T.alloc_local((), dtype)
+                buf[()] = A[()]
+                B[0] = _emit_logical(op, buf)
+            else:
+                B[0] = _emit_logical(op, A)
+
+    kernel = _compile(main, target, execution_backend)
+    values = (0, 1, -2, float("nan")) if dtype == "float32" else (0, 1, -2)
+    for value in values:
+        a = torch.tensor(value, dtype=getattr(torch, dtype))
+        assert kernel(a).item() == _reference(a, op).item()
+
+
+@pytest.mark.parametrize("target,execution_backend", _TARGETS)
+@pytest.mark.parametrize("op", ["any_of", "all_of"])
 def test_cpu_logical_static_empty_buffer(target, execution_backend, op):
     @T.prim_func
     def main(A: T.Tensor((0,), "bool"), B: T.Tensor((1,), "bool")):
