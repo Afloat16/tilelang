@@ -23,14 +23,6 @@ def disk_compile(source, name):
     return compile(source, path, "exec")
 
 
-def _remove_leading_ident(source: str):
-    lines = source.splitlines()
-    if not lines:
-        return source
-    ident_size = len(lines[0]) - len(lines[0].lstrip())
-    return "\n".join([line[ident_size:] if len(line) >= ident_size else line for line in lines])
-
-
 def get_func_nonlocals(func):
     """A modified version of `inspect.getclosurevars`"""
 
@@ -62,9 +54,14 @@ def get_ast(func: Callable | CodeType):
     # tracebacks are clickable links regardless of the invocation cwd.
     filename = os.path.abspath(filename)
     source = inspect.getsource(func)
-    source = _remove_leading_ident(source)
-    source = "\n" * (start - 1) + source
-    tree = ast.parse(source, filename=filename)
+    if source[0].isspace():
+        # Parse nested functions without trimming the contents of multiline strings.
+        tree = ast.parse("if True:\n" + source, filename=filename)
+        tree.body = tree.body[0].body
+        ast.increment_lineno(tree, start - 2)
+    else:
+        tree = ast.parse(source, filename=filename)
+        ast.increment_lineno(tree, start - 1)
     return tree
 
 

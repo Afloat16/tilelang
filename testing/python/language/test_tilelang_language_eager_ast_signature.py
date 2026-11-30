@@ -32,6 +32,33 @@ def test_mutate_preserves_kwargs_parameter():
     assert ir_gen.gen(_TestBuilder())(key="value") == "value"
 
 
+def test_mutate_preserves_multiline_string_contents():
+    def source_text():
+        return r"""first line
+    four spaces
+        eight spaces
+unindented \n literal
+        """
+
+    ir_gen = mutate(source_text)
+    assert ir_gen.gen(_TestBuilder())() == source_text()
+
+
+def test_nested_function_ast_keeps_original_locations():
+    import inspect
+
+    from tilelang.language.eager.utils import get_ast
+
+    def sample():
+        return "value"
+
+    lines, start = inspect.getsourcelines(sample)
+    function = get_ast(sample).body[0]
+    assert function.lineno == start
+    assert function.col_offset == len(lines[0]) - len(lines[0].lstrip())
+    assert function.body[0].lineno == start + 1
+
+
 def test_macro_rebinds_closure_values():
     def make_macro(state, bias):
         @T.macro
