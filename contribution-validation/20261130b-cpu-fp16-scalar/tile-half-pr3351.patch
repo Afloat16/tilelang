@@ -1,0 +1,20 @@
+{
+  "patches": [
+    {
+      "filename": "testing/python/jit/test_tilelang_jit_uint64.py",
+      "patch": "@@ -36,5 +36,36 @@ def main(B: T.Tensor((1,), \"uint64\"), value: T.uint64):\n         assert b.item() == value\n \n \n+def _narrow_unsigned_scalar_kernel(dtype):\n+    \"\"\"One builder per dtype: an annotation cannot be a parametrized name.\"\"\"\n+\n+    @T.prim_func\n+    def main(B: T.Tensor((1,), \"int32\"), value: dtype):\n+        with T.Kernel(1, threads=1):\n+            B[0] = T.cast(value, \"int32\")\n+\n+    return main\n+\n+\n+@tilelang.testing.requires_cuda\n+@pytest.mark.parametrize(\"dtype\", [\"uint8\", \"uint16\", \"uint32\"])\n+@pytest.mark.parametrize(\"execution_backend\", [\"cython\", \"nvrtc\"])\n+def test_narrow_unsigned_scalar_parameter(dtype, execution_backend):\n+    \"\"\"The cython host marshalling table carried only `torch.uint64`.\n+\n+    Every narrower unsigned scalar was rejected at call time with\n+    `ValueError: Unsupported tensor dtype: torch.uint32`, even though the kernel\n+    compiled and its device signature was generated correctly.\n+    \"\"\"\n+    kernel = tilelang.compile(\n+        _narrow_unsigned_scalar_kernel(getattr(T, dtype)),\n+        target=\"cuda\",\n+        execution_backend=execution_backend,\n+    )\n+    b = torch.empty((1,), dtype=torch.int32, device=\"cuda\")\n+    kernel(b, 5)\n+    assert b.item() == 5\n+\n+\n if __name__ == \"__main__\":\n     tilelang.testing.main()"
+    },
+    {
+      "filename": "tilelang/jit/adapter/cython/cython_wrapper.pyx",
+      "patch": "@@ -253,6 +253,9 @@ cdef class CythonKernelWrapper:\n             torch.int16: ctypes.c_int16,\n             torch.int32: ctypes.c_int32,\n             torch.int64: ctypes.c_int64,\n+            torch.uint8: ctypes.c_uint8,\n+            torch.uint16: ctypes.c_uint16,\n+            torch.uint32: ctypes.c_uint32,\n             torch.uint64: ctypes.c_uint64,\n             torch.bool: ctypes.c_bool,\n         }"
+    },
+    {
+      "filename": "tilelang/jit/adapter/pto/cython_wrapper.pyx",
+      "patch": "@@ -380,6 +380,9 @@ cdef class PTOKernelWrapper:\n             torch.int16: ctypes.c_int16,\n             torch.int32: ctypes.c_int32,\n             torch.int64: ctypes.c_int64,\n+            torch.uint8: ctypes.c_uint8,\n+            torch.uint16: ctypes.c_uint16,\n+            torch.uint32: ctypes.c_uint32,\n             torch.uint64: ctypes.c_uint64,\n             torch.bool: ctypes.c_bool,\n         }"
+    }
+  ],
+  "url": "https://github.com/tile-ai/tilelang/pull/3351",
+  "title": "tile-ai/tilelang#3351 (patch)",
+  "display_url": "https://github.com/tile-ai/tilelang/pull/3351",
+  "display_title": "tile-ai/tilelang#3351 (patch)"
+}

@@ -1,0 +1,12 @@
+{
+  "patches": [
+    {
+      "filename": "testing/python/jit/test_tilelang_jit_cython.py",
+      "patch": "@@ -128,24 +128,5 @@ def main(\n     tilelang.testing.torch_assert_close(out, a + 9, atol=0, rtol=0)\n \n \n-@tilelang.testing.requires_cuda\n-def test_cython_bfloat16_scalar_parameter():\n-    \"\"\"A bfloat16 scalar parameter is marshalled through the Cython backend.\"\"\"\n-\n-    @tilelang.jit(execution_backend=\"cython\")\n-    def kernel():\n-        @T.prim_func\n-        def main(A: T.Tensor((128,), T.bfloat16), scalar: T.bfloat16, B: T.Tensor((128,), T.bfloat16)):\n-            with T.Kernel(1, threads=128):\n-                for i in T.Parallel(128):\n-                    B[i] = A[i] + scalar\n-\n-        return main\n-\n-    a = torch.arange(128, dtype=torch.float32).to(torch.bfloat16).cuda()\n-    out = kernel()(a, 1.5)\n-    tilelang.testing.torch_assert_close(out, a + 1.5, atol=0, rtol=0)\n-\n-\n if __name__ == \"__main__\":\n     tilelang.testing.main()"
+    }
+  ],
+  "url": "https://github.com/tile-ai/tilelang/pull/3443",
+  "title": "tile-ai/tilelang#3443 (patch)",
+  "display_url": "https://github.com/tile-ai/tilelang/pull/3443",
+  "display_title": "tile-ai/tilelang#3443 (patch)"
+}

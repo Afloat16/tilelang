@@ -1,0 +1,32 @@
+{
+  "patches": [
+    {
+      "filename": "3rdparty/tvm",
+      "patch": "@@ -1 +1 @@\n-Subproject commit 4211874e9e4b8770fd20ad0d98ab80afd1df5028\n+Subproject commit 3018f87cebff25805fdcd38316363caa79c906f2"
+    },
+    {
+      "filename": "src/transform/make_packed_api.cc",
+      "patch": "@@ -690,7 +690,7 @@ MakePackedAPI(PrimFunc func,\n           Array<tvm::tirx::StringImm>({tvm::tirx::StringImm(msg.str())})));\n       arg_value = f_load_arg_value(param.dtype(), packed_arg_index);\n     } else {\n-      ICHECK(dtype.is_float());\n+      ICHECK(dtype.is_float() || dtype.is_bfloat16());\n       std::ostringstream msg;\n       msg << \"kernel \" << name_hint << \" scalar \" << param->name_hint\n           << \" expected float\";"
+    },
+    {
+      "filename": "testing/python/jit/test_tilelang_jit_argument_binding.py",
+      "patch": "@@ -5,6 +5,7 @@\n \n import tilelang\n import tilelang.language as T\n+import tilelang.testing\n \n \n @tilelang.jit\n@@ -200,3 +201,26 @@ def test_eager_jit_var_keyword_compile_kwargs_are_flattened():\n     assert tensor_args == {\"A\": a, \"B\": b}\n     assert compile_kwargs == {\"block\": 64, \"opts\": {\"axis\": [1, 2]}}\n     assert \"metadata\" not in compile_kwargs\n+\n+\n+@tilelang.testing.requires_cuda\n+@pytest.mark.parametrize(\"execution_backend\", [\"cython\", \"tvm_ffi\", \"nvrtc\"])\n+def test_bfloat16_scalar_parameter(execution_backend):\n+    \"\"\"Scalar inputs are rounded to BF16 before device arithmetic.\"\"\"\n+\n+    @tilelang.jit(out_idx=[2], execution_backend=execution_backend)\n+    def kernel():\n+        @T.prim_func\n+        def main(A: T.Tensor((128,), T.bfloat16), scalar: T.bfloat16, B: T.Tensor((128,), T.bfloat16)):\n+            with T.Kernel(1, threads=128):\n+                for i in T.Parallel(128):\n+                    B[i] = A[i] + scalar\n+\n+        return main\n+\n+    a = torch.arange(128, dtype=torch.float32).to(torch.bfloat16).cuda()\n+    compiled = kernel()\n+    for scalar in (1.5, -1.1, 2, True):\n+        out = compiled(a, scalar)\n+        rounded = torch.tensor(scalar, dtype=torch.bfloat16).item()\n+        tilelang.testing.torch_assert_close(out, a + rounded, atol=0, rtol=0)"
+    },
+    {
+      "filename": "testing/python/jit/test_tilelang_jit_cython.py",
+      "patch": "@@ -128,24 +128,5 @@ def main(\n     tilelang.testing.torch_assert_close(out, a + 9, atol=0, rtol=0)\n \n \n-@tilelang.testing.requires_cuda\n-def test_cython_bfloat16_scalar_parameter():\n-    \"\"\"A bfloat16 scalar parameter is marshalled through the Cython backend.\"\"\"\n-\n-    @tilelang.jit(execution_backend=\"cython\")\n-    def kernel():\n-        @T.prim_func\n-        def main(A: T.Tensor((128,), T.bfloat16), scalar: T.bfloat16, B: T.Tensor((128,), T.bfloat16)):\n-            with T.Kernel(1, threads=128):\n-                for i in T.Parallel(128):\n-                    B[i] = A[i] + scalar\n-\n-        return main\n-\n-    a = torch.arange(128, dtype=torch.float32).to(torch.bfloat16).cuda()\n-    out = kernel()(a, 1.5)\n-    tilelang.testing.torch_assert_close(out, a + 1.5, atol=0, rtol=0)\n-\n-\n if __name__ == \"__main__\":\n     tilelang.testing.main()"
+    },
+    {
+      "filename": "tilelang/jit/adapter/cython/cython_wrapper.pyx",
+      "patch": "@@ -266,6 +266,11 @@ cdef class CythonKernelWrapper:\n                     call_args.append(ctypes.c_void_p(tensor))\n                 else:\n                     dtype = self.param_dtypes[i]\n+                    if dtype == torch.bfloat16:\n+                        # The by-value bfloat16_t argument carries BF16 bits.\n+                        bits = torch.tensor(tensor, dtype=dtype, device=\"cpu\").view(torch.uint16).item()\n+                        call_args.append(ctypes.c_uint16(bits))\n+                        continue\n                     if dtype not in dtype_to_ctype:\n                         raise ValueError(f\"Unsupported tensor dtype: {dtype}\")\n                     call_args.append(dtype_to_ctype[dtype](tensor))"
+    },
+    {
+      "filename": "tilelang/jit/adapter/nvrtc/adapter.py",
+      "patch": "@@ -305,6 +305,10 @@ def _wrap_forward_from_prebuild_lib(self, *ins: Any, stream: int | None = None):\n \n         # dynamic symbolics\n         args = list(param_values)\n+        for i, value in enumerate(param_values):\n+            if self.param_dtypes[i] == torch.bfloat16 and isinstance(value, (int, float, bool)):\n+                # CUDA's argument buffer stores the BF16 bit pattern.\n+                args[i] = torch.tensor(value, dtype=torch.bfloat16, device=\"cpu\").view(torch.uint16).item()\n         for symbol, (ref_id, _, _, _) in self.dynamic_symbolic_map.items():\n             if ref_id != 2:\n                 args.append(self._resolve_dynamic_symbolic_value(symbol, param_values))"
+    }
+  ],
+  "url": "https://github.com/tile-ai/tilelang/pull/3442",
+  "title": "tile-ai/tilelang#3442 (patch)",
+  "display_url": "https://github.com/tile-ai/tilelang/pull/3442",
+  "display_title": "tile-ai/tilelang#3442 (patch)"
+}

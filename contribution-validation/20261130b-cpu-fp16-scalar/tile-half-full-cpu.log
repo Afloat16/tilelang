@@ -1,0 +1,12 @@
+...............................ss....................................... [ 32%]
+.......................................................s.s.............. [ 64%]
+...s.s.................................................................. [ 97%]
+......                                                                   [100%]
+=============================== warnings summary ===============================
+testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+  /workspace/scratch/bca8d20cf45d/more_new/tilelang-half/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+216 passed, 6 skipped, 2 warnings in 128.66s (0:02:08)

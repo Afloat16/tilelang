@@ -1,0 +1,7 @@
+Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang-half/build
+2026-11-29 21:10:07  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `kernel` with `out_idx=[1]`
+2026-11-29 21:10:08  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `kernel`
+{"alpha": 1.5, "actual": [1.5, 3.0, -4.5, 0.75], "expected": [1.5, 3.0, -4.5, 0.75], "equal": true}
+{"alpha": -2.25, "actual": [-2.25, -4.5, 6.75, -1.125], "expected": [-2.25, -4.5, 6.75, -1.125], "equal": true}
+{"alpha": 0.5, "actual": [0.5, 1.0, -1.5, 0.25], "expected": [0.5, 1.0, -1.5, 0.25], "equal": true}
+{"adapter_cache_loads": 0, "output": "more_new/tile-half-cold.json"}

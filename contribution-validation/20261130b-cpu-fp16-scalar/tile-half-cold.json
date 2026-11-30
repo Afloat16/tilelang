@@ -1,0 +1,56 @@
+{
+  "source_sha256": "98c9038de93e9c0dfb8e2fd855a1f8722330e53d2a2ed4f7a8608d84e6c1ef75",
+  "adapter_cache_loads": 0,
+  "device_source": "// tilelang target: {\"kind\":\"c\",\"tag\":\"\",\"keys\":[\"cpu\"],\"host\":{\"kind\":\"c\",\"tag\":\"\",\"keys\":[\"cpu\"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern \"C\"\n#endif\nint32_t kernel_kernel(half* A, half* B, half alpha);\n#ifdef __cplusplus\nextern \"C\"\n#endif\nint32_t kernel_kernel(half* A, half* B, half alpha) {\n  for (int32_t i = 0; i < 4; ++i) {\n    B[i] = (A[i] * alpha);\n  }\n  return 0;\n}\n\n",
+  "host_source": "// tilelang target: {\"kind\":\"c\",\"tag\":\"\",\"keys\":[\"cpu\"],\"host\":{\"kind\":\"c\",\"tag\":\"\",\"keys\":[\"cpu\"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern \"C\"\n#endif\nint32_t kernel_kernel(half* A, half* B, half alpha);\n#ifdef __cplusplus\nextern \"C\"\n#endif\nint32_t kernel_kernel(half* A, half* B, half alpha) {\n  for (int32_t i = 0; i < 4; ++i) {\n    B[i] = (A[i] * alpha);\n  }\n  return 0;\n}\n\n\n#ifdef _WIN32\n#define TL_EXPORT __declspec(dllexport)\n#else\n#define TL_EXPORT\n#endif\n\n#define ERROR_BUF_SIZE 1024\nstatic char error_buf[ERROR_BUF_SIZE];\n\nextern \"C\" TL_EXPORT const char* get_last_error() {\n    return error_buf;\n}\n\nextern \"C\" TL_EXPORT int init() {\n    error_buf[0] = '\\0';\n    \n    return 0;\n}\n\n#ifdef __cplusplus\nextern \"C\"\n#endif\nint32_t call(half* A, half* B, float alpha) {\n  return kernel_kernel(A, B, half(alpha));\n}\n",
+  "cases": [
+    {
+      "alpha": 1.5,
+      "actual": [
+        1.5,
+        3.0,
+        -4.5,
+        0.75
+      ],
+      "expected": [
+        1.5,
+        3.0,
+        -4.5,
+        0.75
+      ],
+      "equal": true
+    },
+    {
+      "alpha": -2.25,
+      "actual": [
+        -2.25,
+        -4.5,
+        6.75,
+        -1.125
+      ],
+      "expected": [
+        -2.25,
+        -4.5,
+        6.75,
+        -1.125
+      ],
+      "equal": true
+    },
+    {
+      "alpha": 0.5,
+      "actual": [
+        0.5,
+        1.0,
+        -1.5,
+        0.25
+      ],
+      "expected": [
+        0.5,
+        1.0,
+        -1.5,
+        0.25
+      ],
+      "equal": true
+    }
+  ]
+}

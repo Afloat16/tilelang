@@ -1,0 +1,24 @@
+Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang/build
+2026-11-29 21:02:28  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `kernel` with `out_idx=[1]`
+2026-11-29 21:02:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `kernel`
+// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+#include <tl_templates/cpp/common.h>
+
+#ifdef __cplusplus
+extern "C"
+#endif
+int32_t kernel_kernel(half* A, half* B, half alpha);
+#ifdef __cplusplus
+extern "C"
+#endif
+int32_t kernel_kernel(half* A, half* B, half alpha) {
+  for (int32_t i = 0; i < 4; ++i) {
+    B[i] = (A[i] * alpha);
+  }
+  return 0;
+}
+
+
+{"alpha": 1.5, "actual": [0.0, 0.0, -0.0, 0.0], "expected": [1.5, 3.0, -4.5, 0.75], "equal": false}
+{"alpha": -2.25, "actual": [0.0, 0.0, -0.0, 0.0], "expected": [-2.25, -4.5, 6.75, -1.125], "equal": false}
+{"alpha": 0.5, "actual": [0.0, 0.0, -0.0, 0.0], "expected": [0.5, 1.0, -1.5, 0.25], "equal": false}

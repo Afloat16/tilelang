@@ -1,0 +1,110 @@
+{
+  "repository": "tile-ai/tilelang",
+  "base_sha": "20f39b93c48fd98b930fac68adfe2b2ccbebebe9",
+  "source_sha": "a644c9cee2550810280ec32bdb032f4af15c9bfa",
+  "latest_upstream_sha": "1413cb19791c79313a14b7cd0c016f1a28fc488e",
+  "latest_upstream_delta": "Only #3326, four Ascend files; CPU source and contribution rules unchanged.",
+  "author_prs_all_states": [
+    {
+      "number": 3856,
+      "title": "Distinguish missing prerequisites and crashes in host check summaries",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3856"
+    },
+    {
+      "number": 3828,
+      "title": "Reject invalid measurements before comparing performance runs",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3828"
+    },
+    {
+      "number": 3799,
+      "title": "[BugFix][Profiler] Support redirected streams during output suppression",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3799"
+    },
+    {
+      "number": 3798,
+      "title": "[BugFix][Profiler] Validate output counts and shapes in consistency checks",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3798"
+    },
+    {
+      "number": 3797,
+      "title": "[BugFix][Profiler] Reject missing kernel outputs during validation",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3797"
+    },
+    {
+      "number": 3718,
+      "title": "[BugFix][NVCC] Honor target architectures in Tensor Core detection",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3718"
+    },
+    {
+      "number": 3717,
+      "title": "[BugFix][Profiler] Resolve compound symbolic input shapes",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3717"
+    },
+    {
+      "number": 3716,
+      "title": "[BugFix][Autotuner] Canonicalize target dictionary cache keys",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3716"
+    },
+    {
+      "number": 3357,
+      "title": "[BugFix][Profiler] Use the current CUDA device when no device is specified",
+      "state": "closed",
+      "url": "https://github.com/tile-ai/tilelang/pull/3357"
+    }
+  ],
+  "fork_branches_checked": 38,
+  "fork_wrapper_variants": 3,
+  "fork_cpu_wrapper_variants": 2,
+  "cpu_wrapper_variant_difference": "Only the bool C type spelling differs (bool versus int8_t); neither variant converts by-value FP16 scalars.",
+  "upstream_commits_checked": 2234,
+  "related_prior_patches": [
+    {
+      "number": 3351,
+      "scope": "Adds uint8/uint16/uint32 ctypes mappings in Cython/PTO. Does not touch CPU FP16 scalar C ABI."
+    },
+    {
+      "number": 3442,
+      "scope": "BF16 raw-bit scalar marshalling and packed-API BF16 checks across CUDA adapters. Does not modify FP16 c_float marshalling or the CPU wrapper."
+    },
+    {
+      "number": 3443,
+      "scope": "Removes the unsupported BF16 regression from generic CUDA JIT tests. No CPU FP16 implementation."
+    },
+    {
+      "number": 3757,
+      "scope": "Dynamic stride and shared-symbol ABI alignment. Uses _lookup_type(param.dtype) for CPU scalar parameters, retaining half for FP16."
+    },
+    {
+      "number": 3638,
+      "scope": "Preserves dynamic-variable identity and derives launch values from host IR; retains original CPU half scalar type."
+    }
+  ],
+  "queries": [
+    "cython unsigned scalar",
+    "uint32 scalar",
+    "ctypes scalar",
+    "\"float16\" \"scalar\" \"cython\"",
+    "\"half\" \"ctypes\"",
+    "\"float16\" \"parameter\" \"CPU\"",
+    "\"half\" \"scalar\" \"marshal\"",
+    "\"CPU\" \"scalar\" \"half\"",
+    "\"float16\" \"ABI\""
+  ],
+  "history_scan": "git log --all -G 'is_fp16|call_value|half\\(' -- tilelang/jit/adapter/wrapper.py: no prior CPU scalar half conversion",
+  "scope": "CPU Cython wrapper numerical FP16 scalar ABI conversion, distinct from missing integer dtype mappings, BF16 CUDA transport, and symbolic shape/stride resolution.",
+  "capacity": {
+    "open_prs": 8,
+    "limit": 20,
+    "reserved_new_source_items_including_this": 4,
+    "total_with_reserved": 12
+  },
+  "duplicate_found": false
+}
