@@ -1,0 +1,674 @@
+﻿2026-11-30T04:13:19.8107319Z Current runner version: '2.338.2'
+2026-11-30T04:13:19.8133744Z ##[group]Runner Image Provisioner
+2026-11-30T04:13:19.8134779Z Hosted Compute Agent
+2026-11-30T04:13:19.8135440Z Version: 20261111.635
+2026-11-30T04:13:19.8136213Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T04:13:19.8137043Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T04:13:19.8137829Z Worker ID: {1f518f96-a8e2-4663-93f8-b92eb6f04ea4}
+2026-11-30T04:13:19.8138655Z Region: northcentralus
+2026-11-30T04:13:19.8139306Z Cloud: Azure
+2026-11-30T04:13:19.8140428Z ##[endgroup]
+2026-11-30T04:13:19.8142210Z ##[group]Operating System
+2026-11-30T04:13:19.8142991Z Ubuntu
+2026-11-30T04:13:19.8143636Z 24.04.5
+2026-11-30T04:13:19.8144248Z LTS
+2026-11-30T04:13:19.8144823Z ##[endgroup]
+2026-11-30T04:13:19.8145528Z ##[group]Runner Image
+2026-11-30T04:13:19.8146213Z Image: ubuntu-24.04
+2026-11-30T04:13:19.8146871Z Version: 20261122.23.1
+2026-11-30T04:13:19.8148228Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T04:13:19.8149910Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T04:13:19.8151253Z ##[endgroup]
+2026-11-30T04:13:19.8152507Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T04:13:19.8154863Z Contents: read
+2026-11-30T04:13:19.8155631Z Metadata: read
+2026-11-30T04:13:19.8156330Z ##[endgroup]
+2026-11-30T04:13:19.8158549Z Secret source: Actions
+2026-11-30T04:13:19.8159720Z Cache mode: write
+2026-11-30T04:13:19.8160886Z Prepare workflow directory
+2026-11-30T04:13:19.8740796Z Prepare all required actions
+2026-11-30T04:13:19.8813439Z Getting action download info
+2026-11-30T04:13:20.1311563Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T04:13:20.3222134Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T04:13:20.5005478Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T04:13:20.8223701Z Complete job name: native-cpu
+2026-11-30T04:13:20.9579309Z ##[group]Run actions/checkout@v4
+2026-11-30T04:13:20.9580857Z with:
+2026-11-30T04:13:20.9581652Z   ref: 876849b1008948f15cd1cdf6c67375c9a762d87c
+2026-11-30T04:13:20.9582553Z   fetch-depth: 3
+2026-11-30T04:13:20.9583291Z   repository: Afloat16/tilelang
+2026-11-30T04:13:20.9587834Z   token: ***
+2026-11-30T04:13:20.9588555Z   ssh-strict: true
+2026-11-30T04:13:20.9589286Z   ssh-user: git
+2026-11-30T04:13:20.9590022Z   persist-credentials: true
+2026-11-30T04:13:20.9590942Z   clean: true
+2026-11-30T04:13:20.9591675Z   sparse-checkout-cone-mode: true
+2026-11-30T04:13:20.9592496Z   fetch-tags: false
+2026-11-30T04:13:20.9593234Z   show-progress: true
+2026-11-30T04:13:20.9593971Z   lfs: false
+2026-11-30T04:13:20.9594658Z   submodules: false
+2026-11-30T04:13:20.9595391Z   set-safe-directory: true
+2026-11-30T04:13:20.9596200Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:13:20.9597286Z env:
+2026-11-30T04:13:20.9598014Z   OMP_NUM_THREADS: 1
+2026-11-30T04:13:20.9598746Z   MKL_NUM_THREADS: 1
+2026-11-30T04:13:20.9599529Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:13:20.9600420Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:13:20.9601230Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:13:20.9602064Z ##[endgroup]
+2026-11-30T04:13:21.3813472Z Syncing repository: Afloat16/tilelang
+2026-11-30T04:13:21.3816154Z ##[group]Getting Git version info
+2026-11-30T04:13:21.3817407Z Working directory is '/home/runner/work/tilelang/tilelang'
+2026-11-30T04:13:21.3820416Z [command]/usr/bin/git version
+2026-11-30T04:13:21.3928588Z git version 2.56.1
+2026-11-30T04:13:21.3953249Z ##[endgroup]
+2026-11-30T04:13:21.3971026Z Temporarily overriding HOME='/home/runner/work/_temp/1bbed0ea-c657-4a16-94ea-51be97b38a11' before making global git config changes
+2026-11-30T04:13:21.3975664Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:13:21.3979584Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang
+2026-11-30T04:13:21.4043579Z Deleting the contents of '/home/runner/work/tilelang/tilelang'
+2026-11-30T04:13:21.4048818Z ##[group]Initializing the repository
+2026-11-30T04:13:21.4054403Z [command]/usr/bin/git init /home/runner/work/tilelang/tilelang
+2026-11-30T04:13:21.4220339Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:13:21.4224251Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:13:21.4227336Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:13:21.4230710Z hint: call:
+2026-11-30T04:13:21.4232544Z hint:
+2026-11-30T04:13:21.4234989Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:13:21.4237589Z hint:
+2026-11-30T04:13:21.4240270Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:13:21.4244350Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:13:21.4248095Z hint:
+2026-11-30T04:13:21.4249906Z hint: 	git branch -m <name>
+2026-11-30T04:13:21.4252207Z hint:
+2026-11-30T04:13:21.4255045Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:13:21.4258815Z Initialized empty Git repository in /home/runner/work/tilelang/tilelang/.git/
+2026-11-30T04:13:21.4264881Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/tilelang
+2026-11-30T04:13:21.4333668Z ##[endgroup]
+2026-11-30T04:13:21.4336460Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:13:21.4338888Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:13:21.4376744Z ##[endgroup]
+2026-11-30T04:13:21.4379201Z ##[group]Setting up auth
+2026-11-30T04:13:21.4386155Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:13:21.4431059Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:13:21.4932050Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:13:21.4979851Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:13:21.5223202Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:13:21.5268471Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:13:21.5515518Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:13:21.5565217Z ##[endgroup]
+2026-11-30T04:13:21.5566893Z ##[group]Fetching the repository
+2026-11-30T04:13:21.5607915Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=3 origin 876849b1008948f15cd1cdf6c67375c9a762d87c
+2026-11-30T04:13:22.8499318Z From https://github.com/Afloat16/tilelang
+2026-11-30T04:13:22.8500479Z  * branch            876849b1008948f15cd1cdf6c67375c9a762d87c -> FETCH_HEAD
+2026-11-30T04:13:22.8504373Z ##[endgroup]
+2026-11-30T04:13:22.8505106Z ##[group]Determining the checkout info
+2026-11-30T04:13:22.8508065Z ##[endgroup]
+2026-11-30T04:13:22.8515009Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T04:13:22.8591246Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T04:13:22.8636219Z ##[group]Checking out the ref
+2026-11-30T04:13:22.8641314Z [command]/usr/bin/git checkout --progress --force 876849b1008948f15cd1cdf6c67375c9a762d87c
+2026-11-30T04:13:23.0838400Z Note: switching to '876849b1008948f15cd1cdf6c67375c9a762d87c'.
+2026-11-30T04:13:23.0838781Z 
+2026-11-30T04:13:23.0839014Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T04:13:23.0839811Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T04:13:23.0841280Z state without impacting any branches by switching back to a branch.
+2026-11-30T04:13:23.0841809Z 
+2026-11-30T04:13:23.0842199Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T04:13:23.0843000Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T04:13:23.0843438Z 
+2026-11-30T04:13:23.0843614Z   git switch -c <new-branch-name>
+2026-11-30T04:13:23.0843916Z 
+2026-11-30T04:13:23.0844082Z Or undo this operation with:
+2026-11-30T04:13:23.0844356Z 
+2026-11-30T04:13:23.0844500Z   git switch -
+2026-11-30T04:13:23.0844728Z 
+2026-11-30T04:13:23.0845122Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T04:13:23.0845651Z 
+2026-11-30T04:13:23.0846027Z HEAD is now at 876849b Improve row locality for large independent CPU FP32 GEMM tiles
+2026-11-30T04:13:23.0855791Z ##[endgroup]
+2026-11-30T04:13:23.0986367Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:13:23.0987138Z 876849b1008948f15cd1cdf6c67375c9a762d87c
+2026-11-30T04:13:23.1239355Z ##[group]Run actions/setup-python@v5
+2026-11-30T04:13:23.1239674Z with:
+2026-11-30T04:13:23.1239883Z   python-version: 3.12
+2026-11-30T04:13:23.1240439Z   check-latest: false
+2026-11-30T04:13:23.1242956Z   token: ***
+2026-11-30T04:13:23.1243182Z   update-environment: true
+2026-11-30T04:13:23.1243430Z   allow-prereleases: false
+2026-11-30T04:13:23.1243693Z   freethreaded: false
+2026-11-30T04:13:23.1243933Z env:
+2026-11-30T04:13:23.1244122Z   OMP_NUM_THREADS: 1
+2026-11-30T04:13:23.1244329Z   MKL_NUM_THREADS: 1
+2026-11-30T04:13:23.1244537Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:13:23.1244773Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:13:23.1245022Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:13:23.1245272Z ##[endgroup]
+2026-11-30T04:13:23.2639458Z ##[group]Installed versions
+2026-11-30T04:13:23.2764744Z (node:2339) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:13:23.2766381Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:13:23.2767151Z Successfully set up CPython (3.12.16)
+2026-11-30T04:13:23.2771037Z ##[endgroup]
+2026-11-30T04:13:23.2951585Z ##[group]Run test "$(git rev-parse HEAD)" = 876849b1008948f15cd1cdf6c67375c9a762d87c
+2026-11-30T04:13:23.2952266Z [36;1mtest "$(git rev-parse HEAD)" = 876849b1008948f15cd1cdf6c67375c9a762d87c[0m
+2026-11-30T04:13:23.2953034Z [36;1mgit diff --name-only 640fdcae3cd93620e5fcf98d36ee0ef7e17ae1f1 20f39b93c48fd98b930fac68adfe2b2ccbebebe9 > native-source-diff.txt[0m
+2026-11-30T04:13:23.2953678Z [36;1mpython - <<'PY'[0m
+2026-11-30T04:13:23.2953934Z [36;1mfrom pathlib import Path[0m
+2026-11-30T04:13:23.2954419Z [36;1massert Path('native-source-diff.txt').read_text().splitlines() == ['.github/workflows/dist.yml'][0m
+2026-11-30T04:13:23.2954896Z [36;1mPY[0m
+2026-11-30T04:13:23.2955170Z [36;1mgit submodule update --init --depth 1 3rdparty/tvm[0m
+2026-11-30T04:13:23.2955698Z [36;1mtest "$(git -C 3rdparty/tvm rev-parse HEAD)" = de131ae4dc0186e9046ff3619289212ee1556937[0m
+2026-11-30T04:13:23.3028288Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:13:23.3028743Z env:
+2026-11-30T04:13:23.3029141Z   OMP_NUM_THREADS: 1
+2026-11-30T04:13:23.3029550Z   MKL_NUM_THREADS: 1
+2026-11-30T04:13:23.3029906Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:13:23.3030530Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:13:23.3030934Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:13:23.3031475Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:23.3032216Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:13:23.3032940Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:23.3033592Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:23.3034237Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:23.3034907Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:13:23.3035782Z ##[endgroup]
+2026-11-30T04:13:23.4126744Z Submodule '3rdparty/tvm' (https://github.com/TileLang/tvm) registered for path '3rdparty/tvm'
+2026-11-30T04:13:23.4152102Z Cloning into '/home/runner/work/tilelang/tilelang/3rdparty/tvm'...
+2026-11-30T04:13:25.8051423Z Submodule path '3rdparty/tvm': checked out 'de131ae4dc0186e9046ff3619289212ee1556937'
+2026-11-30T04:13:25.8122588Z ##[group]Run python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+2026-11-30T04:13:25.8123374Z [36;1mpython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0[0m
+2026-11-30T04:13:25.8124258Z [36;1mpython -m pip install apache-tvm-ffi==0.1.12 z3-solver==4.15.4.0 cython==3.3.2 numpy==2.5.5 ml-dtypes==0.7.0 psutil==7.2.2 tqdm==4.70.1 pytest==9.2.0 cloudpickle pre-commit==4.5.1[0m
+2026-11-30T04:13:25.8125450Z [36;1mcurl -fL --retry 3 https://github.com/tile-ai/tilelang/releases/download/v0.1.16/tilelang-0.1.16-cp39-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl -o /tmp/tile-native.whl[0m
+2026-11-30T04:13:25.8126214Z [36;1mpython - <<'PY'[0m
+2026-11-30T04:13:25.8126441Z [36;1mimport hashlib[0m
+2026-11-30T04:13:25.8126680Z [36;1mfrom pathlib import Path[0m
+2026-11-30T04:13:25.8126943Z [36;1mfrom zipfile import ZipFile[0m
+2026-11-30T04:13:25.8127230Z [36;1mwheel = Path('/tmp/tile-native.whl')[0m
+2026-11-30T04:13:25.8127858Z [36;1massert hashlib.sha256(wheel.read_bytes()).hexdigest() == '26c190bbe2a65fd5702644e9ee18864ae1cef155f3333209f893b43e032895a5'[0m
+2026-11-30T04:13:25.8128494Z [36;1mdestination = Path('build/lib')[0m
+2026-11-30T04:13:25.8128776Z [36;1mdestination.mkdir(parents=True)[0m
+2026-11-30T04:13:25.8129043Z [36;1mPath('build/tvm').mkdir()[0m
+2026-11-30T04:13:25.8129307Z [36;1mwith ZipFile(wheel) as archive:[0m
+2026-11-30T04:13:25.8129784Z [36;1m    names = [name for name in archive.namelist() if name.startswith('tilelang/lib/') and '.so' in name][0m
+2026-11-30T04:13:25.8130509Z [36;1m    assert len(names) == 13, names[0m
+2026-11-30T04:13:25.8130794Z [36;1m    for name in names:[0m
+2026-11-30T04:13:25.8131054Z [36;1m        data = archive.read(name)[0m
+2026-11-30T04:13:25.8131380Z [36;1m        (destination / Path(name).name).write_bytes(data)[0m
+2026-11-30T04:13:25.8131806Z [36;1m        print(Path(name).name, hashlib.sha256(data).hexdigest())[0m
+2026-11-30T04:13:25.8132157Z [36;1mPY[0m
+2026-11-30T04:13:25.8132494Z [36;1mpython -c 'import tilelang; print(tilelang.__file__, tilelang.__version__)'[0m
+2026-11-30T04:13:25.8175195Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:13:25.8175440Z env:
+2026-11-30T04:13:25.8175627Z   OMP_NUM_THREADS: 1
+2026-11-30T04:13:25.8175845Z   MKL_NUM_THREADS: 1
+2026-11-30T04:13:25.8176058Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:13:25.8176283Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:13:25.8176515Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:13:25.8176830Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:25.8177264Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:13:25.8177695Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:25.8178078Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:25.8178454Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:13:25.8178843Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:13:25.8179162Z ##[endgroup]
+2026-11-30T04:13:27.0872278Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-11-30T04:13:27.2345683Z Collecting torch==2.6.0
+2026-11-30T04:13:27.2965834Z   Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl.metadata (26 kB)
+2026-11-30T04:13:27.3366544Z Collecting filelock (from torch==2.6.0)
+2026-11-30T04:13:27.3839064Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-11-30T04:13:27.4036141Z Collecting typing-extensions>=4.10.0 (from torch==2.6.0)
+2026-11-30T04:13:27.4069042Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-30T04:13:27.4331424Z Collecting networkx (from torch==2.6.0)
+2026-11-30T04:13:27.4363723Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-11-30T04:13:27.4509244Z Collecting jinja2 (from torch==2.6.0)
+2026-11-30T04:13:27.4558301Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-30T04:13:27.4944794Z Collecting fsspec (from torch==2.6.0)
+2026-11-30T04:13:27.4978695Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-11-30T04:13:27.5201989Z Collecting setuptools (from torch==2.6.0)
+2026-11-30T04:13:27.5253533Z   Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-30T04:13:27.5495387Z Collecting sympy==1.13.1 (from torch==2.6.0)
+2026-11-30T04:13:27.5528431Z   Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+2026-11-30T04:13:27.5706500Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0)
+2026-11-30T04:13:27.5741455Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-11-30T04:13:27.6014421Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0)
+2026-11-30T04:13:27.6050539Z   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-30T04:13:27.6224873Z Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl (178.6 MB)
+2026-11-30T04:13:28.5558849Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 178.6/178.6 MB 193.4 MB/s  0:00:00
+2026-11-30T04:13:28.5593769Z Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+2026-11-30T04:13:28.5916779Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 324.5 MB/s  0:00:00
+2026-11-30T04:13:28.5949500Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-11-30T04:13:28.6001511Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 96.5 MB/s  0:00:00
+2026-11-30T04:13:28.6035683Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-30T04:13:28.6091012Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-11-30T04:13:28.6148468Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-11-30T04:13:28.6222732Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-30T04:13:28.6301418Z Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-11-30T04:13:28.6357251Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-11-30T04:13:28.6449647Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 280.9 MB/s  0:00:00
+2026-11-30T04:13:28.6503851Z Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+2026-11-30T04:13:28.6592278Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 162.5 MB/s  0:00:00
+2026-11-30T04:13:29.0458023Z Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-11-30T04:13:47.1379505Z 
+2026-11-30T04:13:47.1397741Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.13.1 torch-2.6.0+cpu typing-extensions-4.16.0
+2026-11-30T04:13:48.2963589Z Collecting apache-tvm-ffi==0.1.12
+2026-11-30T04:13:48.3457566Z   Downloading apache_tvm_ffi-0.1.12-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+2026-11-30T04:13:48.3765208Z Collecting z3-solver==4.15.4.0
+2026-11-30T04:13:48.3798962Z   Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (602 bytes)
+2026-11-30T04:13:48.9204873Z Collecting cython==3.3.2
+2026-11-30T04:13:48.9239321Z   Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.0 kB)
+2026-11-30T04:13:49.1197057Z Collecting numpy==2.5.5
+2026-11-30T04:13:49.1235509Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-11-30T04:13:49.1517651Z Collecting ml-dtypes==0.7.0
+2026-11-30T04:13:49.1554359Z   Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-11-30T04:13:49.2222216Z Collecting psutil==7.2.2
+2026-11-30T04:13:49.2406846Z   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+2026-11-30T04:13:49.2688133Z Collecting tqdm==4.70.1
+2026-11-30T04:13:49.2722185Z   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+2026-11-30T04:13:49.3048321Z Collecting pytest==9.2.0
+2026-11-30T04:13:49.3082470Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-30T04:13:49.3245740Z Collecting cloudpickle
+2026-11-30T04:13:49.3278451Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-11-30T04:13:49.3528338Z Collecting pre-commit==4.5.1
+2026-11-30T04:13:49.3574758Z   Downloading pre_commit-4.5.1-py2.py3-none-any.whl.metadata (1.2 kB)
+2026-11-30T04:13:49.3616574Z Requirement already satisfied: typing-extensions>=4.5 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from apache-tvm-ffi==0.1.12) (4.16.0)
+2026-11-30T04:13:49.3736139Z Collecting iniconfig>=2 (from pytest==9.2.0)
+2026-11-30T04:13:49.3780258Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-30T04:13:49.3923865Z Collecting packaging>=24 (from pytest==9.2.0)
+2026-11-30T04:13:49.3957748Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T04:13:49.4083210Z Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+2026-11-30T04:13:49.4114027Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-30T04:13:49.4316241Z Collecting pygments>=2.15 (from pytest==9.2.0)
+2026-11-30T04:13:49.4346101Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-30T04:13:49.4464565Z Collecting cfgv>=2.0.0 (from pre-commit==4.5.1)
+2026-11-30T04:13:49.4493977Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+2026-11-30T04:13:49.4815936Z Collecting identify>=1.0.0 (from pre-commit==4.5.1)
+2026-11-30T04:13:49.4852754Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+2026-11-30T04:13:49.4992107Z Collecting nodeenv>=0.11.1 (from pre-commit==4.5.1)
+2026-11-30T04:13:49.5025087Z   Downloading nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+2026-11-30T04:13:49.5442514Z Collecting pyyaml>=5.1 (from pre-commit==4.5.1)
+2026-11-30T04:13:49.5476646Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-11-30T04:13:49.5911962Z Collecting virtualenv>=20.10.0 (from pre-commit==4.5.1)
+2026-11-30T04:13:49.5947297Z   Downloading virtualenv-21.15.14-py3-none-any.whl.metadata (4.1 kB)
+2026-11-30T04:13:49.6273708Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit==4.5.1)
+2026-11-30T04:13:49.6305321Z   Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+2026-11-30T04:13:49.6347487Z Requirement already satisfied: filelock<5,>=3.24.2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from virtualenv>=20.10.0->pre-commit==4.5.1) (4.2.4)
+2026-11-30T04:13:49.6528940Z Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit==4.5.1)
+2026-11-30T04:13:49.6559576Z   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+2026-11-30T04:13:49.6701898Z Collecting python-discovery>=1.6.1 (from virtualenv>=20.10.0->pre-commit==4.5.1)
+2026-11-30T04:13:49.6732091Z   Downloading python_discovery-1.9.8-py3-none-any.whl.metadata (4.2 kB)
+2026-11-30T04:13:49.6843885Z Downloading apache_tvm_ffi-0.1.12-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.7 MB)
+2026-11-30T04:13:49.7199255Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 87.7 MB/s  0:00:00
+2026-11-30T04:13:49.7233233Z Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (29.3 MB)
+2026-11-30T04:13:49.8608313Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.3/29.3 MB 216.8 MB/s  0:00:00
+2026-11-30T04:13:49.8649409Z Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+2026-11-30T04:13:49.8772170Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 328.8 MB/s  0:00:00
+2026-11-30T04:13:49.8804994Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-11-30T04:13:49.9347086Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 301.1 MB/s  0:00:00
+2026-11-30T04:13:49.9387236Z Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (463 kB)
+2026-11-30T04:13:49.9453410Z Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+2026-11-30T04:13:49.9507240Z Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-11-30T04:13:49.9560839Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-11-30T04:13:49.9621842Z Downloading pre_commit-4.5.1-py2.py3-none-any.whl (226 kB)
+2026-11-30T04:13:49.9675226Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-30T04:13:49.9724596Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-11-30T04:13:49.9773725Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+2026-11-30T04:13:49.9823369Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+2026-11-30T04:13:49.9874889Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-30T04:13:49.9925926Z Downloading nodeenv-1.12.0-py3-none-any.whl (39 kB)
+2026-11-30T04:13:49.9978635Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-30T04:13:50.0036466Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-30T04:13:50.0105338Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 214.9 MB/s  0:00:00
+2026-11-30T04:13:50.0140452Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-11-30T04:13:50.0194039Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 178.6 MB/s  0:00:00
+2026-11-30T04:13:50.0231875Z Downloading virtualenv-21.15.14-py3-none-any.whl (5.8 MB)
+2026-11-30T04:13:50.0432557Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.8/5.8 MB 313.7 MB/s  0:00:00
+2026-11-30T04:13:50.0469012Z Downloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+2026-11-30T04:13:50.0531199Z Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+2026-11-30T04:13:50.0593508Z Downloading python_discovery-1.9.8-py3-none-any.whl (99 kB)
+2026-11-30T04:13:50.2537340Z Installing collected packages: z3-solver, distlib, tqdm, pyyaml, python-discovery, pygments, psutil, pluggy, platformdirs, packaging, numpy, nodeenv, iniconfig, identify, cython, cloudpickle, cfgv, apache-tvm-ffi, virtualenv, pytest, ml-dtypes, pre-commit
+2026-11-30T04:13:55.4397490Z 
+2026-11-30T04:13:55.4429692Z Successfully installed apache-tvm-ffi-0.1.12 cfgv-3.5.0 cloudpickle-3.1.3 cython-3.3.2 distlib-0.4.4 identify-2.6.20 iniconfig-2.3.1 ml-dtypes-0.7.0 nodeenv-1.12.0 numpy-2.5.5 packaging-26.4 platformdirs-4.14.9 pluggy-1.7.0 pre-commit-4.5.1 psutil-7.2.2 pygments-2.21.0 pytest-9.2.0 python-discovery-1.9.8 pyyaml-6.0.4 tqdm-4.70.1 virtualenv-21.15.14 z3-solver-4.15.4.0
+2026-11-30T04:13:55.5467699Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-11-30T04:13:55.5468641Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-11-30T04:13:55.5469439Z 
+2026-11-30T04:13:55.7319052Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-30T04:13:55.7319850Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-11-30T04:13:56.1426455Z 
+2026-11-30T04:13:56.1427302Z 100 49.2M  100 49.2M    0     0  82.5M      0 --:--:-- --:--:-- --:--:-- 82.5M
+2026-11-30T04:13:56.8263284Z libstub_ascendcl.so e619d32388ea7f19393a53dfddc7516f6a2614212cd422bf0c269afa7942e9bc
+2026-11-30T04:13:56.8264088Z libstub_cuda.so 0612e2ecb7ebd1f0dd9c16b972771339bcb1bfe95c0f9ad540da406faad0c439
+2026-11-30T04:13:56.8264859Z libstub_cudart.so f0a4c44814a0a23c16f63e97e95e046da67e3ebff2919dc575ac4872e94268a5
+2026-11-30T04:13:56.8265576Z libstub_hip.so 6acbdc525041f6cc8b83f324460d0fabd3f87d6c0ea8817b30c7820ce80c97b3
+2026-11-30T04:13:56.8266264Z libstub_hiprtc.so 589e01795af49cf26558496d5b2690b73708d9a9955eb36ef4baa10f2be6ffc4
+2026-11-30T04:13:56.8267258Z libstub_nvrtc.so 96ef6ff4e2507e21e43e77eeb939c0912f5e149c56cae08d0603a53c1cb19cf1
+2026-11-30T04:13:56.8267952Z libtilelang.so b7fcf98f8e5f8dbee39dd55e2e452a6ce1adc87895d143d871e0d255b26e26ac
+2026-11-30T04:13:56.8268650Z libtvm_compiler.so 67c86dee06f85410c10ccf2f02f97cdfc85c5b17c5023ff8b509433b09d8d24c
+2026-11-30T04:13:56.8269521Z libtvm_runtime.so cc8587a4329755632cd602f2bcc299cdd279379229cf8f38f97ed4da6c2f8aa9
+2026-11-30T04:13:56.8270700Z tilelang_ascend_npu_exchange.abi3.so 4a8a32a1b2bd021a6f6ccdd31a7c427cdf17124ad016afdb6ccc84d2808b914c
+2026-11-30T04:13:56.8271591Z tilelang_cython_wrapper.abi3.so 52226eccd7a007dfd9aa567c2aee9488c99e46ebff685676df2fda4da74ed7a5
+2026-11-30T04:13:56.8272478Z tilelang_deepgemm_heuristics.abi3.so 1ab2dac7e54dbdafb798c4c68d9dab5fd6a39330ceeb6f206c535008163b35a2
+2026-11-30T04:13:56.8273329Z tilelang_pto_wrapper.abi3.so 386ede95ec23facef047a7280f773e32e5a6f230e1ce716e1c2869d291b3d41f
+2026-11-30T04:13:56.9109753Z Loading tilelang libs from dev root: /home/runner/work/tilelang/tilelang/build
+2026-11-30T04:13:56.9128517Z CUTLASS is not installed or found in the expected path
+2026-11-30T04:14:20.7531860Z /home/runner/work/tilelang/tilelang/tilelang/__init__.py 0.1.16+git876849b1
+2026-11-30T04:14:21.0657379Z ##[group]Run actions/checkout@v4
+2026-11-30T04:14:21.0657667Z with:
+2026-11-30T04:14:21.0676297Z   ref: 4288cc17d9b5bf1cb4c94dfa50c1bc2defe0cdf5
+2026-11-30T04:14:21.0676692Z   path: validation-harness
+2026-11-30T04:14:21.0677042Z   sparse-checkout: contribution-validation/20261130b-gemm-harness
+2026-11-30T04:14:21.0677438Z   sparse-checkout-cone-mode: false
+2026-11-30T04:14:21.0677715Z   repository: Afloat16/tilelang
+2026-11-30T04:14:21.0680424Z   token: ***
+2026-11-30T04:14:21.0680709Z   ssh-strict: true
+2026-11-30T04:14:21.0680926Z   ssh-user: git
+2026-11-30T04:14:21.0681136Z   persist-credentials: true
+2026-11-30T04:14:21.0681369Z   clean: true
+2026-11-30T04:14:21.0681559Z   fetch-depth: 1
+2026-11-30T04:14:21.0681757Z   fetch-tags: false
+2026-11-30T04:14:21.0681985Z   show-progress: true
+2026-11-30T04:14:21.0682192Z   lfs: false
+2026-11-30T04:14:21.0682374Z   submodules: false
+2026-11-30T04:14:21.0682587Z   set-safe-directory: true
+2026-11-30T04:14:21.0682874Z   allow-unsafe-pr-checkout: false
+2026-11-30T04:14:21.0683121Z env:
+2026-11-30T04:14:21.0683305Z   OMP_NUM_THREADS: 1
+2026-11-30T04:14:21.0683508Z   MKL_NUM_THREADS: 1
+2026-11-30T04:14:21.0683712Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:14:21.0683937Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:14:21.0684174Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:14:21.0684487Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:21.0684922Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:14:21.0685346Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:21.0685749Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:21.0686131Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:21.0686525Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:14:21.0686843Z ##[endgroup]
+2026-11-30T04:14:21.1570004Z Syncing repository: Afloat16/tilelang
+2026-11-30T04:14:21.1577390Z ##[group]Getting Git version info
+2026-11-30T04:14:21.1578501Z Working directory is '/home/runner/work/tilelang/tilelang/validation-harness'
+2026-11-30T04:14:21.1604550Z [command]/usr/bin/git version
+2026-11-30T04:14:21.1650574Z git version 2.56.1
+2026-11-30T04:14:21.1673050Z ##[endgroup]
+2026-11-30T04:14:21.1687971Z Temporarily overriding HOME='/home/runner/work/_temp/4a273dd2-9cf1-4090-89a3-6ef72b1ff01a' before making global git config changes
+2026-11-30T04:14:21.1689738Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:14:21.1694383Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang/validation-harness
+2026-11-30T04:14:21.1729898Z ##[group]Initializing the repository
+2026-11-30T04:14:21.1734389Z [command]/usr/bin/git init /home/runner/work/tilelang/tilelang/validation-harness
+2026-11-30T04:14:21.1777955Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T04:14:21.1780409Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T04:14:21.1781601Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T04:14:21.1782545Z hint: call:
+2026-11-30T04:14:21.1783042Z hint:
+2026-11-30T04:14:21.1783637Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T04:14:21.1784346Z hint:
+2026-11-30T04:14:21.1785021Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T04:14:21.1786057Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T04:14:21.1786891Z hint:
+2026-11-30T04:14:21.1787439Z hint: 	git branch -m <name>
+2026-11-30T04:14:21.1788003Z hint:
+2026-11-30T04:14:21.1788742Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T04:14:21.1789982Z Initialized empty Git repository in /home/runner/work/tilelang/tilelang/validation-harness/.git/
+2026-11-30T04:14:21.1794396Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/tilelang
+2026-11-30T04:14:21.1828290Z ##[endgroup]
+2026-11-30T04:14:21.1828940Z ##[group]Disabling automatic garbage collection
+2026-11-30T04:14:21.1833857Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T04:14:21.1869099Z ##[endgroup]
+2026-11-30T04:14:21.1869743Z ##[group]Setting up auth
+2026-11-30T04:14:21.1876283Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:14:21.1911338Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:14:21.2239545Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:14:21.2299683Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:14:21.2572327Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:14:21.2625644Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:14:21.2888371Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T04:14:21.2937120Z ##[endgroup]
+2026-11-30T04:14:21.2937588Z ##[group]Fetching the repository
+2026-11-30T04:14:21.2947335Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4288cc17d9b5bf1cb4c94dfa50c1bc2defe0cdf5
+2026-11-30T04:14:21.6109409Z From https://github.com/Afloat16/tilelang
+2026-11-30T04:14:21.6110778Z  * branch            4288cc17d9b5bf1cb4c94dfa50c1bc2defe0cdf5 -> FETCH_HEAD
+2026-11-30T04:14:21.6116151Z ##[endgroup]
+2026-11-30T04:14:21.6117094Z ##[group]Determining the checkout info
+2026-11-30T04:14:21.6119851Z ##[endgroup]
+2026-11-30T04:14:21.6120900Z ##[group]Setting up sparse checkout
+2026-11-30T04:14:21.6126503Z [command]/usr/bin/git config core.sparseCheckout true
+2026-11-30T04:14:21.6182127Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-11-30T04:14:21.6215171Z .git/info/sparse-checkout
+2026-11-30T04:14:21.6223932Z ##[endgroup]
+2026-11-30T04:14:21.6224589Z ##[group]Checking out the ref
+2026-11-30T04:14:21.6229205Z [command]/usr/bin/git checkout --progress --force 4288cc17d9b5bf1cb4c94dfa50c1bc2defe0cdf5
+2026-11-30T04:14:22.1007363Z Note: switching to '4288cc17d9b5bf1cb4c94dfa50c1bc2defe0cdf5'.
+2026-11-30T04:14:22.1007843Z 
+2026-11-30T04:14:22.1008189Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T04:14:22.1008989Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T04:14:22.1010358Z state without impacting any branches by switching back to a branch.
+2026-11-30T04:14:22.1010874Z 
+2026-11-30T04:14:22.1011263Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T04:14:22.1012074Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T04:14:22.1012548Z 
+2026-11-30T04:14:22.1012783Z   git switch -c <new-branch-name>
+2026-11-30T04:14:22.1013145Z 
+2026-11-30T04:14:22.1013322Z Or undo this operation with:
+2026-11-30T04:14:22.1013625Z 
+2026-11-30T04:14:22.1013763Z   git switch -
+2026-11-30T04:14:22.1013975Z 
+2026-11-30T04:14:22.1014337Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T04:14:22.1014902Z 
+2026-11-30T04:14:22.1015249Z HEAD is now at 4288cc1 Validate alias-safe CPU GEMM row locality at exact source
+2026-11-30T04:14:22.1016686Z ##[endgroup]
+2026-11-30T04:14:22.1066596Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T04:14:22.1101102Z 4288cc17d9b5bf1cb4c94dfa50c1bc2defe0cdf5
+2026-11-30T04:14:22.1236595Z ##[group]Run git show 20f39b93c48fd98b930fac68adfe2b2ccbebebe9:tilelang/cpu/op/gemm/gemm_scalar.py > /tmp/original-gemm-lower.py
+2026-11-30T04:14:22.1237577Z [36;1mgit show 20f39b93c48fd98b930fac68adfe2b2ccbebebe9:tilelang/cpu/op/gemm/gemm_scalar.py > /tmp/original-gemm-lower.py[0m
+2026-11-30T04:14:22.1238261Z [36;1mcpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')[0m
+2026-11-30T04:14:22.1239488Z [36;1mpython validation-harness/contribution-validation/20261130b-gemm-harness/benchmark_cpu_gemm_loop_order.py --root . --baseline /tmp/original-gemm-lower.py --output gemm-benchmark.json --cpu "$cpu" --case-index 7 --case-index 8 --case-index 9 --case-index 10 --case-index 12[0m
+2026-11-30T04:14:22.1283282Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:14:22.1283530Z env:
+2026-11-30T04:14:22.1283715Z   OMP_NUM_THREADS: 1
+2026-11-30T04:14:22.1283920Z   MKL_NUM_THREADS: 1
+2026-11-30T04:14:22.1284141Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:14:22.1284406Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:14:22.1284639Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:14:22.1284954Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:22.1285402Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:14:22.1285835Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:22.1286213Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:22.1286591Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:22.1286965Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:14:22.1287279Z ##[endgroup]
+2026-11-30T04:14:23.3912973Z Loading tilelang libs from dev root: /home/runner/work/tilelang/tilelang/build
+2026-11-30T04:14:23.3924311Z CUTLASS is not installed or found in the expected path
+2026-11-30T04:14:29.2737355Z 2026-11-30 04:14:24  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:29.2738825Z 2026-11-30 04:14:24  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:29.2740373Z 2026-11-30 04:14:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:29.2741739Z 2026-11-30 04:14:25  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:29.2743725Z {"shape": [512, 512, 512], "trans_a": false, "trans_b": false, "median_cpu_s": {"before": 0.04601230015, "after": 0.02403363540000001}, "median_wall_s": {"before": 0.046015017699999564, "after": 0.024034981750000385}, "speedup": 1.9144960545586032, "bitwise_equal": true}
+2026-11-30T04:14:32.9229898Z 2026-11-30 04:14:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:32.9231908Z 2026-11-30 04:14:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:32.9233288Z 2026-11-30 04:14:29  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:32.9234632Z 2026-11-30 04:14:30  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:32.9236672Z {"shape": [256, 512, 256], "trans_a": false, "trans_b": false, "median_cpu_s": {"before": 0.011486768266666628, "after": 0.00575693735000001}, "median_wall_s": {"before": 0.01148952655000007, "after": 0.005757385900000144}, "speedup": 1.9952915184436752, "bitwise_equal": true}
+2026-11-30T04:14:37.6527706Z 2026-11-30 04:14:32  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:37.6529209Z 2026-11-30 04:14:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:37.6531324Z 2026-11-30 04:14:33  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:37.6532725Z 2026-11-30 04:14:34  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:37.6534778Z {"shape": [512, 512, 512], "trans_a": true, "trans_b": false, "median_cpu_s": {"before": 0.052112309949999956, "after": 0.013424353499999951}, "median_wall_s": {"before": 0.05211348109999961, "after": 0.013437858649999867}, "speedup": 3.8819232486689317, "bitwise_equal": true}
+2026-11-30T04:14:41.7226556Z 2026-11-30 04:14:37  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:41.7228137Z 2026-11-30 04:14:38  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:41.7229610Z 2026-11-30 04:14:38  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:41.7231159Z 2026-11-30 04:14:39  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:41.7233203Z {"shape": [257, 385, 129], "trans_a": false, "trans_b": false, "median_cpu_s": {"before": 0.017870976024999943, "after": 0.009297770650000103}, "median_wall_s": {"before": 0.01787184547499976, "after": 0.009304334950000026}, "speedup": 1.9220710746397842, "bitwise_equal": true}
+2026-11-30T04:14:49.6788282Z 2026-11-30 04:14:41  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:49.6789655Z 2026-11-30 04:14:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:49.6790962Z 2026-11-30 04:14:42  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `main` with `out_idx=[2]`
+2026-11-30T04:14:49.6792459Z 2026-11-30 04:14:43  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `main`
+2026-11-30T04:14:49.6794128Z {"shape": [1024, 1024, 512], "trans_a": false, "trans_b": false, "median_cpu_s": {"before": 0.18502829800000004, "after": 0.09862812749999961}, "median_wall_s": {"before": 0.18506658999999814, "after": 0.09864276566666774}, "speedup": 1.8760195766669177, "bitwise_equal": true}
+2026-11-30T04:14:50.1107798Z ##[group]Run python -m pytest testing/python/cpu/ -q -rs | tee after-tests.log
+2026-11-30T04:14:50.1108383Z [36;1mpython -m pytest testing/python/cpu/ -q -rs | tee after-tests.log[0m
+2026-11-30T04:14:50.1190437Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:14:50.1191676Z env:
+2026-11-30T04:14:50.1191953Z   OMP_NUM_THREADS: 1
+2026-11-30T04:14:50.1193079Z   MKL_NUM_THREADS: 1
+2026-11-30T04:14:50.1193323Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:14:50.1194321Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:14:50.1194585Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:14:50.1196032Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:50.1197406Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:14:50.1198543Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:50.1198997Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:50.1200181Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:14:50.1200819Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:14:50.1201723Z ##[endgroup]
+2026-11-30T04:15:31.7559380Z ...............................ss....................................... [ 31%]
+2026-11-30T04:15:48.0435211Z .....................................................s.s................ [ 62%]
+2026-11-30T04:16:22.0661747Z .s.s.................................................................... [ 93%]
+2026-11-30T04:16:27.2372282Z ................                                                         [100%]
+2026-11-30T04:16:27.2373162Z =============================== warnings summary ===============================
+2026-11-30T04:16:27.2374085Z testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+2026-11-30T04:16:27.2375213Z testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+2026-11-30T04:16:27.2376606Z   /home/runner/work/tilelang/tilelang/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+2026-11-30T04:16:27.2377607Z     deprecated_warning(method_name, new_method_name, phaseout_version)
+2026-11-30T04:16:27.2377986Z 
+2026-11-30T04:16:27.2378257Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-30T04:16:27.2378864Z =========================== short test summary info ============================
+2026-11-30T04:16:27.2379603Z SKIPPED [2] testing/python/cpu/test_tilelang_cpu_bf16_legalize.py:80: Run-time support for LLVM not present
+2026-11-30T04:16:27.2380868Z SKIPPED [2] testing/python/cpu/test_tilelang_cpu_parallel_safety.py:230: LLVM support is not built
+2026-11-30T04:16:27.2381729Z SKIPPED [2] testing/python/cpu/test_tilelang_cpu_parallel_safety.py:336: LLVM support is not built
+2026-11-30T04:16:27.2382389Z 226 passed, 6 skipped, 2 warnings in 95.35s (0:01:35)
+2026-11-30T04:16:27.6497187Z ##[group]Run bash format.sh --files tilelang/cpu/op/gemm/gemm_scalar.py testing/python/cpu/test_tilelang_cpu_tgemm.py
+2026-11-30T04:16:27.6498052Z [36;1mbash format.sh --files tilelang/cpu/op/gemm/gemm_scalar.py testing/python/cpu/test_tilelang_cpu_tgemm.py[0m
+2026-11-30T04:16:27.6498577Z [36;1mgit diff --exit-code[0m
+2026-11-30T04:16:27.6498946Z [36;1mtest "$(git rev-parse HEAD)" = 876849b1008948f15cd1cdf6c67375c9a762d87c[0m
+2026-11-30T04:16:27.6542017Z shell: /usr/bin/bash -e {0}
+2026-11-30T04:16:27.6542268Z env:
+2026-11-30T04:16:27.6542456Z   OMP_NUM_THREADS: 1
+2026-11-30T04:16:27.6542669Z   MKL_NUM_THREADS: 1
+2026-11-30T04:16:27.6542886Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:16:27.6543115Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:16:27.6543354Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:16:27.6543685Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:27.6544140Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:16:27.6544609Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:27.6544998Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:27.6545378Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:27.6545760Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:16:27.6546085Z ##[endgroup]
+2026-11-30T04:16:27.6657354Z Checking specified files: tilelang/cpu/op/gemm/gemm_scalar.py testing/python/cpu/test_tilelang_cpu_tgemm.py...
+2026-11-30T04:16:27.8458435Z tile-lang pre-commit: Check Start
+2026-11-30T04:16:27.9837657Z [INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+2026-11-30T04:16:28.2941659Z [INFO] Initializing environment for https://github.com/pre-commit/mirrors-clang-format.
+2026-11-30T04:16:28.5601843Z [INFO] Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+2026-11-30T04:16:28.8623707Z [INFO] Initializing environment for https://github.com/codespell-project/codespell.
+2026-11-30T04:16:29.2961203Z [INFO] Initializing environment for https://github.com/codespell-project/codespell:.[toml].
+2026-11-30T04:16:29.6859540Z [INFO] Initializing environment for https://github.com/jackdewinter/pymarkdown.
+2026-11-30T04:16:30.5842647Z [INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+2026-11-30T04:16:30.5843603Z [INFO] Once installed this environment will be reused.
+2026-11-30T04:16:30.5844075Z [INFO] This may take a few minutes...
+2026-11-30T04:16:34.3597945Z [INFO] Installing environment for https://github.com/pre-commit/mirrors-clang-format.
+2026-11-30T04:16:34.3598964Z [INFO] Once installed this environment will be reused.
+2026-11-30T04:16:34.3599389Z [INFO] This may take a few minutes...
+2026-11-30T04:16:37.1763897Z [INFO] Installing environment for https://github.com/astral-sh/ruff-pre-commit.
+2026-11-30T04:16:37.1764836Z [INFO] Once installed this environment will be reused.
+2026-11-30T04:16:37.1765330Z [INFO] This may take a few minutes...
+2026-11-30T04:16:40.5820979Z [INFO] Installing environment for https://github.com/codespell-project/codespell.
+2026-11-30T04:16:40.5821522Z [INFO] Once installed this environment will be reused.
+2026-11-30T04:16:40.5821859Z [INFO] This may take a few minutes...
+2026-11-30T04:16:45.8899543Z [INFO] Installing environment for https://github.com/jackdewinter/pymarkdown.
+2026-11-30T04:16:45.8900306Z [INFO] Once installed this environment will be reused.
+2026-11-30T04:16:45.8900846Z [INFO] This may take a few minutes...
+2026-11-30T04:16:50.2869656Z check for broken symlinks............................(no files to check)Skipped
+2026-11-30T04:16:50.3847421Z detect destroyed symlinks................................................Passed
+2026-11-30T04:16:50.4165464Z trim trailing whitespace.................................................Passed
+2026-11-30T04:16:50.4521281Z fix end of files.........................................................Passed
+2026-11-30T04:16:50.4969634Z check for added large files..............................................Passed
+2026-11-30T04:16:50.5390483Z check for merge conflicts................................................Passed
+2026-11-30T04:16:50.5391502Z check that executables have shebangs.................(no files to check)Skipped
+2026-11-30T04:16:50.5829288Z check that scripts with shebangs are executable..........................Passed
+2026-11-30T04:16:50.6139593Z detect private key.......................................................Passed
+2026-11-30T04:16:50.6140547Z check yaml...........................................(no files to check)Skipped
+2026-11-30T04:16:50.6141032Z check toml...........................................(no files to check)Skipped
+2026-11-30T04:16:50.6572889Z check python ast.........................................................Passed
+2026-11-30T04:16:50.7066730Z debug statements (python)................................................Passed
+2026-11-30T04:16:50.7067448Z file contents sorter.................................(no files to check)Skipped
+2026-11-30T04:16:50.7067953Z clang-format.........................................(no files to check)Skipped
+2026-11-30T04:16:50.7199144Z ruff check...............................................................Passed
+2026-11-30T04:16:50.7331333Z ruff format..............................................................Passed
+2026-11-30T04:16:50.8684269Z codespell................................................................Passed
+2026-11-30T04:16:50.8685088Z PyMarkdown...........................................(no files to check)Skipped
+2026-11-30T04:16:50.8880381Z tile-lang pre-commit: Done
+2026-11-30T04:16:51.0183735Z tile-lang: All checks passed
+2026-11-30T04:16:51.0366195Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T04:16:51.0366506Z with:
+2026-11-30T04:16:51.0366737Z   name: exact-source-native-cpu-validation
+2026-11-30T04:16:51.0367220Z   path: gemm-benchmark.json
+gemm-benchmark-*.cpp
+after-tests.log
+native-source-diff.txt
+
+2026-11-30T04:16:51.0367671Z   if-no-files-found: warn
+2026-11-30T04:16:51.0367903Z   compression-level: 6
+2026-11-30T04:16:51.0368116Z   overwrite: false
+2026-11-30T04:16:51.0368326Z   include-hidden-files: false
+2026-11-30T04:16:51.0368553Z env:
+2026-11-30T04:16:51.0368733Z   OMP_NUM_THREADS: 1
+2026-11-30T04:16:51.0368933Z   MKL_NUM_THREADS: 1
+2026-11-30T04:16:51.0369139Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T04:16:51.0369364Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T04:16:51.0369603Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T04:16:51.0369916Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:51.0370722Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T04:16:51.0371194Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:51.0371573Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:51.0371950Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T04:16:51.0372333Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T04:16:51.0372650Z ##[endgroup]
+2026-11-30T04:16:51.2124260Z (node:4166) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:16:51.2125210Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:16:51.2263144Z With the provided path, there will be 13 files uploaded
+2026-11-30T04:16:51.2264663Z Artifact name is valid!
+2026-11-30T04:16:51.2265336Z Root directory input is valid!
+2026-11-30T04:16:51.4799372Z Beginning upload of artifact content to blob storage
+2026-11-30T04:16:51.5215751Z (node:4166) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T04:16:51.6247767Z Uploaded bytes 11113
+2026-11-30T04:16:51.6606926Z Finished uploading artifact content to blob storage!
+2026-11-30T04:16:51.6608189Z SHA256 digest of uploaded artifact zip is 34f04e3e8031b893f8f701843e34b01a10b176bb2d64feb524909daa59b6c1c1
+2026-11-30T04:16:51.6610689Z Finalizing artifact upload
+2026-11-30T04:16:51.9743657Z Artifact exact-source-native-cpu-validation.zip successfully finalized. Artifact ID 15346512340
+2026-11-30T04:16:51.9745099Z Artifact exact-source-native-cpu-validation has been successfully uploaded! Final size is 11113 bytes. Artifact ID is 15346512340
+2026-11-30T04:16:51.9753108Z Artifact download URL: https://github.com/Afloat16/tilelang/actions/runs/46351850457/artifacts/15346512340
+2026-11-30T04:16:51.9962668Z Post job cleanup.
+2026-11-30T04:16:52.0890979Z [command]/usr/bin/git version
+2026-11-30T04:16:52.0932148Z git version 2.56.1
+2026-11-30T04:16:52.0974610Z Temporarily overriding HOME='/home/runner/work/_temp/128eb1df-2d49-4871-aa21-59b2070d9ff4' before making global git config changes
+2026-11-30T04:16:52.0975998Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:16:52.0982433Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang/validation-harness
+2026-11-30T04:16:52.1027706Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:16:52.1070371Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:16:52.3981962Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:16:52.4019608Z http.https://github.com/.extraheader
+2026-11-30T04:16:52.4035815Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T04:16:52.4082184Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:16:52.4346204Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:16:52.4398285Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:16:52.4801644Z Post job cleanup.
+2026-11-30T04:16:52.6080879Z (node:4280) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T04:16:52.6082235Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T04:16:52.6290490Z Post job cleanup.
+2026-11-30T04:16:52.7349508Z [command]/usr/bin/git version
+2026-11-30T04:16:52.7380942Z git version 2.56.1
+2026-11-30T04:16:52.7425641Z Temporarily overriding HOME='/home/runner/work/_temp/0413d410-d896-4409-bfdd-c837b74359f1' before making global git config changes
+2026-11-30T04:16:52.7427389Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T04:16:52.7433525Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang
+2026-11-30T04:16:52.7480227Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T04:16:52.7520881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T04:16:52.7871184Z Entering '3rdparty/tvm'
+2026-11-30T04:16:52.7962603Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T04:16:52.7996012Z http.https://github.com/.extraheader
+2026-11-30T04:16:52.8009390Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T04:16:52.8065550Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T04:16:52.8352561Z Entering '3rdparty/tvm'
+2026-11-30T04:16:52.8438567Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:16:52.8505082Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T04:16:52.8774928Z Entering '3rdparty/tvm'
+2026-11-30T04:16:52.8798391Z file:/home/runner/work/tilelang/tilelang/.git/modules/3rdparty/tvm/config	remote.origin.url
+2026-11-30T04:16:52.8841485Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/.git/modules/3rdparty/tvm/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T04:16:52.9040495Z Cleaning up orphan processes
+2026-11-30T04:16:52.9514664Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

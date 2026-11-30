@@ -1,0 +1,81 @@
+{
+  "before": {
+    "dynamic_tiles": [
+      {
+        "M": 4,
+        "N": 128,
+        "K": 128,
+        "types": [
+          "int",
+          "int",
+          "int"
+        ],
+        "scopes": [
+          "local",
+          "local",
+          "local"
+        ]
+      },
+      {
+        "M": 1,
+        "N": 128,
+        "K": 128,
+        "types": [
+          "int",
+          "int",
+          "int"
+        ],
+        "scopes": [
+          "global",
+          "global",
+          "global"
+        ]
+      }
+    ],
+    "dynamic_output_sha256": "eb1df7862a1820df903ff3c8aaafd0ea01ac91a749b73210d6a758299c082baa",
+    "symbolic_error": "T.gemm requires static tile dimensions, but M is symbolic: m",
+    "alias_mathematical_error": 0.008668780326843262,
+    "alias_source_sha256": "cbf0ab5b334bfd48eaafc103d51f6e0e39c6d9a986e3b6cd39f008254f45b7a5"
+  },
+  "after": {
+    "dynamic_tiles": [
+      {
+        "M": 4,
+        "N": 128,
+        "K": 128,
+        "types": [
+          "int",
+          "int",
+          "int"
+        ],
+        "scopes": [
+          "local",
+          "local",
+          "local"
+        ]
+      },
+      {
+        "M": 1,
+        "N": 128,
+        "K": 128,
+        "types": [
+          "int",
+          "int",
+          "int"
+        ],
+        "scopes": [
+          "global",
+          "global",
+          "global"
+        ]
+      }
+    ],
+    "dynamic_output_sha256": "eb1df7862a1820df903ff3c8aaafd0ea01ac91a749b73210d6a758299c082baa",
+    "symbolic_error": "T.gemm requires static tile dimensions, but M is symbolic: m",
+    "alias_mathematical_error": 0.002820611000061035,
+    "alias_source_sha256": "3b883a5c069f8355b1faa8c909ccbda6d04f5315045acc1d372545bf87c17ca0"
+  },
+  "dynamic_bitwise_equal": true,
+  "alias_bitwise_equal": false,
+  "alias_max_difference": 0.0058481693267822266
+}

@@ -1,0 +1,314 @@
+[
+  {
+    "optimization": "o2",
+    "shape": [
+      32,
+      32,
+      32
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "b9487bbac2cf93c155acfd39862e91972ba7175e54a19f43b4b8ba5784d1a79a",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "dee6559f91e2c3d0007eceef76b349aa9d67c33adacf3bb80c183d374fc24bb1",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": true,
+    "trans_b": false,
+    "generated_c_sha256": "5489db1af7eb59f6fd700484f99cfdc0a449f6ea2a7b92abf887abdab85d2921",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": false,
+    "trans_b": true,
+    "generated_c_sha256": "100994ebd4bfd70e479611476f93603c0ef62da30a6c91f609b8377eb16e7dfd",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": true,
+    "trans_b": true,
+    "generated_c_sha256": "42ad6d20efec3bd8c09879b079d1b7f874666b82559c3ffef785fa2d7767fa1d",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      129,
+      193,
+      65
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "35f78aac5f6baf9862714ceb224ba2382966d7ead23be5f78b55acb145d45e1e",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      256,
+      512,
+      128
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "53a544c119ad67a25a6a938f924c010f21c5567650524c29854645ee7a576425",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      512,
+      512,
+      512
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "e9a5eb52c8337ba763469a3a1965d00dbc1b4f9ce0a1daa95a1824e0163b89c8",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      256,
+      512,
+      256
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "8b118c772ff0bd6abce6f8906178a477622304b2c98445d1b54f4417392e107c",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      512,
+      512,
+      512
+    ],
+    "trans_a": true,
+    "trans_b": false,
+    "generated_c_sha256": "3d3c37e28a7323d59c9052b2000d3a3d4212cb44f12be3fb4966853510f8003b",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      257,
+      385,
+      129
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "a48c71d1005fd5008aef9525aa2faea73ddbb7b21aefb1941b28e9e8c83afac6",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      512,
+      512,
+      512
+    ],
+    "trans_a": false,
+    "trans_b": true,
+    "generated_c_sha256": "6405bd6d42806bc9b860859cb26943387303d15ac2ffd5d87b6d2af46035e210",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "o2",
+    "shape": [
+      1024,
+      1024,
+      512
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "365abbbd9cbb1be11789bc8c45957a274495f9db163ceb48f1afdad6785ea586",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      32,
+      32,
+      32
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "b9487bbac2cf93c155acfd39862e91972ba7175e54a19f43b4b8ba5784d1a79a",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "dee6559f91e2c3d0007eceef76b349aa9d67c33adacf3bb80c183d374fc24bb1",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": true,
+    "trans_b": false,
+    "generated_c_sha256": "5489db1af7eb59f6fd700484f99cfdc0a449f6ea2a7b92abf887abdab85d2921",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": false,
+    "trans_b": true,
+    "generated_c_sha256": "100994ebd4bfd70e479611476f93603c0ef62da30a6c91f609b8377eb16e7dfd",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      128,
+      128,
+      128
+    ],
+    "trans_a": true,
+    "trans_b": true,
+    "generated_c_sha256": "42ad6d20efec3bd8c09879b079d1b7f874666b82559c3ffef785fa2d7767fa1d",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      129,
+      193,
+      65
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "35f78aac5f6baf9862714ceb224ba2382966d7ead23be5f78b55acb145d45e1e",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      256,
+      512,
+      128
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "53a544c119ad67a25a6a938f924c010f21c5567650524c29854645ee7a576425",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      512,
+      512,
+      512
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "e9a5eb52c8337ba763469a3a1965d00dbc1b4f9ce0a1daa95a1824e0163b89c8",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      256,
+      512,
+      256
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "8b118c772ff0bd6abce6f8906178a477622304b2c98445d1b54f4417392e107c",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      512,
+      512,
+      512
+    ],
+    "trans_a": true,
+    "trans_b": false,
+    "generated_c_sha256": "3d3c37e28a7323d59c9052b2000d3a3d4212cb44f12be3fb4966853510f8003b",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      257,
+      385,
+      129
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "a48c71d1005fd5008aef9525aa2faea73ddbb7b21aefb1941b28e9e8c83afac6",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      512,
+      512,
+      512
+    ],
+    "trans_a": false,
+    "trans_b": true,
+    "generated_c_sha256": "6405bd6d42806bc9b860859cb26943387303d15ac2ffd5d87b6d2af46035e210",
+    "matches_measured_revision": true
+  },
+  {
+    "optimization": "default",
+    "shape": [
+      1024,
+      1024,
+      512
+    ],
+    "trans_a": false,
+    "trans_b": false,
+    "generated_c_sha256": "365abbbd9cbb1be11789bc8c45957a274495f9db163ceb48f1afdad6785ea586",
+    "matches_measured_revision": true
+  }
+]

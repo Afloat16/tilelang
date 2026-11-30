@@ -1,0 +1,26 @@
+Checking changed files vs merge base (20f39b93c48fd98b930fac68adfe2b2ccbebebe9) and working tree...
+tile-lang pre-commit: Check Start
+Running pre-commit on changed files:
+testing/python/cpu/test_tilelang_cpu_tgemm.py
+tilelang/cpu/op/gemm/gemm_scalar.py
+check for broken symlinks............................(no files to check)Skipped
+detect destroyed symlinks................................................Passed
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check for added large files..............................................Passed
+check for merge conflicts................................................Passed
+check that executables have shebangs.................(no files to check)Skipped
+check that scripts with shebangs are executable..........................Passed
+detect private key.......................................................Passed
+check yaml...........................................(no files to check)Skipped
+check toml...........................................(no files to check)Skipped
+check python ast.........................................................Passed
+debug statements (python)................................................Passed
+file contents sorter.................................(no files to check)Skipped
+clang-format.........................................(no files to check)Skipped
+ruff check...............................................................Passed
+ruff format..............................................................Passed
+codespell................................................................Passed
+PyMarkdown...........................................(no files to check)Skipped
+tile-lang pre-commit: Done
+tile-lang: All checks passed
