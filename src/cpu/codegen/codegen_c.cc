@@ -367,6 +367,29 @@ CodeGenTileLangC::GetFunctionInfo(const CallNode *op,
 
 void CodeGenTileLangC::VisitExpr_(const CallNode *op,
                                   std::ostream &os) { // NOLINT(*)
+  // The default intrinsic rule resolves only scalar FP32/FP64 C functions.
+  // Vector and scalar FP16 math use the overloads included by common.h.
+  if (const auto *call_op = op->op.as<OpNode>();
+      call_op && op->dtype.is_float() &&
+      (op->dtype.bits() == 16 ||
+       (op->dtype.is_vector() &&
+        (op->dtype.bits() == 32 || op->dtype.bits() == 64)))) {
+    static const std::unordered_set<std::string> unary_math_ops = {
+        "tirx.exp",      "tirx.exp2",  "tirx.erf",   "tirx.log",
+        "tirx.log2",     "tirx.log10", "tirx.log1p", "tirx.tanh",
+        "tirx.tan",      "tirx.trunc", "tirx.atan",  "tirx.atanh",
+        "tirx.cos",      "tirx.acos",  "tirx.cosh",  "tirx.acosh",
+        "tirx.sin",      "tirx.asin",  "tirx.sinh",  "tirx.asinh",
+        "tirx.sqrt",     "tirx.floor", "tirx.ceil",  "tirx.round",
+        "tirx.nearbyint"};
+    const std::string name = call_op->name;
+    if (unary_math_ops.count(name)) {
+      ICHECK_EQ(op->args.size(), 1);
+      os << (op->dtype.is_vector() ? "tl::" : "half_float::") << name.substr(5)
+         << "(" << PrintExpr(op->args[0]) << ")";
+      return;
+    }
+  }
   if (op->op.same_as(builtin::tvm_stack_alloca())) {
     std::string stack_name = name_supply_->FreshName("stack");
     const std::string &type = op->args[0].as<StringImmNode>()->value;
