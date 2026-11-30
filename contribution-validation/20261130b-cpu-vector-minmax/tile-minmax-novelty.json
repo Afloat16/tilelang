@@ -1,0 +1,102 @@
+{
+  "repository": "tile-ai/tilelang",
+  "base_sha": "20f39b93c48fd98b930fac68adfe2b2ccbebebe9",
+  "latest_upstream_sha": "1413cb19791c79313a14b7cd0c016f1a28fc488e",
+  "latest_upstream_delta": "Only #3326, four Ascend files; CPU source and contribution rules unchanged.",
+  "author_prs_all_states": [
+    {
+      "number": 3856,
+      "title": "Distinguish missing prerequisites and crashes in host check summaries",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3856"
+    },
+    {
+      "number": 3828,
+      "title": "Reject invalid measurements before comparing performance runs",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3828"
+    },
+    {
+      "number": 3799,
+      "title": "[BugFix][Profiler] Support redirected streams during output suppression",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3799"
+    },
+    {
+      "number": 3798,
+      "title": "[BugFix][Profiler] Validate output counts and shapes in consistency checks",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3798"
+    },
+    {
+      "number": 3797,
+      "title": "[BugFix][Profiler] Reject missing kernel outputs during validation",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3797"
+    },
+    {
+      "number": 3718,
+      "title": "[BugFix][NVCC] Honor target architectures in Tensor Core detection",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3718"
+    },
+    {
+      "number": 3717,
+      "title": "[BugFix][Profiler] Resolve compound symbolic input shapes",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3717"
+    },
+    {
+      "number": 3716,
+      "title": "[BugFix][Autotuner] Canonicalize target dictionary cache keys",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3716"
+    },
+    {
+      "number": 3357,
+      "title": "[BugFix][Profiler] Use the current CUDA device when no device is specified",
+      "state": "closed",
+      "url": "https://github.com/tile-ai/tilelang/pull/3357"
+    }
+  ],
+  "upstream_commits_checked": 2234,
+  "source_sha": "b4f3df0c626f12ff8b0159015bdf9fa27771e20b",
+  "fork_branches_checked": 41,
+  "fork_codegen_variants": 2,
+  "fork_common_h_variants": 4,
+  "related_prior_patches": [
+    {
+      "number": 3205,
+      "scope": "Adds a separate NaN-propagating tl.clamp helper; does not lower vector T.min/T.max or repair the scalar conditional emitted for vec_type. Later reverted by #3628."
+    },
+    {
+      "number": 3634,
+      "scope": "Unifies CPU FFI host/runtime ABI, without modifying the C vector expression emitter or vec_type operations."
+    },
+    {
+      "number": 2768,
+      "scope": "Introduces or expands vec_type arithmetic; min/max conditional codegen remains unsupported."
+    },
+    {
+      "number": 2765,
+      "scope": "Arithmetic vec_type helper changes; no lane-wise min/max lowering."
+    },
+    {
+      "number": 1901,
+      "scope": "Initial vec_type definitions; no min/max lowering."
+    },
+    {
+      "number": 2878,
+      "scope": "Existing CPU vector arithmetic tests; no min/max or ReLU cases."
+    }
+  ],
+  "history_scan": "2234 reachable upstream commits; PrintTernaryCondExpr last changed by structural refactoring #2361. Every audited fork keeps the original scalar comparison/conditional for vectors.",
+  "scope": "Lane-wise CPU C min/max emission for vector expressions, preserving the existing scalar conditional operand choice for NaNs and signed zero. One root cause covers min, max, ReLU and clipping.",
+  "capacity": {
+    "open_prs": 8,
+    "limit": 20,
+    "reserved_new_source_items_including_this": 5,
+    "total_with_reserved": 13
+  },
+  "duplicate_found": false
+}

@@ -1,0 +1,1678 @@
+..FFFFF.....                                                             [100%]
+=================================== FAILURES ===================================
+______________ test_vec_type_min_max_and_activations[256-float16] ______________
+
+dtype = 'float16', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64", "int32", "int64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_vec_type_min_max_and_activations(dtype, length):
+        @T.prim_func
+        def extrema(
+            A: T.Tensor((length,), dtype),
+            B: T.Tensor((length,), dtype),
+            Min: T.Tensor((length,), dtype),
+            Max: T.Tensor((length,), dtype),
+            Relu: T.Tensor((length,), dtype),
+            Clip: T.Tensor((length,), dtype),
+        ):
+            for i in T.Parallel(length):
+                Min[i] = T.min(A[i], B[i])
+            for i in T.Parallel(length):
+                Max[i] = T.max(A[i], B[i])
+            for i in T.Parallel(length):
+                Relu[i] = T.max(A[i], T.cast(0, dtype))
+            for i in T.Parallel(length):
+                Clip[i] = T.min(T.max(A[i], T.cast(-1, dtype)), T.cast(1, dtype))
+    
+>       kernel = tilelang.compile(extrema, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_vec_type.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:286: in _compile_and_create_adapter
+    adapter = self._create_adapter_from_artifact(
+tilelang/jit/kernel.py:372: in _create_adapter_from_artifact
+    adapter = create_adapter(
+tilelang/jit/kernel.py:347: in create_adapter
+    return adapter_cls(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/adapter/cython/adapter.py:165: in __init__
+    self.lib_generator.compile_lib()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tilelang.jit.adapter.libgen.LibraryGenerator object at 0x7f5034cbd670>
+timeout = None
+
+    def compile_lib(self, timeout: float = None):
+        target = self.target
+        verbose = self.verbose
+        extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
+        if is_cuda_target(target):
+            from tilelang.env import CUTLASS_INCLUDE_DIR
+    
+            _lib_ext = ".dll" if sys.platform == "win32" else ".so"
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cu", _lib_ext)
+    
+            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
+    
+            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
+            if ptxas_usage_level is not None:
+                ptxas_usage_level = int(ptxas_usage_level)
+            cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
+            target_arch, target_code = get_target_arch_and_code(target)
+            gencode_code = format_target_code_for_gencode(target_code)
+            if gencode_code is None:
+                gencode_code = f"sm_{target_arch}"
+            # CUDA 13.1 expands `nvcc --shared -arch=sm_90a` through an sm_90
+            # PTX pass, which rejects Hopper-only instructions such as
+            # setmaxnreg. Use explicit gencode so shared-library compilation
+            # preserves the requested accelerated target.
+            arch_flags = ["-gencode", f"arch=compute_{target_arch},code={gencode_code}"]
+    
+            command = [
+                get_nvcc_compiler(),
+                # tl_templates/cuda/reduce.h uses explicit lambda template
+                # parameters (`[&]<typename T>(T) { ... }`) which are a C++20
+                # feature.
+                "-std=c++20",
+                "-w",
+                "-Xcudafe",
+                "--diag_suppress=177",
+                "-lineinfo",
+                "--shared",
+                src.name,
+                *cuda_library_flags,
+                "-lcuda",
+                *arch_flags,
+            ]
+            if sys.platform == "win32":
+                # /Zc:__cplusplus forces MSVC to report the actual C++ standard
+                # via __cplusplus. Without it cuda.h's `alignas(128)` on
+                # CUtensorMap is dropped (it is gated on
+                # ``__cplusplus >= 201103L``), so NVCC emits a kernel param
+                # with .align 8 and cuLaunchKernel later fails with
+                # CUDA_ERROR_MISALIGNED_ADDRESS.
+                command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
+            else:
+                command += ["--compiler-options", "-fPIC"]
+            if enable_fast_math:
+                command += ["--use_fast_math"]
+            if ptxas_usage_level is not None:
+                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
+            if self.verbose:
+                command += ["--ptxas-options=--verbose"]
+            command += [
+                "-I" + CUTLASS_INCLUDE_DIR,
+            ]
+    
+        elif is_hip_target(target):
+            from tilelang.rocm.target import target_get_mcpu
+    
+            from tilelang.env import TILELANG_HIP_SAVE_TEMP_FILES
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+            rocm_path = find_rocm_path()
+            arch = target_get_mcpu(target) or get_rocm_arch(rocm_path)
+            command = [
+                find_hipcc(),
+                "-std=c++17",
+                "-fPIC",
+                f"--offload-arch={arch}",
+                "--shared",
+                src.name,
+                "-Rpass-analysis=kernel-resource-usage",
+            ]
+            if TILELANG_HIP_SAVE_TEMP_FILES != "0":
+                command += ["--save-temps", "-g"]
+        elif is_ascend_target(target):
+            from tilelang.contrib.bisheng import (
+                find_bisheng_path,
+                get_bisheng_compile_options,
+                get_target_npu_arch,
+                normalize_options,
+            )
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".asc", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".asc", ".so")
+    
+            npu_arch = get_target_npu_arch(target)
+            configured_options = normalize_options((self.pass_configs or {}).get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
+            explicit_options = normalize_options(self.compile_flags)
+            # Keep repeated option/value pairs such as -mllvm intact and ordered.
+            # Merge here to bypass the token deduplication below.
+            extra_compile_options = []
+            command = [
+                find_bisheng_path(),
+                *get_bisheng_compile_options(npu_arch),
+                *configured_options,
+                *explicit_options,
+                # Avoid using mmap to write linker output, thus more friendly for distributed FS
+                "-Wl,--no-mmap-output-file",
+                "--shared",
+                src.name,
+            ]
+        elif is_cpu_target(target):
+            from tilelang.contrib.cc import get_cplus_compiler
+            from tilelang.cpu.toolchain import get_compile_flags
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+    
+            command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            command += [
+                "-I" + TILELANG_TEMPLATE_PATH,
+            ]
+            command += get_compile_flags(target, self.pass_configs, execution_backend="cython")
+        else:
+            raise ValueError(f"Unsupported target: {target}")
+    
+        command += [
+            "-I" + TILELANG_TEMPLATE_PATH,
+        ]
+    
+        command += [item for item in extra_compile_options if item not in command]
+    
+        command += ["-o", libpath]
+    
+        src.write(self.lib_code)
+        src.flush()
+        if sys.platform == "win32":
+            src.close()
+    
+        # On Windows, two concerns matter for parallel autotune:
+        # 1. nvcc needs MSVC's host compiler env (cl.exe, INCLUDE, LIB).
+        # 2. Concurrent subprocesses sharing the parent's console handle can
+        #    deadlock when their output interleaves with tqdm progress bars.
+        # Pipe stdio + isolate stdin to make the launch self-contained.
+        run_kwargs: dict[str, Any] = {"timeout": timeout}
+        if sys.platform == "win32":
+            from tilelang.contrib.nvcc import get_nvcc_subprocess_env
+    
+            run_kwargs.update(
+                env=get_nvcc_subprocess_env(),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        if is_hip_target(target):
+            run_kwargs.setdefault("stdout", subprocess.PIPE)
+            run_kwargs.setdefault("stderr", subprocess.STDOUT)
+    
+        try:
+            if verbose:
+                print(f"compile_lib compilation command: {' '.join(command)}")
+            ret = subprocess.run(command, **run_kwargs)
+        except Exception as e:
+            raise RuntimeError(f"Compile kernel failed because of {e}") from e
+    
+        if ret.returncode != 0:
+            captured = ret.stdout.decode("utf-8", errors="replace") if ret.stdout else ""
+>           raise RuntimeError(f"Compilation Failed! {command}\n{captured}\n{self.lib_code}")
+E           RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.so']
+E           
+E           // tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+E           #include <tl_templates/cpp/common.h>
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(half* A, half* B, half* Clip, half* Max, half* Min, half* Relu);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(half* A, half* B, half* Clip, half* Max, half* Min, half* Relu) {
+E             for (int32_t i = 0; i < 32; ++i) {
+E               half8 v_ = *(half8*)(A + (i * 8));
+E               half8 v__1 = *(half8*)(B + (i * 8));
+E               *(half8*)(Min + (i * 8)) = ((v_) < (v__1) ? (v_) : (v__1));
+E             }
+E             for (int32_t i_1 = 0; i_1 < 32; ++i_1) {
+E               half8 v__2 = *(half8*)(A + (i_1 * 8));
+E               half8 v__3 = *(half8*)(B + (i_1 * 8));
+E               *(half8*)(Max + (i_1 * 8)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+E             }
+E             for (int32_t i_2 = 0; i_2 < 32; ++i_2) {
+E               half broadcast_var = (half)0.000000e+00f;
+E               half8 v__4 = *(half8*)(A + (i_2 * 8));
+E               half8 v__5 = (half8)(broadcast_var, broadcast_var, broadcast_var, broadcast_var, broadcast_var, broadcast_var, broadcast_var, broadcast_var);
+E               *(half8*)(Relu + (i_2 * 8)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+E             }
+E             for (int32_t i_3 = 0; i_3 < 32; ++i_3) {
+E               half broadcast_var_1 = (half)-1.000000e+00f;
+E               half broadcast_var_2 = (half)1.000000e+00f;
+E               half8 v__6 = *(half8*)(A + (i_3 * 8));
+E               half8 v__7 = (half8)(broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1);
+E               half8 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+E               half8 v__9 = (half8)(broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2);
+E               *(half8*)(Clip + (i_3 * 8)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+E             }
+E             return 0;
+E           }
+E           
+E           
+E           #ifdef _WIN32
+E           #define TL_EXPORT __declspec(dllexport)
+E           #else
+E           #define TL_EXPORT
+E           #endif
+E           
+E           #define ERROR_BUF_SIZE 1024
+E           static char error_buf[ERROR_BUF_SIZE];
+E           
+E           extern "C" TL_EXPORT const char* get_last_error() {
+E               return error_buf;
+E           }
+E           
+E           extern "C" TL_EXPORT int init() {
+E               error_buf[0] = '\0';
+E               
+E               return 0;
+E           }
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t call(half* A, half* B, half* Min, half* Max, half* Relu, half* Clip) {
+E             return extrema_kernel(A, B, Clip, Max, Min, Relu);
+E           }
+
+tilelang/jit/adapter/libgen.py:225: RuntimeError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:32:13  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `extrema` with `out_idx=None`
+----------------------------- Captured stderr call -----------------------------
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp: In function ‘int32_t extrema_kernel(half_float::half*, half_float::half*, half_float::half*, half_float::half*, half_float::half*, half_float::half*)’:
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp:15:38: error: no match for ‘operator<’ (operand types are ‘half8’ {aka ‘vec_type<half_float::half, 8>’} and ‘half8’ {aka ‘vec_type<half_float::half, 8>’})
+   15 |     *(half8*)(Min + (i * 8)) = ((v_) < (v__1) ? (v_) : (v__1));
+      |                                 ~~~~ ^ ~~~~~~
+      |                                  |      |
+      |                                  |      vec_type<[...],[...]>
+      |                                  vec_type<[...],[...]>
+In file included from /workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/common.h:3,
+                 from /workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp:2:
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2945:34: note: candidate: ‘constexpr bool half_float::operator<(half, half)’
+ 2945 | inline HALF_CONSTEXPR_NOERR bool operator<(half x, half y) {
+      |                                  ^~~~~~~~
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2945:49: note:   no known conversion for argument 1 from ‘half8’ {aka ‘vec_type<half_float::half, 8>’} to ‘half_float::half’
+ 2945 | inline HALF_CONSTEXPR_NOERR bool operator<(half x, half y) {
+      |                                            ~~~~~^
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp:20:42: error: no match for ‘operator>’ (operand types are ‘half8’ {aka ‘vec_type<half_float::half, 8>’} and ‘half8’ {aka ‘vec_type<half_float::half, 8>’})
+   20 |     *(half8*)(Max + (i_1 * 8)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+      |                                   ~~~~~~ ^ ~~~~~~
+      |                                    |        |
+      |                                    |        vec_type<[...],[...]>
+      |                                    vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2958:34: note: candidate: ‘constexpr bool half_float::operator>(half, half)’
+ 2958 | inline HALF_CONSTEXPR_NOERR bool operator>(half x, half y) {
+      |                                  ^~~~~~~~
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2958:49: note:   no known conversion for argument 1 from ‘half8’ {aka ‘vec_type<half_float::half, 8>’} to ‘half_float::half’
+ 2958 | inline HALF_CONSTEXPR_NOERR bool operator>(half x, half y) {
+      |                                            ~~~~~^
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp:26:43: error: no match for ‘operator>’ (operand types are ‘half8’ {aka ‘vec_type<half_float::half, 8>’} and ‘half8’ {aka ‘vec_type<half_float::half, 8>’})
+   26 |     *(half8*)(Relu + (i_2 * 8)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+      |                                    ~~~~~~ ^ ~~~~~~
+      |                                     |        |
+      |                                     |        vec_type<[...],[...]>
+      |                                     vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2958:34: note: candidate: ‘constexpr bool half_float::operator>(half, half)’
+ 2958 | inline HALF_CONSTEXPR_NOERR bool operator>(half x, half y) {
+      |                                  ^~~~~~~~
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2958:49: note:   no known conversion for argument 1 from ‘half8’ {aka ‘vec_type<half_float::half, 8>’} to ‘half_float::half’
+ 2958 | inline HALF_CONSTEXPR_NOERR bool operator>(half x, half y) {
+      |                                            ~~~~~^
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp:33:25: error: no match for ‘operator>’ (operand types are ‘half8’ {aka ‘vec_type<half_float::half, 8>’} and ‘half8’ {aka ‘vec_type<half_float::half, 8>’})
+   33 |     half8 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+      |                  ~~~~~~ ^ ~~~~~~
+      |                   |        |
+      |                   |        vec_type<[...],[...]>
+      |                   vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2958:34: note: candidate: ‘constexpr bool half_float::operator>(half, half)’
+ 2958 | inline HALF_CONSTEXPR_NOERR bool operator>(half x, half y) {
+      |                                  ^~~~~~~~
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2958:49: note:   no known conversion for argument 1 from ‘half8’ {aka ‘vec_type<half_float::half, 8>’} to ‘half_float::half’
+ 2958 | inline HALF_CONSTEXPR_NOERR bool operator>(half x, half y) {
+      |                                            ~~~~~^
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpsr4lba66.cpp:35:43: error: no match for ‘operator<’ (operand types are ‘half8’ {aka ‘vec_type<half_float::half, 8>’} and ‘half8’ {aka ‘vec_type<half_float::half, 8>’})
+   35 |     *(half8*)(Clip + (i_3 * 8)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+      |                                    ~~~~~~ ^ ~~~~~~
+      |                                     |        |
+      |                                     |        vec_type<[...],[...]>
+      |                                     vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2945:34: note: candidate: ‘constexpr bool half_float::operator<(half, half)’
+ 2945 | inline HALF_CONSTEXPR_NOERR bool operator<(half x, half y) {
+      |                                  ^~~~~~~~
+/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src/tl_templates/cpp/half.hpp:2945:49: note:   no known conversion for argument 1 from ‘half8’ {aka ‘vec_type<half_float::half, 8>’} to ‘half_float::half’
+ 2945 | inline HALF_CONSTEXPR_NOERR bool operator<(half x, half y) {
+      |                                            ~~~~~^
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `extrema` with `out_idx=None`
+______________ test_vec_type_min_max_and_activations[256-float32] ______________
+
+dtype = 'float32', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64", "int32", "int64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_vec_type_min_max_and_activations(dtype, length):
+        @T.prim_func
+        def extrema(
+            A: T.Tensor((length,), dtype),
+            B: T.Tensor((length,), dtype),
+            Min: T.Tensor((length,), dtype),
+            Max: T.Tensor((length,), dtype),
+            Relu: T.Tensor((length,), dtype),
+            Clip: T.Tensor((length,), dtype),
+        ):
+            for i in T.Parallel(length):
+                Min[i] = T.min(A[i], B[i])
+            for i in T.Parallel(length):
+                Max[i] = T.max(A[i], B[i])
+            for i in T.Parallel(length):
+                Relu[i] = T.max(A[i], T.cast(0, dtype))
+            for i in T.Parallel(length):
+                Clip[i] = T.min(T.max(A[i], T.cast(-1, dtype)), T.cast(1, dtype))
+    
+>       kernel = tilelang.compile(extrema, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_vec_type.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:286: in _compile_and_create_adapter
+    adapter = self._create_adapter_from_artifact(
+tilelang/jit/kernel.py:372: in _create_adapter_from_artifact
+    adapter = create_adapter(
+tilelang/jit/kernel.py:347: in create_adapter
+    return adapter_cls(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/adapter/cython/adapter.py:165: in __init__
+    self.lib_generator.compile_lib()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tilelang.jit.adapter.libgen.LibraryGenerator object at 0x7f503493be00>
+timeout = None
+
+    def compile_lib(self, timeout: float = None):
+        target = self.target
+        verbose = self.verbose
+        extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
+        if is_cuda_target(target):
+            from tilelang.env import CUTLASS_INCLUDE_DIR
+    
+            _lib_ext = ".dll" if sys.platform == "win32" else ".so"
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cu", _lib_ext)
+    
+            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
+    
+            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
+            if ptxas_usage_level is not None:
+                ptxas_usage_level = int(ptxas_usage_level)
+            cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
+            target_arch, target_code = get_target_arch_and_code(target)
+            gencode_code = format_target_code_for_gencode(target_code)
+            if gencode_code is None:
+                gencode_code = f"sm_{target_arch}"
+            # CUDA 13.1 expands `nvcc --shared -arch=sm_90a` through an sm_90
+            # PTX pass, which rejects Hopper-only instructions such as
+            # setmaxnreg. Use explicit gencode so shared-library compilation
+            # preserves the requested accelerated target.
+            arch_flags = ["-gencode", f"arch=compute_{target_arch},code={gencode_code}"]
+    
+            command = [
+                get_nvcc_compiler(),
+                # tl_templates/cuda/reduce.h uses explicit lambda template
+                # parameters (`[&]<typename T>(T) { ... }`) which are a C++20
+                # feature.
+                "-std=c++20",
+                "-w",
+                "-Xcudafe",
+                "--diag_suppress=177",
+                "-lineinfo",
+                "--shared",
+                src.name,
+                *cuda_library_flags,
+                "-lcuda",
+                *arch_flags,
+            ]
+            if sys.platform == "win32":
+                # /Zc:__cplusplus forces MSVC to report the actual C++ standard
+                # via __cplusplus. Without it cuda.h's `alignas(128)` on
+                # CUtensorMap is dropped (it is gated on
+                # ``__cplusplus >= 201103L``), so NVCC emits a kernel param
+                # with .align 8 and cuLaunchKernel later fails with
+                # CUDA_ERROR_MISALIGNED_ADDRESS.
+                command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
+            else:
+                command += ["--compiler-options", "-fPIC"]
+            if enable_fast_math:
+                command += ["--use_fast_math"]
+            if ptxas_usage_level is not None:
+                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
+            if self.verbose:
+                command += ["--ptxas-options=--verbose"]
+            command += [
+                "-I" + CUTLASS_INCLUDE_DIR,
+            ]
+    
+        elif is_hip_target(target):
+            from tilelang.rocm.target import target_get_mcpu
+    
+            from tilelang.env import TILELANG_HIP_SAVE_TEMP_FILES
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+            rocm_path = find_rocm_path()
+            arch = target_get_mcpu(target) or get_rocm_arch(rocm_path)
+            command = [
+                find_hipcc(),
+                "-std=c++17",
+                "-fPIC",
+                f"--offload-arch={arch}",
+                "--shared",
+                src.name,
+                "-Rpass-analysis=kernel-resource-usage",
+            ]
+            if TILELANG_HIP_SAVE_TEMP_FILES != "0":
+                command += ["--save-temps", "-g"]
+        elif is_ascend_target(target):
+            from tilelang.contrib.bisheng import (
+                find_bisheng_path,
+                get_bisheng_compile_options,
+                get_target_npu_arch,
+                normalize_options,
+            )
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".asc", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".asc", ".so")
+    
+            npu_arch = get_target_npu_arch(target)
+            configured_options = normalize_options((self.pass_configs or {}).get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
+            explicit_options = normalize_options(self.compile_flags)
+            # Keep repeated option/value pairs such as -mllvm intact and ordered.
+            # Merge here to bypass the token deduplication below.
+            extra_compile_options = []
+            command = [
+                find_bisheng_path(),
+                *get_bisheng_compile_options(npu_arch),
+                *configured_options,
+                *explicit_options,
+                # Avoid using mmap to write linker output, thus more friendly for distributed FS
+                "-Wl,--no-mmap-output-file",
+                "--shared",
+                src.name,
+            ]
+        elif is_cpu_target(target):
+            from tilelang.contrib.cc import get_cplus_compiler
+            from tilelang.cpu.toolchain import get_compile_flags
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+    
+            command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            command += [
+                "-I" + TILELANG_TEMPLATE_PATH,
+            ]
+            command += get_compile_flags(target, self.pass_configs, execution_backend="cython")
+        else:
+            raise ValueError(f"Unsupported target: {target}")
+    
+        command += [
+            "-I" + TILELANG_TEMPLATE_PATH,
+        ]
+    
+        command += [item for item in extra_compile_options if item not in command]
+    
+        command += ["-o", libpath]
+    
+        src.write(self.lib_code)
+        src.flush()
+        if sys.platform == "win32":
+            src.close()
+    
+        # On Windows, two concerns matter for parallel autotune:
+        # 1. nvcc needs MSVC's host compiler env (cl.exe, INCLUDE, LIB).
+        # 2. Concurrent subprocesses sharing the parent's console handle can
+        #    deadlock when their output interleaves with tqdm progress bars.
+        # Pipe stdio + isolate stdin to make the launch self-contained.
+        run_kwargs: dict[str, Any] = {"timeout": timeout}
+        if sys.platform == "win32":
+            from tilelang.contrib.nvcc import get_nvcc_subprocess_env
+    
+            run_kwargs.update(
+                env=get_nvcc_subprocess_env(),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        if is_hip_target(target):
+            run_kwargs.setdefault("stdout", subprocess.PIPE)
+            run_kwargs.setdefault("stderr", subprocess.STDOUT)
+    
+        try:
+            if verbose:
+                print(f"compile_lib compilation command: {' '.join(command)}")
+            ret = subprocess.run(command, **run_kwargs)
+        except Exception as e:
+            raise RuntimeError(f"Compile kernel failed because of {e}") from e
+    
+        if ret.returncode != 0:
+            captured = ret.stdout.decode("utf-8", errors="replace") if ret.stdout else ""
+>           raise RuntimeError(f"Compilation Failed! {command}\n{captured}\n{self.lib_code}")
+E           RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.so']
+E           
+E           // tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+E           #include <tl_templates/cpp/common.h>
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(float* A, float* B, float* Clip, float* Max, float* Min, float* Relu);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(float* A, float* B, float* Clip, float* Max, float* Min, float* Relu) {
+E             for (int32_t i = 0; i < 64; ++i) {
+E               float4 v_ = *(float4*)(A + (i * 4));
+E               float4 v__1 = *(float4*)(B + (i * 4));
+E               *(float4*)(Min + (i * 4)) = ((v_) < (v__1) ? (v_) : (v__1));
+E             }
+E             for (int32_t i_1 = 0; i_1 < 64; ++i_1) {
+E               float4 v__2 = *(float4*)(A + (i_1 * 4));
+E               float4 v__3 = *(float4*)(B + (i_1 * 4));
+E               *(float4*)(Max + (i_1 * 4)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+E             }
+E             for (int32_t i_2 = 0; i_2 < 64; ++i_2) {
+E               float broadcast_var = 0.000000e+00f;
+E               float4 v__4 = *(float4*)(A + (i_2 * 4));
+E               float4 v__5 = (float4)(broadcast_var, broadcast_var, broadcast_var, broadcast_var);
+E               *(float4*)(Relu + (i_2 * 4)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+E             }
+E             for (int32_t i_3 = 0; i_3 < 64; ++i_3) {
+E               float broadcast_var_1 = -1.000000e+00f;
+E               float broadcast_var_2 = 1.000000e+00f;
+E               float4 v__6 = *(float4*)(A + (i_3 * 4));
+E               float4 v__7 = (float4)(broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1);
+E               float4 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+E               float4 v__9 = (float4)(broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2);
+E               *(float4*)(Clip + (i_3 * 4)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+E             }
+E             return 0;
+E           }
+E           
+E           
+E           #ifdef _WIN32
+E           #define TL_EXPORT __declspec(dllexport)
+E           #else
+E           #define TL_EXPORT
+E           #endif
+E           
+E           #define ERROR_BUF_SIZE 1024
+E           static char error_buf[ERROR_BUF_SIZE];
+E           
+E           extern "C" TL_EXPORT const char* get_last_error() {
+E               return error_buf;
+E           }
+E           
+E           extern "C" TL_EXPORT int init() {
+E               error_buf[0] = '\0';
+E               
+E               return 0;
+E           }
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t call(float* A, float* B, float* Min, float* Max, float* Relu, float* Clip) {
+E             return extrema_kernel(A, B, Clip, Max, Min, Relu);
+E           }
+
+tilelang/jit/adapter/libgen.py:225: RuntimeError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:32:14  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `extrema` with `out_idx=None`
+----------------------------- Captured stderr call -----------------------------
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp: In function ‘int32_t extrema_kernel(float*, float*, float*, float*, float*, float*)’:
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp:15:39: error: no match for ‘operator<’ (operand types are ‘float4’ {aka ‘vec_type<float, 4>’} and ‘float4’ {aka ‘vec_type<float, 4>’})
+   15 |     *(float4*)(Min + (i * 4)) = ((v_) < (v__1) ? (v_) : (v__1));
+      |                                  ~~~~ ^ ~~~~~~
+      |                                   |      |
+      |                                   |      vec_type<[...],[...]>
+      |                                   vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp:20:43: error: no match for ‘operator>’ (operand types are ‘float4’ {aka ‘vec_type<float, 4>’} and ‘float4’ {aka ‘vec_type<float, 4>’})
+   20 |     *(float4*)(Max + (i_1 * 4)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+      |                                    ~~~~~~ ^ ~~~~~~
+      |                                     |        |
+      |                                     |        vec_type<[...],[...]>
+      |                                     vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp:26:44: error: no match for ‘operator>’ (operand types are ‘float4’ {aka ‘vec_type<float, 4>’} and ‘float4’ {aka ‘vec_type<float, 4>’})
+   26 |     *(float4*)(Relu + (i_2 * 4)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+      |                                     ~~~~~~ ^ ~~~~~~
+      |                                      |        |
+      |                                      |        vec_type<[...],[...]>
+      |                                      vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp:33:26: error: no match for ‘operator>’ (operand types are ‘float4’ {aka ‘vec_type<float, 4>’} and ‘float4’ {aka ‘vec_type<float, 4>’})
+   33 |     float4 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+      |                   ~~~~~~ ^ ~~~~~~
+      |                    |        |
+      |                    |        vec_type<[...],[...]>
+      |                    vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp:35:44: error: no match for ‘operator<’ (operand types are ‘float4’ {aka ‘vec_type<float, 4>’} and ‘float4’ {aka ‘vec_type<float, 4>’})
+   35 |     *(float4*)(Clip + (i_3 * 4)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+      |                                     ~~~~~~ ^ ~~~~~~
+      |                                      |        |
+      |                                      |        vec_type<[...],[...]>
+      |                                      vec_type<[...],[...]>
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `extrema` with `out_idx=None`
+______________ test_vec_type_min_max_and_activations[256-float64] ______________
+
+dtype = 'float64', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64", "int32", "int64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_vec_type_min_max_and_activations(dtype, length):
+        @T.prim_func
+        def extrema(
+            A: T.Tensor((length,), dtype),
+            B: T.Tensor((length,), dtype),
+            Min: T.Tensor((length,), dtype),
+            Max: T.Tensor((length,), dtype),
+            Relu: T.Tensor((length,), dtype),
+            Clip: T.Tensor((length,), dtype),
+        ):
+            for i in T.Parallel(length):
+                Min[i] = T.min(A[i], B[i])
+            for i in T.Parallel(length):
+                Max[i] = T.max(A[i], B[i])
+            for i in T.Parallel(length):
+                Relu[i] = T.max(A[i], T.cast(0, dtype))
+            for i in T.Parallel(length):
+                Clip[i] = T.min(T.max(A[i], T.cast(-1, dtype)), T.cast(1, dtype))
+    
+>       kernel = tilelang.compile(extrema, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_vec_type.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:286: in _compile_and_create_adapter
+    adapter = self._create_adapter_from_artifact(
+tilelang/jit/kernel.py:372: in _create_adapter_from_artifact
+    adapter = create_adapter(
+tilelang/jit/kernel.py:347: in create_adapter
+    return adapter_cls(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/adapter/cython/adapter.py:165: in __init__
+    self.lib_generator.compile_lib()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tilelang.jit.adapter.libgen.LibraryGenerator object at 0x7f503493a150>
+timeout = None
+
+    def compile_lib(self, timeout: float = None):
+        target = self.target
+        verbose = self.verbose
+        extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
+        if is_cuda_target(target):
+            from tilelang.env import CUTLASS_INCLUDE_DIR
+    
+            _lib_ext = ".dll" if sys.platform == "win32" else ".so"
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cu", _lib_ext)
+    
+            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
+    
+            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
+            if ptxas_usage_level is not None:
+                ptxas_usage_level = int(ptxas_usage_level)
+            cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
+            target_arch, target_code = get_target_arch_and_code(target)
+            gencode_code = format_target_code_for_gencode(target_code)
+            if gencode_code is None:
+                gencode_code = f"sm_{target_arch}"
+            # CUDA 13.1 expands `nvcc --shared -arch=sm_90a` through an sm_90
+            # PTX pass, which rejects Hopper-only instructions such as
+            # setmaxnreg. Use explicit gencode so shared-library compilation
+            # preserves the requested accelerated target.
+            arch_flags = ["-gencode", f"arch=compute_{target_arch},code={gencode_code}"]
+    
+            command = [
+                get_nvcc_compiler(),
+                # tl_templates/cuda/reduce.h uses explicit lambda template
+                # parameters (`[&]<typename T>(T) { ... }`) which are a C++20
+                # feature.
+                "-std=c++20",
+                "-w",
+                "-Xcudafe",
+                "--diag_suppress=177",
+                "-lineinfo",
+                "--shared",
+                src.name,
+                *cuda_library_flags,
+                "-lcuda",
+                *arch_flags,
+            ]
+            if sys.platform == "win32":
+                # /Zc:__cplusplus forces MSVC to report the actual C++ standard
+                # via __cplusplus. Without it cuda.h's `alignas(128)` on
+                # CUtensorMap is dropped (it is gated on
+                # ``__cplusplus >= 201103L``), so NVCC emits a kernel param
+                # with .align 8 and cuLaunchKernel later fails with
+                # CUDA_ERROR_MISALIGNED_ADDRESS.
+                command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
+            else:
+                command += ["--compiler-options", "-fPIC"]
+            if enable_fast_math:
+                command += ["--use_fast_math"]
+            if ptxas_usage_level is not None:
+                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
+            if self.verbose:
+                command += ["--ptxas-options=--verbose"]
+            command += [
+                "-I" + CUTLASS_INCLUDE_DIR,
+            ]
+    
+        elif is_hip_target(target):
+            from tilelang.rocm.target import target_get_mcpu
+    
+            from tilelang.env import TILELANG_HIP_SAVE_TEMP_FILES
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+            rocm_path = find_rocm_path()
+            arch = target_get_mcpu(target) or get_rocm_arch(rocm_path)
+            command = [
+                find_hipcc(),
+                "-std=c++17",
+                "-fPIC",
+                f"--offload-arch={arch}",
+                "--shared",
+                src.name,
+                "-Rpass-analysis=kernel-resource-usage",
+            ]
+            if TILELANG_HIP_SAVE_TEMP_FILES != "0":
+                command += ["--save-temps", "-g"]
+        elif is_ascend_target(target):
+            from tilelang.contrib.bisheng import (
+                find_bisheng_path,
+                get_bisheng_compile_options,
+                get_target_npu_arch,
+                normalize_options,
+            )
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".asc", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".asc", ".so")
+    
+            npu_arch = get_target_npu_arch(target)
+            configured_options = normalize_options((self.pass_configs or {}).get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
+            explicit_options = normalize_options(self.compile_flags)
+            # Keep repeated option/value pairs such as -mllvm intact and ordered.
+            # Merge here to bypass the token deduplication below.
+            extra_compile_options = []
+            command = [
+                find_bisheng_path(),
+                *get_bisheng_compile_options(npu_arch),
+                *configured_options,
+                *explicit_options,
+                # Avoid using mmap to write linker output, thus more friendly for distributed FS
+                "-Wl,--no-mmap-output-file",
+                "--shared",
+                src.name,
+            ]
+        elif is_cpu_target(target):
+            from tilelang.contrib.cc import get_cplus_compiler
+            from tilelang.cpu.toolchain import get_compile_flags
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+    
+            command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            command += [
+                "-I" + TILELANG_TEMPLATE_PATH,
+            ]
+            command += get_compile_flags(target, self.pass_configs, execution_backend="cython")
+        else:
+            raise ValueError(f"Unsupported target: {target}")
+    
+        command += [
+            "-I" + TILELANG_TEMPLATE_PATH,
+        ]
+    
+        command += [item for item in extra_compile_options if item not in command]
+    
+        command += ["-o", libpath]
+    
+        src.write(self.lib_code)
+        src.flush()
+        if sys.platform == "win32":
+            src.close()
+    
+        # On Windows, two concerns matter for parallel autotune:
+        # 1. nvcc needs MSVC's host compiler env (cl.exe, INCLUDE, LIB).
+        # 2. Concurrent subprocesses sharing the parent's console handle can
+        #    deadlock when their output interleaves with tqdm progress bars.
+        # Pipe stdio + isolate stdin to make the launch self-contained.
+        run_kwargs: dict[str, Any] = {"timeout": timeout}
+        if sys.platform == "win32":
+            from tilelang.contrib.nvcc import get_nvcc_subprocess_env
+    
+            run_kwargs.update(
+                env=get_nvcc_subprocess_env(),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        if is_hip_target(target):
+            run_kwargs.setdefault("stdout", subprocess.PIPE)
+            run_kwargs.setdefault("stderr", subprocess.STDOUT)
+    
+        try:
+            if verbose:
+                print(f"compile_lib compilation command: {' '.join(command)}")
+            ret = subprocess.run(command, **run_kwargs)
+        except Exception as e:
+            raise RuntimeError(f"Compile kernel failed because of {e}") from e
+    
+        if ret.returncode != 0:
+            captured = ret.stdout.decode("utf-8", errors="replace") if ret.stdout else ""
+>           raise RuntimeError(f"Compilation Failed! {command}\n{captured}\n{self.lib_code}")
+E           RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.so']
+E           
+E           // tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+E           #include <tl_templates/cpp/common.h>
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(double* A, double* B, double* Clip, double* Max, double* Min, double* Relu);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(double* A, double* B, double* Clip, double* Max, double* Min, double* Relu) {
+E             for (int32_t i = 0; i < 128; ++i) {
+E               double2 v_ = *(double2*)(A + (i * 2));
+E               double2 v__1 = *(double2*)(B + (i * 2));
+E               *(double2*)(Min + (i * 2)) = ((v_) < (v__1) ? (v_) : (v__1));
+E             }
+E             for (int32_t i_1 = 0; i_1 < 128; ++i_1) {
+E               double2 v__2 = *(double2*)(A + (i_1 * 2));
+E               double2 v__3 = *(double2*)(B + (i_1 * 2));
+E               *(double2*)(Max + (i_1 * 2)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+E             }
+E             for (int32_t i_2 = 0; i_2 < 128; ++i_2) {
+E               double broadcast_var = 0.000000e+00;
+E               double2 v__4 = *(double2*)(A + (i_2 * 2));
+E               double2 v__5 = (double2)(broadcast_var, broadcast_var);
+E               *(double2*)(Relu + (i_2 * 2)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+E             }
+E             for (int32_t i_3 = 0; i_3 < 128; ++i_3) {
+E               double broadcast_var_1 = -1.000000e+00;
+E               double broadcast_var_2 = 1.000000e+00;
+E               double2 v__6 = *(double2*)(A + (i_3 * 2));
+E               double2 v__7 = (double2)(broadcast_var_1, broadcast_var_1);
+E               double2 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+E               double2 v__9 = (double2)(broadcast_var_2, broadcast_var_2);
+E               *(double2*)(Clip + (i_3 * 2)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+E             }
+E             return 0;
+E           }
+E           
+E           
+E           #ifdef _WIN32
+E           #define TL_EXPORT __declspec(dllexport)
+E           #else
+E           #define TL_EXPORT
+E           #endif
+E           
+E           #define ERROR_BUF_SIZE 1024
+E           static char error_buf[ERROR_BUF_SIZE];
+E           
+E           extern "C" TL_EXPORT const char* get_last_error() {
+E               return error_buf;
+E           }
+E           
+E           extern "C" TL_EXPORT int init() {
+E               error_buf[0] = '\0';
+E               
+E               return 0;
+E           }
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t call(double* A, double* B, double* Min, double* Max, double* Relu, double* Clip) {
+E             return extrema_kernel(A, B, Clip, Max, Min, Relu);
+E           }
+
+tilelang/jit/adapter/libgen.py:225: RuntimeError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:32:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `extrema` with `out_idx=None`
+----------------------------- Captured stderr call -----------------------------
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp: In function ‘int32_t extrema_kernel(double*, double*, double*, double*, double*, double*)’:
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp:15:40: error: no match for ‘operator<’ (operand types are ‘double2’ {aka ‘vec_type<double, 2>’} and ‘double2’ {aka ‘vec_type<double, 2>’})
+   15 |     *(double2*)(Min + (i * 2)) = ((v_) < (v__1) ? (v_) : (v__1));
+      |                                   ~~~~ ^ ~~~~~~
+      |                                    |      |
+      |                                    |      vec_type<[...],[...]>
+      |                                    vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp:20:44: error: no match for ‘operator>’ (operand types are ‘double2’ {aka ‘vec_type<double, 2>’} and ‘double2’ {aka ‘vec_type<double, 2>’})
+   20 |     *(double2*)(Max + (i_1 * 2)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+      |                                     ~~~~~~ ^ ~~~~~~
+      |                                      |        |
+      |                                      |        vec_type<[...],[...]>
+      |                                      vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp:26:45: error: no match for ‘operator>’ (operand types are ‘double2’ {aka ‘vec_type<double, 2>’} and ‘double2’ {aka ‘vec_type<double, 2>’})
+   26 |     *(double2*)(Relu + (i_2 * 2)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+      |                                      ~~~~~~ ^ ~~~~~~
+      |                                       |        |
+      |                                       |        vec_type<[...],[...]>
+      |                                       vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp:33:27: error: no match for ‘operator>’ (operand types are ‘double2’ {aka ‘vec_type<double, 2>’} and ‘double2’ {aka ‘vec_type<double, 2>’})
+   33 |     double2 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+      |                    ~~~~~~ ^ ~~~~~~
+      |                     |        |
+      |                     |        vec_type<[...],[...]>
+      |                     vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp:35:45: error: no match for ‘operator<’ (operand types are ‘double2’ {aka ‘vec_type<double, 2>’} and ‘double2’ {aka ‘vec_type<double, 2>’})
+   35 |     *(double2*)(Clip + (i_3 * 2)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+      |                                      ~~~~~~ ^ ~~~~~~
+      |                                       |        |
+      |                                       |        vec_type<[...],[...]>
+      |                                       vec_type<[...],[...]>
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `extrema` with `out_idx=None`
+_______________ test_vec_type_min_max_and_activations[256-int32] _______________
+
+dtype = 'int32', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64", "int32", "int64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_vec_type_min_max_and_activations(dtype, length):
+        @T.prim_func
+        def extrema(
+            A: T.Tensor((length,), dtype),
+            B: T.Tensor((length,), dtype),
+            Min: T.Tensor((length,), dtype),
+            Max: T.Tensor((length,), dtype),
+            Relu: T.Tensor((length,), dtype),
+            Clip: T.Tensor((length,), dtype),
+        ):
+            for i in T.Parallel(length):
+                Min[i] = T.min(A[i], B[i])
+            for i in T.Parallel(length):
+                Max[i] = T.max(A[i], B[i])
+            for i in T.Parallel(length):
+                Relu[i] = T.max(A[i], T.cast(0, dtype))
+            for i in T.Parallel(length):
+                Clip[i] = T.min(T.max(A[i], T.cast(-1, dtype)), T.cast(1, dtype))
+    
+>       kernel = tilelang.compile(extrema, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_vec_type.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:286: in _compile_and_create_adapter
+    adapter = self._create_adapter_from_artifact(
+tilelang/jit/kernel.py:372: in _create_adapter_from_artifact
+    adapter = create_adapter(
+tilelang/jit/kernel.py:347: in create_adapter
+    return adapter_cls(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/adapter/cython/adapter.py:165: in __init__
+    self.lib_generator.compile_lib()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tilelang.jit.adapter.libgen.LibraryGenerator object at 0x7f50349813a0>
+timeout = None
+
+    def compile_lib(self, timeout: float = None):
+        target = self.target
+        verbose = self.verbose
+        extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
+        if is_cuda_target(target):
+            from tilelang.env import CUTLASS_INCLUDE_DIR
+    
+            _lib_ext = ".dll" if sys.platform == "win32" else ".so"
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cu", _lib_ext)
+    
+            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
+    
+            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
+            if ptxas_usage_level is not None:
+                ptxas_usage_level = int(ptxas_usage_level)
+            cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
+            target_arch, target_code = get_target_arch_and_code(target)
+            gencode_code = format_target_code_for_gencode(target_code)
+            if gencode_code is None:
+                gencode_code = f"sm_{target_arch}"
+            # CUDA 13.1 expands `nvcc --shared -arch=sm_90a` through an sm_90
+            # PTX pass, which rejects Hopper-only instructions such as
+            # setmaxnreg. Use explicit gencode so shared-library compilation
+            # preserves the requested accelerated target.
+            arch_flags = ["-gencode", f"arch=compute_{target_arch},code={gencode_code}"]
+    
+            command = [
+                get_nvcc_compiler(),
+                # tl_templates/cuda/reduce.h uses explicit lambda template
+                # parameters (`[&]<typename T>(T) { ... }`) which are a C++20
+                # feature.
+                "-std=c++20",
+                "-w",
+                "-Xcudafe",
+                "--diag_suppress=177",
+                "-lineinfo",
+                "--shared",
+                src.name,
+                *cuda_library_flags,
+                "-lcuda",
+                *arch_flags,
+            ]
+            if sys.platform == "win32":
+                # /Zc:__cplusplus forces MSVC to report the actual C++ standard
+                # via __cplusplus. Without it cuda.h's `alignas(128)` on
+                # CUtensorMap is dropped (it is gated on
+                # ``__cplusplus >= 201103L``), so NVCC emits a kernel param
+                # with .align 8 and cuLaunchKernel later fails with
+                # CUDA_ERROR_MISALIGNED_ADDRESS.
+                command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
+            else:
+                command += ["--compiler-options", "-fPIC"]
+            if enable_fast_math:
+                command += ["--use_fast_math"]
+            if ptxas_usage_level is not None:
+                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
+            if self.verbose:
+                command += ["--ptxas-options=--verbose"]
+            command += [
+                "-I" + CUTLASS_INCLUDE_DIR,
+            ]
+    
+        elif is_hip_target(target):
+            from tilelang.rocm.target import target_get_mcpu
+    
+            from tilelang.env import TILELANG_HIP_SAVE_TEMP_FILES
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+            rocm_path = find_rocm_path()
+            arch = target_get_mcpu(target) or get_rocm_arch(rocm_path)
+            command = [
+                find_hipcc(),
+                "-std=c++17",
+                "-fPIC",
+                f"--offload-arch={arch}",
+                "--shared",
+                src.name,
+                "-Rpass-analysis=kernel-resource-usage",
+            ]
+            if TILELANG_HIP_SAVE_TEMP_FILES != "0":
+                command += ["--save-temps", "-g"]
+        elif is_ascend_target(target):
+            from tilelang.contrib.bisheng import (
+                find_bisheng_path,
+                get_bisheng_compile_options,
+                get_target_npu_arch,
+                normalize_options,
+            )
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".asc", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".asc", ".so")
+    
+            npu_arch = get_target_npu_arch(target)
+            configured_options = normalize_options((self.pass_configs or {}).get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
+            explicit_options = normalize_options(self.compile_flags)
+            # Keep repeated option/value pairs such as -mllvm intact and ordered.
+            # Merge here to bypass the token deduplication below.
+            extra_compile_options = []
+            command = [
+                find_bisheng_path(),
+                *get_bisheng_compile_options(npu_arch),
+                *configured_options,
+                *explicit_options,
+                # Avoid using mmap to write linker output, thus more friendly for distributed FS
+                "-Wl,--no-mmap-output-file",
+                "--shared",
+                src.name,
+            ]
+        elif is_cpu_target(target):
+            from tilelang.contrib.cc import get_cplus_compiler
+            from tilelang.cpu.toolchain import get_compile_flags
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+    
+            command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            command += [
+                "-I" + TILELANG_TEMPLATE_PATH,
+            ]
+            command += get_compile_flags(target, self.pass_configs, execution_backend="cython")
+        else:
+            raise ValueError(f"Unsupported target: {target}")
+    
+        command += [
+            "-I" + TILELANG_TEMPLATE_PATH,
+        ]
+    
+        command += [item for item in extra_compile_options if item not in command]
+    
+        command += ["-o", libpath]
+    
+        src.write(self.lib_code)
+        src.flush()
+        if sys.platform == "win32":
+            src.close()
+    
+        # On Windows, two concerns matter for parallel autotune:
+        # 1. nvcc needs MSVC's host compiler env (cl.exe, INCLUDE, LIB).
+        # 2. Concurrent subprocesses sharing the parent's console handle can
+        #    deadlock when their output interleaves with tqdm progress bars.
+        # Pipe stdio + isolate stdin to make the launch self-contained.
+        run_kwargs: dict[str, Any] = {"timeout": timeout}
+        if sys.platform == "win32":
+            from tilelang.contrib.nvcc import get_nvcc_subprocess_env
+    
+            run_kwargs.update(
+                env=get_nvcc_subprocess_env(),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        if is_hip_target(target):
+            run_kwargs.setdefault("stdout", subprocess.PIPE)
+            run_kwargs.setdefault("stderr", subprocess.STDOUT)
+    
+        try:
+            if verbose:
+                print(f"compile_lib compilation command: {' '.join(command)}")
+            ret = subprocess.run(command, **run_kwargs)
+        except Exception as e:
+            raise RuntimeError(f"Compile kernel failed because of {e}") from e
+    
+        if ret.returncode != 0:
+            captured = ret.stdout.decode("utf-8", errors="replace") if ret.stdout else ""
+>           raise RuntimeError(f"Compilation Failed! {command}\n{captured}\n{self.lib_code}")
+E           RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.so']
+E           
+E           // tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+E           #include <tl_templates/cpp/common.h>
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(int32_t* A, int32_t* B, int32_t* Clip, int32_t* Max, int32_t* Min, int32_t* Relu);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(int32_t* A, int32_t* B, int32_t* Clip, int32_t* Max, int32_t* Min, int32_t* Relu) {
+E             for (int32_t i = 0; i < 64; ++i) {
+E               int32_t4 v_ = *(int32_t4*)(A + (i * 4));
+E               int32_t4 v__1 = *(int32_t4*)(B + (i * 4));
+E               *(int32_t4*)(Min + (i * 4)) = ((v_) < (v__1) ? (v_) : (v__1));
+E             }
+E             for (int32_t i_1 = 0; i_1 < 64; ++i_1) {
+E               int32_t4 v__2 = *(int32_t4*)(A + (i_1 * 4));
+E               int32_t4 v__3 = *(int32_t4*)(B + (i_1 * 4));
+E               *(int32_t4*)(Max + (i_1 * 4)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+E             }
+E             for (int32_t i_2 = 0; i_2 < 64; ++i_2) {
+E               int32_t broadcast_var = 0;
+E               int32_t4 v__4 = *(int32_t4*)(A + (i_2 * 4));
+E               int32_t4 v__5 = (int32_t4)(broadcast_var, broadcast_var, broadcast_var, broadcast_var);
+E               *(int32_t4*)(Relu + (i_2 * 4)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+E             }
+E             for (int32_t i_3 = 0; i_3 < 64; ++i_3) {
+E               int32_t broadcast_var_1 = -1;
+E               int32_t broadcast_var_2 = 1;
+E               int32_t4 v__6 = *(int32_t4*)(A + (i_3 * 4));
+E               int32_t4 v__7 = (int32_t4)(broadcast_var_1, broadcast_var_1, broadcast_var_1, broadcast_var_1);
+E               int32_t4 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+E               int32_t4 v__9 = (int32_t4)(broadcast_var_2, broadcast_var_2, broadcast_var_2, broadcast_var_2);
+E               *(int32_t4*)(Clip + (i_3 * 4)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+E             }
+E             return 0;
+E           }
+E           
+E           
+E           #ifdef _WIN32
+E           #define TL_EXPORT __declspec(dllexport)
+E           #else
+E           #define TL_EXPORT
+E           #endif
+E           
+E           #define ERROR_BUF_SIZE 1024
+E           static char error_buf[ERROR_BUF_SIZE];
+E           
+E           extern "C" TL_EXPORT const char* get_last_error() {
+E               return error_buf;
+E           }
+E           
+E           extern "C" TL_EXPORT int init() {
+E               error_buf[0] = '\0';
+E               
+E               return 0;
+E           }
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t call(int32_t* A, int32_t* B, int32_t* Min, int32_t* Max, int32_t* Relu, int32_t* Clip) {
+E             return extrema_kernel(A, B, Clip, Max, Min, Relu);
+E           }
+
+tilelang/jit/adapter/libgen.py:225: RuntimeError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:32:16  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `extrema` with `out_idx=None`
+----------------------------- Captured stderr call -----------------------------
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp: In function ‘int32_t extrema_kernel(int32_t*, int32_t*, int32_t*, int32_t*, int32_t*, int32_t*)’:
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp:15:41: error: no match for ‘operator<’ (operand types are ‘int32_t4’ {aka ‘vec_type<int, 4>’} and ‘int32_t4’ {aka ‘vec_type<int, 4>’})
+   15 |     *(int32_t4*)(Min + (i * 4)) = ((v_) < (v__1) ? (v_) : (v__1));
+      |                                    ~~~~ ^ ~~~~~~
+      |                                     |      |
+      |                                     |      vec_type<[...],[...]>
+      |                                     vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp:20:45: error: no match for ‘operator>’ (operand types are ‘int32_t4’ {aka ‘vec_type<int, 4>’} and ‘int32_t4’ {aka ‘vec_type<int, 4>’})
+   20 |     *(int32_t4*)(Max + (i_1 * 4)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+      |                                      ~~~~~~ ^ ~~~~~~
+      |                                       |        |
+      |                                       |        vec_type<[...],[...]>
+      |                                       vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp:26:46: error: no match for ‘operator>’ (operand types are ‘int32_t4’ {aka ‘vec_type<int, 4>’} and ‘int32_t4’ {aka ‘vec_type<int, 4>’})
+   26 |     *(int32_t4*)(Relu + (i_2 * 4)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+      |                                       ~~~~~~ ^ ~~~~~~
+      |                                        |        |
+      |                                        |        vec_type<[...],[...]>
+      |                                        vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp:33:28: error: no match for ‘operator>’ (operand types are ‘int32_t4’ {aka ‘vec_type<int, 4>’} and ‘int32_t4’ {aka ‘vec_type<int, 4>’})
+   33 |     int32_t4 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+      |                     ~~~~~~ ^ ~~~~~~
+      |                      |        |
+      |                      |        vec_type<[...],[...]>
+      |                      vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp:35:46: error: no match for ‘operator<’ (operand types are ‘int32_t4’ {aka ‘vec_type<int, 4>’} and ‘int32_t4’ {aka ‘vec_type<int, 4>’})
+   35 |     *(int32_t4*)(Clip + (i_3 * 4)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+      |                                       ~~~~~~ ^ ~~~~~~
+      |                                        |        |
+      |                                        |        vec_type<[...],[...]>
+      |                                        vec_type<[...],[...]>
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `extrema` with `out_idx=None`
+_______________ test_vec_type_min_max_and_activations[256-int64] _______________
+
+dtype = 'int64', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64", "int32", "int64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_vec_type_min_max_and_activations(dtype, length):
+        @T.prim_func
+        def extrema(
+            A: T.Tensor((length,), dtype),
+            B: T.Tensor((length,), dtype),
+            Min: T.Tensor((length,), dtype),
+            Max: T.Tensor((length,), dtype),
+            Relu: T.Tensor((length,), dtype),
+            Clip: T.Tensor((length,), dtype),
+        ):
+            for i in T.Parallel(length):
+                Min[i] = T.min(A[i], B[i])
+            for i in T.Parallel(length):
+                Max[i] = T.max(A[i], B[i])
+            for i in T.Parallel(length):
+                Relu[i] = T.max(A[i], T.cast(0, dtype))
+            for i in T.Parallel(length):
+                Clip[i] = T.min(T.max(A[i], T.cast(-1, dtype)), T.cast(1, dtype))
+    
+>       kernel = tilelang.compile(extrema, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_vec_type.py:112: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:286: in _compile_and_create_adapter
+    adapter = self._create_adapter_from_artifact(
+tilelang/jit/kernel.py:372: in _create_adapter_from_artifact
+    adapter = create_adapter(
+tilelang/jit/kernel.py:347: in create_adapter
+    return adapter_cls(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/adapter/cython/adapter.py:165: in __init__
+    self.lib_generator.compile_lib()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tilelang.jit.adapter.libgen.LibraryGenerator object at 0x7f50349d13d0>
+timeout = None
+
+    def compile_lib(self, timeout: float = None):
+        target = self.target
+        verbose = self.verbose
+        extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
+        if is_cuda_target(target):
+            from tilelang.env import CUTLASS_INCLUDE_DIR
+    
+            _lib_ext = ".dll" if sys.platform == "win32" else ".so"
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cu", _lib_ext)
+    
+            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
+    
+            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
+            if ptxas_usage_level is not None:
+                ptxas_usage_level = int(ptxas_usage_level)
+            cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
+            target_arch, target_code = get_target_arch_and_code(target)
+            gencode_code = format_target_code_for_gencode(target_code)
+            if gencode_code is None:
+                gencode_code = f"sm_{target_arch}"
+            # CUDA 13.1 expands `nvcc --shared -arch=sm_90a` through an sm_90
+            # PTX pass, which rejects Hopper-only instructions such as
+            # setmaxnreg. Use explicit gencode so shared-library compilation
+            # preserves the requested accelerated target.
+            arch_flags = ["-gencode", f"arch=compute_{target_arch},code={gencode_code}"]
+    
+            command = [
+                get_nvcc_compiler(),
+                # tl_templates/cuda/reduce.h uses explicit lambda template
+                # parameters (`[&]<typename T>(T) { ... }`) which are a C++20
+                # feature.
+                "-std=c++20",
+                "-w",
+                "-Xcudafe",
+                "--diag_suppress=177",
+                "-lineinfo",
+                "--shared",
+                src.name,
+                *cuda_library_flags,
+                "-lcuda",
+                *arch_flags,
+            ]
+            if sys.platform == "win32":
+                # /Zc:__cplusplus forces MSVC to report the actual C++ standard
+                # via __cplusplus. Without it cuda.h's `alignas(128)` on
+                # CUtensorMap is dropped (it is gated on
+                # ``__cplusplus >= 201103L``), so NVCC emits a kernel param
+                # with .align 8 and cuLaunchKernel later fails with
+                # CUDA_ERROR_MISALIGNED_ADDRESS.
+                command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
+            else:
+                command += ["--compiler-options", "-fPIC"]
+            if enable_fast_math:
+                command += ["--use_fast_math"]
+            if ptxas_usage_level is not None:
+                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
+            if self.verbose:
+                command += ["--ptxas-options=--verbose"]
+            command += [
+                "-I" + CUTLASS_INCLUDE_DIR,
+            ]
+    
+        elif is_hip_target(target):
+            from tilelang.rocm.target import target_get_mcpu
+    
+            from tilelang.env import TILELANG_HIP_SAVE_TEMP_FILES
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+            rocm_path = find_rocm_path()
+            arch = target_get_mcpu(target) or get_rocm_arch(rocm_path)
+            command = [
+                find_hipcc(),
+                "-std=c++17",
+                "-fPIC",
+                f"--offload-arch={arch}",
+                "--shared",
+                src.name,
+                "-Rpass-analysis=kernel-resource-usage",
+            ]
+            if TILELANG_HIP_SAVE_TEMP_FILES != "0":
+                command += ["--save-temps", "-g"]
+        elif is_ascend_target(target):
+            from tilelang.contrib.bisheng import (
+                find_bisheng_path,
+                get_bisheng_compile_options,
+                get_target_npu_arch,
+                normalize_options,
+            )
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".asc", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".asc", ".so")
+    
+            npu_arch = get_target_npu_arch(target)
+            configured_options = normalize_options((self.pass_configs or {}).get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
+            explicit_options = normalize_options(self.compile_flags)
+            # Keep repeated option/value pairs such as -mllvm intact and ordered.
+            # Merge here to bypass the token deduplication below.
+            extra_compile_options = []
+            command = [
+                find_bisheng_path(),
+                *get_bisheng_compile_options(npu_arch),
+                *configured_options,
+                *explicit_options,
+                # Avoid using mmap to write linker output, thus more friendly for distributed FS
+                "-Wl,--no-mmap-output-file",
+                "--shared",
+                src.name,
+            ]
+        elif is_cpu_target(target):
+            from tilelang.contrib.cc import get_cplus_compiler
+            from tilelang.cpu.toolchain import get_compile_flags
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+    
+            command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            command += [
+                "-I" + TILELANG_TEMPLATE_PATH,
+            ]
+            command += get_compile_flags(target, self.pass_configs, execution_backend="cython")
+        else:
+            raise ValueError(f"Unsupported target: {target}")
+    
+        command += [
+            "-I" + TILELANG_TEMPLATE_PATH,
+        ]
+    
+        command += [item for item in extra_compile_options if item not in command]
+    
+        command += ["-o", libpath]
+    
+        src.write(self.lib_code)
+        src.flush()
+        if sys.platform == "win32":
+            src.close()
+    
+        # On Windows, two concerns matter for parallel autotune:
+        # 1. nvcc needs MSVC's host compiler env (cl.exe, INCLUDE, LIB).
+        # 2. Concurrent subprocesses sharing the parent's console handle can
+        #    deadlock when their output interleaves with tqdm progress bars.
+        # Pipe stdio + isolate stdin to make the launch self-contained.
+        run_kwargs: dict[str, Any] = {"timeout": timeout}
+        if sys.platform == "win32":
+            from tilelang.contrib.nvcc import get_nvcc_subprocess_env
+    
+            run_kwargs.update(
+                env=get_nvcc_subprocess_env(),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        if is_hip_target(target):
+            run_kwargs.setdefault("stdout", subprocess.PIPE)
+            run_kwargs.setdefault("stderr", subprocess.STDOUT)
+    
+        try:
+            if verbose:
+                print(f"compile_lib compilation command: {' '.join(command)}")
+            ret = subprocess.run(command, **run_kwargs)
+        except Exception as e:
+            raise RuntimeError(f"Compile kernel failed because of {e}") from e
+    
+        if ret.returncode != 0:
+            captured = ret.stdout.decode("utf-8", errors="replace") if ret.stdout else ""
+>           raise RuntimeError(f"Compilation Failed! {command}\n{captured}\n{self.lib_code}")
+E           RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.so']
+E           
+E           // tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+E           #include <tl_templates/cpp/common.h>
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(int64_t* A, int64_t* B, int64_t* Clip, int64_t* Max, int64_t* Min, int64_t* Relu);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t extrema_kernel(int64_t* A, int64_t* B, int64_t* Clip, int64_t* Max, int64_t* Min, int64_t* Relu) {
+E             for (int32_t i = 0; i < 128; ++i) {
+E               int64_t2 v_ = *(int64_t2*)(A + (i * 2));
+E               int64_t2 v__1 = *(int64_t2*)(B + (i * 2));
+E               *(int64_t2*)(Min + (i * 2)) = ((v_) < (v__1) ? (v_) : (v__1));
+E             }
+E             for (int32_t i_1 = 0; i_1 < 128; ++i_1) {
+E               int64_t2 v__2 = *(int64_t2*)(A + (i_1 * 2));
+E               int64_t2 v__3 = *(int64_t2*)(B + (i_1 * 2));
+E               *(int64_t2*)(Max + (i_1 * 2)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+E             }
+E             for (int32_t i_2 = 0; i_2 < 128; ++i_2) {
+E               int64_t broadcast_var = (int64_t)0;
+E               int64_t2 v__4 = *(int64_t2*)(A + (i_2 * 2));
+E               int64_t2 v__5 = (int64_t2)(broadcast_var, broadcast_var);
+E               *(int64_t2*)(Relu + (i_2 * 2)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+E             }
+E             for (int32_t i_3 = 0; i_3 < 128; ++i_3) {
+E               int64_t broadcast_var_1 = (int64_t)-1;
+E               int64_t broadcast_var_2 = (int64_t)1;
+E               int64_t2 v__6 = *(int64_t2*)(A + (i_3 * 2));
+E               int64_t2 v__7 = (int64_t2)(broadcast_var_1, broadcast_var_1);
+E               int64_t2 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+E               int64_t2 v__9 = (int64_t2)(broadcast_var_2, broadcast_var_2);
+E               *(int64_t2*)(Clip + (i_3 * 2)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+E             }
+E             return 0;
+E           }
+E           
+E           
+E           #ifdef _WIN32
+E           #define TL_EXPORT __declspec(dllexport)
+E           #else
+E           #define TL_EXPORT
+E           #endif
+E           
+E           #define ERROR_BUF_SIZE 1024
+E           static char error_buf[ERROR_BUF_SIZE];
+E           
+E           extern "C" TL_EXPORT const char* get_last_error() {
+E               return error_buf;
+E           }
+E           
+E           extern "C" TL_EXPORT int init() {
+E               error_buf[0] = '\0';
+E               
+E               return 0;
+E           }
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t call(int64_t* A, int64_t* B, int64_t* Min, int64_t* Max, int64_t* Relu, int64_t* Clip) {
+E             return extrema_kernel(A, B, Clip, Max, Min, Relu);
+E           }
+
+tilelang/jit/adapter/libgen.py:225: RuntimeError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:32:17  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `extrema` with `out_idx=None`
+----------------------------- Captured stderr call -----------------------------
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp: In function ‘int32_t extrema_kernel(int64_t*, int64_t*, int64_t*, int64_t*, int64_t*, int64_t*)’:
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp:15:41: error: no match for ‘operator<’ (operand types are ‘int64_t2’ {aka ‘vec_type<long int, 2>’} and ‘int64_t2’ {aka ‘vec_type<long int, 2>’})
+   15 |     *(int64_t2*)(Min + (i * 2)) = ((v_) < (v__1) ? (v_) : (v__1));
+      |                                    ~~~~ ^ ~~~~~~
+      |                                     |      |
+      |                                     |      vec_type<[...],[...]>
+      |                                     vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp:20:45: error: no match for ‘operator>’ (operand types are ‘int64_t2’ {aka ‘vec_type<long int, 2>’} and ‘int64_t2’ {aka ‘vec_type<long int, 2>’})
+   20 |     *(int64_t2*)(Max + (i_1 * 2)) = ((v__2) > (v__3) ? (v__2) : (v__3));
+      |                                      ~~~~~~ ^ ~~~~~~
+      |                                       |        |
+      |                                       |        vec_type<[...],[...]>
+      |                                       vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp:26:46: error: no match for ‘operator>’ (operand types are ‘int64_t2’ {aka ‘vec_type<long int, 2>’} and ‘int64_t2’ {aka ‘vec_type<long int, 2>’})
+   26 |     *(int64_t2*)(Relu + (i_2 * 2)) = ((v__4) > (v__5) ? (v__4) : (v__5));
+      |                                       ~~~~~~ ^ ~~~~~~
+      |                                        |        |
+      |                                        |        vec_type<[...],[...]>
+      |                                        vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp:33:28: error: no match for ‘operator>’ (operand types are ‘int64_t2’ {aka ‘vec_type<long int, 2>’} and ‘int64_t2’ {aka ‘vec_type<long int, 2>’})
+   33 |     int64_t2 v__8 = (v__6) > (v__7) ? (v__6) : (v__7);
+      |                     ~~~~~~ ^ ~~~~~~
+      |                      |        |
+      |                      |        vec_type<[...],[...]>
+      |                      vec_type<[...],[...]>
+/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp:35:46: error: no match for ‘operator<’ (operand types are ‘int64_t2’ {aka ‘vec_type<long int, 2>’} and ‘int64_t2’ {aka ‘vec_type<long int, 2>’})
+   35 |     *(int64_t2*)(Clip + (i_3 * 2)) = ((v__8) < (v__9) ? (v__8) : (v__9));
+      |                                       ~~~~~~ ^ ~~~~~~
+      |                                        |        |
+      |                                        |        vec_type<[...],[...]>
+      |                                        vec_type<[...],[...]>/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpqv1eyqxi.cpp' mode='w' encoding='UTF-8'>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp4tttu3te.cpp' mode='w' encoding='UTF-8'>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmpnvs55q0s.cpp' mode='w' encoding='UTF-8'>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/workspace/scratch/bca8d20cf45d/shared-py/lib/python3.12/site-packages/_pytest/unraisableexception.py:29: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp1au835c5.cpp' mode='w' encoding='UTF-8'>
+  gc.collect()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `extrema` with `out_idx=None`
+=========================== short test summary info ============================
+FAILED testing/python/cpu/test_tilelang_cpu_vec_type.py::test_vec_type_min_max_and_activations[256-float16]
+FAILED testing/python/cpu/test_tilelang_cpu_vec_type.py::test_vec_type_min_max_and_activations[256-float32]
+FAILED testing/python/cpu/test_tilelang_cpu_vec_type.py::test_vec_type_min_max_and_activations[256-float64]
+FAILED testing/python/cpu/test_tilelang_cpu_vec_type.py::test_vec_type_min_max_and_activations[256-int32]
+FAILED testing/python/cpu/test_tilelang_cpu_vec_type.py::test_vec_type_min_max_and_activations[256-int64]
+5 failed, 7 passed in 41.59s
