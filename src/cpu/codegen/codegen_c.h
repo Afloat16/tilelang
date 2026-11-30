@@ -6,6 +6,7 @@
 #define TILELANG_CPU_CODEGEN_CODEGEN_C_H_
 
 #include "support/check.h"
+#include <cstddef>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -66,6 +67,9 @@ public:
   ffi::Array<ffi::String> GetFunctionNames() { return function_names_; }
 
 private:
+  // Conservative per-function budget for statically emitted local arrays.
+  std::size_t stack_allocation_bytes_ = 0;
+
   /* \brief Internal structure to store information about function calls */
   struct FunctionInfo {
     /* \brief function name */
