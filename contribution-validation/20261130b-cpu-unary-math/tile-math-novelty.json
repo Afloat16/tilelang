@@ -1,0 +1,95 @@
+{
+  "repository": "tile-ai/tilelang",
+  "base_sha": "20f39b93c48fd98b930fac68adfe2b2ccbebebe9",
+  "latest_upstream_sha": "1413cb19791c79313a14b7cd0c016f1a28fc488e",
+  "latest_upstream_delta": "Only #3326, four Ascend files; CPU source and contribution rules unchanged.",
+  "author_prs_all_states": [
+    {
+      "number": 3856,
+      "title": "Distinguish missing prerequisites and crashes in host check summaries",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3856"
+    },
+    {
+      "number": 3828,
+      "title": "Reject invalid measurements before comparing performance runs",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3828"
+    },
+    {
+      "number": 3799,
+      "title": "[BugFix][Profiler] Support redirected streams during output suppression",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3799"
+    },
+    {
+      "number": 3798,
+      "title": "[BugFix][Profiler] Validate output counts and shapes in consistency checks",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3798"
+    },
+    {
+      "number": 3797,
+      "title": "[BugFix][Profiler] Reject missing kernel outputs during validation",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3797"
+    },
+    {
+      "number": 3718,
+      "title": "[BugFix][NVCC] Honor target architectures in Tensor Core detection",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3718"
+    },
+    {
+      "number": 3717,
+      "title": "[BugFix][Profiler] Resolve compound symbolic input shapes",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3717"
+    },
+    {
+      "number": 3716,
+      "title": "[BugFix][Autotuner] Canonicalize target dictionary cache keys",
+      "state": "open",
+      "url": "https://github.com/tile-ai/tilelang/pull/3716"
+    },
+    {
+      "number": 3357,
+      "title": "[BugFix][Profiler] Use the current CUDA device when no device is specified",
+      "state": "closed",
+      "url": "https://github.com/tile-ai/tilelang/pull/3357"
+    }
+  ],
+  "upstream_commits_checked": 2234,
+  "source_sha": "212b9270d8c22ad5e97a2d167e203f566accd707",
+  "fork_branches_checked": 43,
+  "fork_codegen_variants": 3,
+  "fork_common_h_variants": 5,
+  "fork_cpu_intrin_rule_files": 0,
+  "related_prior_patches": [
+    {
+      "number": 2286,
+      "scope": "HIP-only scalarization/dispatch of vector math, using existing HIP PrintCallExtern packed lane machinery; the actual patch touches no CPU backend. This CPU patch instead handles unresolved typed intrinsic calls in CPU C codegen and uses ADL-aware typed C++ helpers. No code is copied from the HIP patch."
+    },
+    {
+      "number": 2734,
+      "scope": "Adds public CPU language exports. No CPU C vector or FP16 math lowering."
+    },
+    {
+      "number": 3172,
+      "scope": "CUDA FP16 inverse and binary math handling. No CPU codegen or C++ vector math."
+    },
+    {
+      "number": 3205,
+      "scope": "Separate clamp helper and NaN semantics, later reverted; no unary CPU math implementation."
+    }
+  ],
+  "history_scan": "git log --all -G CPUMath|c.FLowerIntrinsic|tl::exp|tl::tanh over CPU source and common.h finds no prior CPU unary lowering; 43 previous source/validation/evidence branches checked, excluding the current proposal itself.",
+  "scope": "One CPU math lowering root cause: vector FP16/FP32/FP64 and scalar FP16 math calls remain unresolved after standard CPU lowering. Twenty-five operators are covered in one change; operators not marked vectorizable by TVM retain scalar loops.",
+  "capacity": {
+    "open_prs": 8,
+    "limit": 20,
+    "reserved_new_source_items_including_this": 6,
+    "total_with_reserved": 14
+  },
+  "duplicate_found": false
+}

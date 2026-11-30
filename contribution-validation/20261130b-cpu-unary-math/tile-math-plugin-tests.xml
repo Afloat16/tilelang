@@ -1,0 +1,883 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="6" time="5.144" timestamp="2026-11-29T21:40:48.110069-08:00" hostname="4571051d6e2c"><testcase classname="testing.python.cpu.test_tilelang_cpu_math" name="test_cpu_unary_math[256-float16]" time="0.956"><failure message="RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp93jbgwxk.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp93jbgwxk.so']&#10;&#10;// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}&#10;[+166 more lines; full report in element text]">dtype = 'float16', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+                B[1, i] = T.exp2(A[1, i])
+                B[2, i] = T.erf(A[2, i])
+                B[3, i] = T.log(A[3, i])
+                B[4, i] = T.log2(A[4, i])
+                B[5, i] = T.log10(A[5, i])
+                B[6, i] = T.log1p(A[6, i])
+                B[7, i] = T.tanh(A[7, i])
+                B[8, i] = T.tan(A[8, i])
+                B[9, i] = T.trunc(A[9, i])
+                B[10, i] = T.atan(A[10, i])
+                B[11, i] = T.atanh(A[11, i])
+                B[12, i] = T.cos(A[12, i])
+                B[13, i] = T.acos(A[13, i])
+                B[14, i] = T.cosh(A[14, i])
+                B[15, i] = T.acosh(A[15, i])
+                B[16, i] = T.sin(A[16, i])
+                B[17, i] = T.asin(A[17, i])
+                B[18, i] = T.sinh(A[18, i])
+                B[19, i] = T.asinh(A[19, i])
+                B[20, i] = T.sqrt(A[20, i])
+                B[21, i] = T.floor(A[21, i])
+                B[22, i] = T.ceil(A[22, i])
+                B[23, i] = T.round(A[23, i])
+                B[24, i] = T.nearbyint(A[24, i])
+    
+&gt;       kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_math.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:286: in _compile_and_create_adapter
+    adapter = self._create_adapter_from_artifact(
+tilelang/jit/kernel.py:372: in _create_adapter_from_artifact
+    adapter = create_adapter(
+tilelang/jit/kernel.py:347: in create_adapter
+    return adapter_cls(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/adapter/cython/adapter.py:165: in __init__
+    self.lib_generator.compile_lib()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tilelang.jit.adapter.libgen.LibraryGenerator object at 0x7f0c4d5fcf80&gt;
+timeout = None
+
+    def compile_lib(self, timeout: float = None):
+        target = self.target
+        verbose = self.verbose
+        extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
+        if is_cuda_target(target):
+            from tilelang.env import CUTLASS_INCLUDE_DIR
+    
+            _lib_ext = ".dll" if sys.platform == "win32" else ".so"
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cu", _lib_ext)
+    
+            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
+    
+            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
+            if ptxas_usage_level is not None:
+                ptxas_usage_level = int(ptxas_usage_level)
+            cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
+            target_arch, target_code = get_target_arch_and_code(target)
+            gencode_code = format_target_code_for_gencode(target_code)
+            if gencode_code is None:
+                gencode_code = f"sm_{target_arch}"
+            # CUDA 13.1 expands `nvcc --shared -arch=sm_90a` through an sm_90
+            # PTX pass, which rejects Hopper-only instructions such as
+            # setmaxnreg. Use explicit gencode so shared-library compilation
+            # preserves the requested accelerated target.
+            arch_flags = ["-gencode", f"arch=compute_{target_arch},code={gencode_code}"]
+    
+            command = [
+                get_nvcc_compiler(),
+                # tl_templates/cuda/reduce.h uses explicit lambda template
+                # parameters (`[&amp;]&lt;typename T&gt;(T) { ... }`) which are a C++20
+                # feature.
+                "-std=c++20",
+                "-w",
+                "-Xcudafe",
+                "--diag_suppress=177",
+                "-lineinfo",
+                "--shared",
+                src.name,
+                *cuda_library_flags,
+                "-lcuda",
+                *arch_flags,
+            ]
+            if sys.platform == "win32":
+                # /Zc:__cplusplus forces MSVC to report the actual C++ standard
+                # via __cplusplus. Without it cuda.h's `alignas(128)` on
+                # CUtensorMap is dropped (it is gated on
+                # ``__cplusplus &gt;= 201103L``), so NVCC emits a kernel param
+                # with .align 8 and cuLaunchKernel later fails with
+                # CUDA_ERROR_MISALIGNED_ADDRESS.
+                command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
+            else:
+                command += ["--compiler-options", "-fPIC"]
+            if enable_fast_math:
+                command += ["--use_fast_math"]
+            if ptxas_usage_level is not None:
+                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
+            if self.verbose:
+                command += ["--ptxas-options=--verbose"]
+            command += [
+                "-I" + CUTLASS_INCLUDE_DIR,
+            ]
+    
+        elif is_hip_target(target):
+            from tilelang.rocm.target import target_get_mcpu
+    
+            from tilelang.env import TILELANG_HIP_SAVE_TEMP_FILES
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+            rocm_path = find_rocm_path()
+            arch = target_get_mcpu(target) or get_rocm_arch(rocm_path)
+            command = [
+                find_hipcc(),
+                "-std=c++17",
+                "-fPIC",
+                f"--offload-arch={arch}",
+                "--shared",
+                src.name,
+                "-Rpass-analysis=kernel-resource-usage",
+            ]
+            if TILELANG_HIP_SAVE_TEMP_FILES != "0":
+                command += ["--save-temps", "-g"]
+        elif is_ascend_target(target):
+            from tilelang.contrib.bisheng import (
+                find_bisheng_path,
+                get_bisheng_compile_options,
+                get_target_npu_arch,
+                normalize_options,
+            )
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".asc", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".asc", ".so")
+    
+            npu_arch = get_target_npu_arch(target)
+            configured_options = normalize_options((self.pass_configs or {}).get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
+            explicit_options = normalize_options(self.compile_flags)
+            # Keep repeated option/value pairs such as -mllvm intact and ordered.
+            # Merge here to bypass the token deduplication below.
+            extra_compile_options = []
+            command = [
+                find_bisheng_path(),
+                *get_bisheng_compile_options(npu_arch),
+                *configured_options,
+                *explicit_options,
+                # Avoid using mmap to write linker output, thus more friendly for distributed FS
+                "-Wl,--no-mmap-output-file",
+                "--shared",
+                src.name,
+            ]
+        elif is_cpu_target(target):
+            from tilelang.contrib.cc import get_cplus_compiler
+            from tilelang.cpu.toolchain import get_compile_flags
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+    
+            command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            command += [
+                "-I" + TILELANG_TEMPLATE_PATH,
+            ]
+            command += get_compile_flags(target, self.pass_configs, execution_backend="cython")
+        else:
+            raise ValueError(f"Unsupported target: {target}")
+    
+        command += [
+            "-I" + TILELANG_TEMPLATE_PATH,
+        ]
+    
+        command += [item for item in extra_compile_options if item not in command]
+    
+        command += ["-o", libpath]
+    
+        src.write(self.lib_code)
+        src.flush()
+        if sys.platform == "win32":
+            src.close()
+    
+        # On Windows, two concerns matter for parallel autotune:
+        # 1. nvcc needs MSVC's host compiler env (cl.exe, INCLUDE, LIB).
+        # 2. Concurrent subprocesses sharing the parent's console handle can
+        #    deadlock when their output interleaves with tqdm progress bars.
+        # Pipe stdio + isolate stdin to make the launch self-contained.
+        run_kwargs: dict[str, Any] = {"timeout": timeout}
+        if sys.platform == "win32":
+            from tilelang.contrib.nvcc import get_nvcc_subprocess_env
+    
+            run_kwargs.update(
+                env=get_nvcc_subprocess_env(),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        if is_hip_target(target):
+            run_kwargs.setdefault("stdout", subprocess.PIPE)
+            run_kwargs.setdefault("stderr", subprocess.STDOUT)
+    
+        try:
+            if verbose:
+                print(f"compile_lib compilation command: {' '.join(command)}")
+            ret = subprocess.run(command, **run_kwargs)
+        except Exception as e:
+            raise RuntimeError(f"Compile kernel failed because of {e}") from e
+    
+        if ret.returncode != 0:
+            captured = ret.stdout.decode("utf-8", errors="replace") if ret.stdout else ""
+&gt;           raise RuntimeError(f"Compilation Failed! {command}\n{captured}\n{self.lib_code}")
+E           RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp93jbgwxk.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp93jbgwxk.so']
+E           
+E           // tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+E           #include &lt;tl_templates/cpp/common.h&gt;
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t unary_math_kernel(half* A, half* B);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::exp(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::exp2(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::erf(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log2(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log10(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log1p(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::tanh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::tan(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::trunc(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::atan(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::atanh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::cos(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::acos(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::cosh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::acosh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::sin(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::asin(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::sinh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::asinh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::sqrt(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::floor(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::ceil(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::round(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::nearbyint(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t unary_math_kernel(half* A, half* B) {
+E             for (int32_t i = 0; i &lt; 256; ++i) {
+E               B[i] = half_float::exp(A[i]);
+E               B[(i + 256)] = half_float::exp2(A[(i + 256)]);
+E               B[(i + 512)] = half_float::erf(A[(i + 512)]);
+E               B[(i + 768)] = half_float::log(A[(i + 768)]);
+E               B[(i + 1024)] = half_float::log2(A[(i + 1024)]);
+E               B[(i + 1280)] = half_float::log10(A[(i + 1280)]);
+E               B[(i + 1536)] = half_float::log1p(A[(i + 1536)]);
+E               B[(i + 1792)] = half_float::tanh(A[(i + 1792)]);
+E               B[(i + 2048)] = half_float::tan(A[(i + 2048)]);
+E               B[(i + 2304)] = half_float::trunc(A[(i + 2304)]);
+E               B[(i + 2560)] = half_float::atan(A[(i + 2560)]);
+E               B[(i + 2816)] = half_float::atanh(A[(i + 2816)]);
+E               B[(i + 3072)] = half_float::cos(A[(i + 3072)]);
+E               B[(i + 3328)] = half_float::acos(A[(i + 3328)]);
+E               B[(i + 3584)] = half_float::cosh(A[(i + 3584)]);
+E               B[(i + 3840)] = half_float::acosh(A[(i + 3840)]);
+E               B[(i + 4096)] = half_float::sin(A[(i + 4096)]);
+E               B[(i + 4352)] = half_float::asin(A[(i + 4352)]);
+E               B[(i + 4608)] = half_float::sinh(A[(i + 4608)]);
+E               B[(i + 4864)] = half_float::asinh(A[(i + 4864)]);
+E               B[(i + 5120)] = half_float::sqrt(A[(i + 5120)]);
+E               B[(i + 5376)] = half_float::floor(A[(i + 5376)]);
+E               B[(i + 5632)] = half_float::ceil(A[(i + 5632)]);
+E               B[(i + 5888)] = half_float::round(A[(i + 5888)]);
+E               B[(i + 6144)] = half_float::nearbyint(A[(i + 6144)]);
+E             }
+E             return 0;
+E           }
+E           
+E           
+E           #ifdef _WIN32
+E           #define TL_EXPORT __declspec(dllexport)
+E           #else
+E           #define TL_EXPORT
+E           #endif
+E           
+E           #define ERROR_BUF_SIZE 1024
+E           static char error_buf[ERROR_BUF_SIZE];
+E           
+E           extern "C" TL_EXPORT const char* get_last_error() {
+E               return error_buf;
+E           }
+E           
+E           extern "C" TL_EXPORT int init() {
+E               error_buf[0] = '\0';
+E               
+E               return 0;
+E           }
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t call(half* A, half* B) {
+E             return unary_math_kernel(A, B);
+E           }
+
+tilelang/jit/adapter/libgen.py:225: RuntimeError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_math" name="test_cpu_unary_math[256-float32]" time="1.024"><failure message="assert 'float4' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t unary_math_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nfloat expf(float);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nfloat exp2f(float);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nfloat erff(float);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nfloat logf(float);\n#ifdef __...&#10;[+2 more lines; full report in element text]">dtype = 'float32', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+                B[1, i] = T.exp2(A[1, i])
+                B[2, i] = T.erf(A[2, i])
+                B[3, i] = T.log(A[3, i])
+                B[4, i] = T.log2(A[4, i])
+                B[5, i] = T.log10(A[5, i])
+                B[6, i] = T.log1p(A[6, i])
+                B[7, i] = T.tanh(A[7, i])
+                B[8, i] = T.tan(A[8, i])
+                B[9, i] = T.trunc(A[9, i])
+                B[10, i] = T.atan(A[10, i])
+                B[11, i] = T.atanh(A[11, i])
+                B[12, i] = T.cos(A[12, i])
+                B[13, i] = T.acos(A[13, i])
+                B[14, i] = T.cosh(A[14, i])
+                B[15, i] = T.acosh(A[15, i])
+                B[16, i] = T.sin(A[16, i])
+                B[17, i] = T.asin(A[17, i])
+                B[18, i] = T.sinh(A[18, i])
+                B[19, i] = T.asinh(A[19, i])
+                B[20, i] = T.sqrt(A[20, i])
+                B[21, i] = T.floor(A[21, i])
+                B[22, i] = T.ceil(A[22, i])
+                B[23, i] = T.round(A[23, i])
+                B[24, i] = T.nearbyint(A[24, i])
+    
+        kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+        if length == 256:
+            vector_type = {"float16": "half8", "float32": "float4", "float64": "double2"}[dtype]
+&gt;           assert vector_type in kernel.get_kernel_source()
+E           assert 'float4' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat expf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat exp2f(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat erff(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat logf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat log2f(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat log10f(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat log1pf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat tanhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat tanf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat truncf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat atanf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat atanhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat cosf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat acosf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat coshf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat acoshf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat sinf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat asinf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat sinhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat asinhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat sqrtf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat floorf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat ceilf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat roundf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat nearbyintf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(float* A, float* B) {\n  for (int32_t i = 0; i &lt; 256; ++i) {\n    B[i] = expf(A[i]);\n    B[(i + 256)] = exp2f(A[(i + 256)]);\n    B[(i + 512)] = erff(A[(i + 512)]);\n    B[(i + 768)] = logf(A[(i + 768)]);\n    B[(i + 1024)] = log2f(A[(i + 1024)]);\n    B[(i + 1280)] = log10f(A[(i + 1280)]);\n    B[(i + 1536)] = log1pf(A[(i + 1536)]);\n    B[(i + 1792)] = tanhf(A[(i + 1792)]);\n    B[(i + 2048)] = tanf(A[(i + 2048)]);\n    B[(i + 2304)] = truncf(A[(i + 2304)]);\n    B[(i + 2560)] = atanf(A[(i + 2560)]);\n    B[(i + 2816)] = atanhf(A[(i + 2816)]);\n    B[(i + 3072)] = cosf(A[(i + 3072)]);\n    B[(i + 3328)] = acosf(A[(i + 3328)]);\n    B[(i + 3584)] = coshf(A[(i + 3584)]);\n    B[(i + 3840)] = acoshf(A[(i + 3840)]);\n    B[(i + 4096)] = sinf(A[(i + 4096)]);\n    B[(i + 4352)] = asinf(A[(i + 4352)]);\n    B[(i + 4608)] = sinhf(A[(i + 4608)]);\n    B[(i + 4864)] = asinhf(A[(i + 4864)]);\n    B[(i + 5120)] = sqrtf(A[(i + 5120)]);\n    B[(i + 5376)] = floorf(A[(i + 5376)]);\n    B[(i + 5632)] = ceilf(A[(i + 5632)]);\n    B[(i + 5888)] = roundf(A[(i + 5888)]);\n    B[(i + 6144)] = nearbyintf(A[(i + 6144)]);\n  }\n  return 0;\n}\n\n'
+E            +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat expf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat exp2f(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat erff(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat logf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat log2f(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat log10f(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat log1pf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat tanhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat tanf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat truncf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat atanf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat atanhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat cosf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat acosf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat coshf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat acoshf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat sinf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat asinf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat sinhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat asinhf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat sqrtf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat floorf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat ceilf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat roundf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nfloat nearbyintf(float);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(float* A, float* B) {\n  for (int32_t i = 0; i &lt; 256; ++i) {\n    B[i] = expf(A[i]);\n    B[(i + 256)] = exp2f(A[(i + 256)]);\n    B[(i + 512)] = erff(A[(i + 512)]);\n    B[(i + 768)] = logf(A[(i + 768)]);\n    B[(i + 1024)] = log2f(A[(i + 1024)]);\n    B[(i + 1280)] = log10f(A[(i + 1280)]);\n    B[(i + 1536)] = log1pf(A[(i + 1536)]);\n    B[(i + 1792)] = tanhf(A[(i + 1792)]);\n    B[(i + 2048)] = tanf(A[(i + 2048)]);\n    B[(i + 2304)] = truncf(A[(i + 2304)]);\n    B[(i + 2560)] = atanf(A[(i + 2560)]);\n    B[(i + 2816)] = atanhf(A[(i + 2816)]);\n    B[(i + 3072)] = cosf(A[(i + 3072)]);\n    B[(i + 3328)] = acosf(A[(i + 3328)]);\n    B[(i + 3584)] = coshf(A[(i + 3584)]);\n    B[(i + 3840)] = acoshf(A[(i + 3840)]);\n    B[(i + 4096)] = sinf(A[(i + 4096)]);\n    B[(i + 4352)] = asinf(A[(i + 4352)]);\n    B[(i + 4608)] = sinhf(A[(i + 4608)]);\n    B[(i + 4864)] = asinhf(A[(i + 4864)]);\n    B[(i + 5120)] = sqrtf(A[(i + 5120)]);\n    B[(i + 5376)] = floorf(A[(i + 5376)]);\n    B[(i + 5632)] = ceilf(A[(i + 5632)]);\n    B[(i + 5888)] = roundf(A[(i + 5888)]);\n    B[(i + 6144)] = nearbyintf(A[(i + 6144)]);\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E            +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f0c4d56f8c0&gt;.get_kernel_source
+
+testing/python/cpu/test_tilelang_cpu_math.py:77: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_math" name="test_cpu_unary_math[256-float64]" time="0.961"><failure message="assert 'double2' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t unary_math_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\ndouble exp(double);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\ndouble exp2(double);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\ndouble erf(double);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\ndouble log(double);\n#i...&#10;[+2 more lines; full report in element text]">dtype = 'float64', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+                B[1, i] = T.exp2(A[1, i])
+                B[2, i] = T.erf(A[2, i])
+                B[3, i] = T.log(A[3, i])
+                B[4, i] = T.log2(A[4, i])
+                B[5, i] = T.log10(A[5, i])
+                B[6, i] = T.log1p(A[6, i])
+                B[7, i] = T.tanh(A[7, i])
+                B[8, i] = T.tan(A[8, i])
+                B[9, i] = T.trunc(A[9, i])
+                B[10, i] = T.atan(A[10, i])
+                B[11, i] = T.atanh(A[11, i])
+                B[12, i] = T.cos(A[12, i])
+                B[13, i] = T.acos(A[13, i])
+                B[14, i] = T.cosh(A[14, i])
+                B[15, i] = T.acosh(A[15, i])
+                B[16, i] = T.sin(A[16, i])
+                B[17, i] = T.asin(A[17, i])
+                B[18, i] = T.sinh(A[18, i])
+                B[19, i] = T.asinh(A[19, i])
+                B[20, i] = T.sqrt(A[20, i])
+                B[21, i] = T.floor(A[21, i])
+                B[22, i] = T.ceil(A[22, i])
+                B[23, i] = T.round(A[23, i])
+                B[24, i] = T.nearbyint(A[24, i])
+    
+        kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+        if length == 256:
+            vector_type = {"float16": "half8", "float32": "float4", "float64": "double2"}[dtype]
+&gt;           assert vector_type in kernel.get_kernel_source()
+E           assert 'double2' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble exp(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble exp2(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble erf(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log2(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log10(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log1p(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble tanh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble tan(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble trunc(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble atan(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble atanh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble cos(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble acos(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble cosh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble acosh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble sin(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble asin(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble sinh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble asinh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble sqrt(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble floor(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble ceil(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble round(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble nearbyint(double);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(double* A, double* B) {\n  for (int32_t i = 0; i &lt; 256; ++i) {\n    B[i] = exp(A[i]);\n    B[(i + 256)] = exp2(A[(i + 256)]);\n    B[(i + 512)] = erf(A[(i + 512)]);\n    B[(i + 768)] = log(A[(i + 768)]);\n    B[(i + 1024)] = log2(A[(i + 1024)]);\n    B[(i + 1280)] = log10(A[(i + 1280)]);\n    B[(i + 1536)] = log1p(A[(i + 1536)]);\n    B[(i + 1792)] = tanh(A[(i + 1792)]);\n    B[(i + 2048)] = tan(A[(i + 2048)]);\n    B[(i + 2304)] = trunc(A[(i + 2304)]);\n    B[(i + 2560)] = atan(A[(i + 2560)]);\n    B[(i + 2816)] = atanh(A[(i + 2816)]);\n    B[(i + 3072)] = cos(A[(i + 3072)]);\n    B[(i + 3328)] = acos(A[(i + 3328)]);\n    B[(i + 3584)] = cosh(A[(i + 3584)]);\n    B[(i + 3840)] = acosh(A[(i + 3840)]);\n    B[(i + 4096)] = sin(A[(i + 4096)]);\n    B[(i + 4352)] = asin(A[(i + 4352)]);\n    B[(i + 4608)] = sinh(A[(i + 4608)]);\n    B[(i + 4864)] = asinh(A[(i + 4864)]);\n    B[(i + 5120)] = sqrt(A[(i + 5120)]);\n    B[(i + 5376)] = floor(A[(i + 5376)]);\n    B[(i + 5632)] = ceil(A[(i + 5632)]);\n    B[(i + 5888)] = round(A[(i + 5888)]);\n    B[(i + 6144)] = nearbyint(A[(i + 6144)]);\n  }\n  return 0;\n}\n\n'
+E            +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble exp(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble exp2(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble erf(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log2(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log10(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble log1p(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble tanh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble tan(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble trunc(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble atan(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble atanh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble cos(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble acos(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble cosh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble acosh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble sin(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble asin(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble sinh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble asinh(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble sqrt(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble floor(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble ceil(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble round(double);\n#ifdef __cplusplus\nextern "C"\n#endif\ndouble nearbyint(double);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t unary_math_kernel(double* A, double* B) {\n  for (int32_t i = 0; i &lt; 256; ++i) {\n    B[i] = exp(A[i]);\n    B[(i + 256)] = exp2(A[(i + 256)]);\n    B[(i + 512)] = erf(A[(i + 512)]);\n    B[(i + 768)] = log(A[(i + 768)]);\n    B[(i + 1024)] = log2(A[(i + 1024)]);\n    B[(i + 1280)] = log10(A[(i + 1280)]);\n    B[(i + 1536)] = log1p(A[(i + 1536)]);\n    B[(i + 1792)] = tanh(A[(i + 1792)]);\n    B[(i + 2048)] = tan(A[(i + 2048)]);\n    B[(i + 2304)] = trunc(A[(i + 2304)]);\n    B[(i + 2560)] = atan(A[(i + 2560)]);\n    B[(i + 2816)] = atanh(A[(i + 2816)]);\n    B[(i + 3072)] = cos(A[(i + 3072)]);\n    B[(i + 3328)] = acos(A[(i + 3328)]);\n    B[(i + 3584)] = cosh(A[(i + 3584)]);\n    B[(i + 3840)] = acosh(A[(i + 3840)]);\n    B[(i + 4096)] = sin(A[(i + 4096)]);\n    B[(i + 4352)] = asin(A[(i + 4352)]);\n    B[(i + 4608)] = sinh(A[(i + 4608)]);\n    B[(i + 4864)] = asinh(A[(i + 4864)]);\n    B[(i + 5120)] = sqrt(A[(i + 5120)]);\n    B[(i + 5376)] = floor(A[(i + 5376)]);\n    B[(i + 5632)] = ceil(A[(i + 5632)]);\n    B[(i + 5888)] = round(A[(i + 5888)]);\n    B[(i + 6144)] = nearbyint(A[(i + 6144)]);\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E            +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f0c4d5fdb20&gt;.get_kernel_source
+
+testing/python/cpu/test_tilelang_cpu_math.py:77: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_math" name="test_cpu_unary_math[259-float16]" time="0.722"><failure message="RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp7e3vq6om.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp7e3vq6om.so']&#10;&#10;// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}&#10;[+166 more lines; full report in element text]">dtype = 'float16', length = 259
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+                B[1, i] = T.exp2(A[1, i])
+                B[2, i] = T.erf(A[2, i])
+                B[3, i] = T.log(A[3, i])
+                B[4, i] = T.log2(A[4, i])
+                B[5, i] = T.log10(A[5, i])
+                B[6, i] = T.log1p(A[6, i])
+                B[7, i] = T.tanh(A[7, i])
+                B[8, i] = T.tan(A[8, i])
+                B[9, i] = T.trunc(A[9, i])
+                B[10, i] = T.atan(A[10, i])
+                B[11, i] = T.atanh(A[11, i])
+                B[12, i] = T.cos(A[12, i])
+                B[13, i] = T.acos(A[13, i])
+                B[14, i] = T.cosh(A[14, i])
+                B[15, i] = T.acosh(A[15, i])
+                B[16, i] = T.sin(A[16, i])
+                B[17, i] = T.asin(A[17, i])
+                B[18, i] = T.sinh(A[18, i])
+                B[19, i] = T.asinh(A[19, i])
+                B[20, i] = T.sqrt(A[20, i])
+                B[21, i] = T.floor(A[21, i])
+                B[22, i] = T.ceil(A[22, i])
+                B[23, i] = T.round(A[23, i])
+                B[24, i] = T.nearbyint(A[24, i])
+    
+&gt;       kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_math.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:286: in _compile_and_create_adapter
+    adapter = self._create_adapter_from_artifact(
+tilelang/jit/kernel.py:372: in _create_adapter_from_artifact
+    adapter = create_adapter(
+tilelang/jit/kernel.py:347: in create_adapter
+    return adapter_cls(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/adapter/cython/adapter.py:165: in __init__
+    self.lib_generator.compile_lib()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;tilelang.jit.adapter.libgen.LibraryGenerator object at 0x7f0c4cc83350&gt;
+timeout = None
+
+    def compile_lib(self, timeout: float = None):
+        target = self.target
+        verbose = self.verbose
+        extra_compile_options = [item for flag in (self.compile_flags or []) for item in flag.split()]
+        if is_cuda_target(target):
+            from tilelang.env import CUTLASS_INCLUDE_DIR
+    
+            _lib_ext = ".dll" if sys.platform == "win32" else ".so"
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cu", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cu", _lib_ext)
+    
+            enable_fast_math = self.pass_configs.get(PassConfigKey.TL_ENABLE_FAST_MATH, False)
+    
+            ptxas_usage_level = self.pass_configs.get(PassConfigKey.TL_PTXAS_REGISTER_USAGE_LEVEL, None)
+            if ptxas_usage_level is not None:
+                ptxas_usage_level = int(ptxas_usage_level)
+            cuda_library_flags = [f"-L{lib_dir}" for lib_dir in get_cuda_library_dirs()]
+            target_arch, target_code = get_target_arch_and_code(target)
+            gencode_code = format_target_code_for_gencode(target_code)
+            if gencode_code is None:
+                gencode_code = f"sm_{target_arch}"
+            # CUDA 13.1 expands `nvcc --shared -arch=sm_90a` through an sm_90
+            # PTX pass, which rejects Hopper-only instructions such as
+            # setmaxnreg. Use explicit gencode so shared-library compilation
+            # preserves the requested accelerated target.
+            arch_flags = ["-gencode", f"arch=compute_{target_arch},code={gencode_code}"]
+    
+            command = [
+                get_nvcc_compiler(),
+                # tl_templates/cuda/reduce.h uses explicit lambda template
+                # parameters (`[&amp;]&lt;typename T&gt;(T) { ... }`) which are a C++20
+                # feature.
+                "-std=c++20",
+                "-w",
+                "-Xcudafe",
+                "--diag_suppress=177",
+                "-lineinfo",
+                "--shared",
+                src.name,
+                *cuda_library_flags,
+                "-lcuda",
+                *arch_flags,
+            ]
+            if sys.platform == "win32":
+                # /Zc:__cplusplus forces MSVC to report the actual C++ standard
+                # via __cplusplus. Without it cuda.h's `alignas(128)` on
+                # CUtensorMap is dropped (it is gated on
+                # ``__cplusplus &gt;= 201103L``), so NVCC emits a kernel param
+                # with .align 8 and cuLaunchKernel later fails with
+                # CUDA_ERROR_MISALIGNED_ADDRESS.
+                command += ["-Xcompiler", "/Zc:preprocessor /Zc:__cplusplus"]
+            else:
+                command += ["--compiler-options", "-fPIC"]
+            if enable_fast_math:
+                command += ["--use_fast_math"]
+            if ptxas_usage_level is not None:
+                command += [f"--ptxas-options=--register-usage-level={int(ptxas_usage_level)}"]
+            if self.verbose:
+                command += ["--ptxas-options=--verbose"]
+            command += [
+                "-I" + CUTLASS_INCLUDE_DIR,
+            ]
+    
+        elif is_hip_target(target):
+            from tilelang.rocm.target import target_get_mcpu
+    
+            from tilelang.env import TILELANG_HIP_SAVE_TEMP_FILES
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+            rocm_path = find_rocm_path()
+            arch = target_get_mcpu(target) or get_rocm_arch(rocm_path)
+            command = [
+                find_hipcc(),
+                "-std=c++17",
+                "-fPIC",
+                f"--offload-arch={arch}",
+                "--shared",
+                src.name,
+                "-Rpass-analysis=kernel-resource-usage",
+            ]
+            if TILELANG_HIP_SAVE_TEMP_FILES != "0":
+                command += ["--save-temps", "-g"]
+        elif is_ascend_target(target):
+            from tilelang.contrib.bisheng import (
+                find_bisheng_path,
+                get_bisheng_compile_options,
+                get_target_npu_arch,
+                normalize_options,
+            )
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".asc", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".asc", ".so")
+    
+            npu_arch = get_target_npu_arch(target)
+            configured_options = normalize_options((self.pass_configs or {}).get(PassConfigKey.TL_DEVICE_COMPILE_FLAGS))
+            explicit_options = normalize_options(self.compile_flags)
+            # Keep repeated option/value pairs such as -mllvm intact and ordered.
+            # Merge here to bypass the token deduplication below.
+            extra_compile_options = []
+            command = [
+                find_bisheng_path(),
+                *get_bisheng_compile_options(npu_arch),
+                *configured_options,
+                *explicit_options,
+                # Avoid using mmap to write linker output, thus more friendly for distributed FS
+                "-Wl,--no-mmap-output-file",
+                "--shared",
+                src.name,
+            ]
+        elif is_cpu_target(target):
+            from tilelang.contrib.cc import get_cplus_compiler
+            from tilelang.cpu.toolchain import get_compile_flags
+    
+            src = tempfile.NamedTemporaryFile(mode="w", suffix=".cpp", delete=False)  # noqa: SIM115
+            libpath = src.name.replace(".cpp", ".so")
+    
+            command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            command += [
+                "-I" + TILELANG_TEMPLATE_PATH,
+            ]
+            command += get_compile_flags(target, self.pass_configs, execution_backend="cython")
+        else:
+            raise ValueError(f"Unsupported target: {target}")
+    
+        command += [
+            "-I" + TILELANG_TEMPLATE_PATH,
+        ]
+    
+        command += [item for item in extra_compile_options if item not in command]
+    
+        command += ["-o", libpath]
+    
+        src.write(self.lib_code)
+        src.flush()
+        if sys.platform == "win32":
+            src.close()
+    
+        # On Windows, two concerns matter for parallel autotune:
+        # 1. nvcc needs MSVC's host compiler env (cl.exe, INCLUDE, LIB).
+        # 2. Concurrent subprocesses sharing the parent's console handle can
+        #    deadlock when their output interleaves with tqdm progress bars.
+        # Pipe stdio + isolate stdin to make the launch self-contained.
+        run_kwargs: dict[str, Any] = {"timeout": timeout}
+        if sys.platform == "win32":
+            from tilelang.contrib.nvcc import get_nvcc_subprocess_env
+    
+            run_kwargs.update(
+                env=get_nvcc_subprocess_env(),
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+            )
+        if is_hip_target(target):
+            run_kwargs.setdefault("stdout", subprocess.PIPE)
+            run_kwargs.setdefault("stderr", subprocess.STDOUT)
+    
+        try:
+            if verbose:
+                print(f"compile_lib compilation command: {' '.join(command)}")
+            ret = subprocess.run(command, **run_kwargs)
+        except Exception as e:
+            raise RuntimeError(f"Compile kernel failed because of {e}") from e
+    
+        if ret.returncode != 0:
+            captured = ret.stdout.decode("utf-8", errors="replace") if ret.stdout else ""
+&gt;           raise RuntimeError(f"Compilation Failed! {command}\n{captured}\n{self.lib_code}")
+E           RuntimeError: Compilation Failed! ['/usr/bin/g++', '-std=c++17', '-fPIC', '-shared', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp7e3vq6om.cpp', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-math/3rdparty/../src', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/tmp7e3vq6om.so']
+E           
+E           // tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}
+E           #include &lt;tl_templates/cpp/common.h&gt;
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t unary_math_kernel(half* A, half* B);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::exp(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::exp2(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::erf(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log2(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log10(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::log1p(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::tanh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::tan(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::trunc(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::atan(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::atanh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::cos(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::acos(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::cosh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::acosh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::sin(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::asin(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::sinh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::asinh(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::sqrt(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::floor(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::ceil(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::round(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           half half_float::nearbyint(half);
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t unary_math_kernel(half* A, half* B) {
+E             for (int32_t i = 0; i &lt; 259; ++i) {
+E               B[i] = half_float::exp(A[i]);
+E               B[(i + 259)] = half_float::exp2(A[(i + 259)]);
+E               B[(i + 518)] = half_float::erf(A[(i + 518)]);
+E               B[(i + 777)] = half_float::log(A[(i + 777)]);
+E               B[(i + 1036)] = half_float::log2(A[(i + 1036)]);
+E               B[(i + 1295)] = half_float::log10(A[(i + 1295)]);
+E               B[(i + 1554)] = half_float::log1p(A[(i + 1554)]);
+E               B[(i + 1813)] = half_float::tanh(A[(i + 1813)]);
+E               B[(i + 2072)] = half_float::tan(A[(i + 2072)]);
+E               B[(i + 2331)] = half_float::trunc(A[(i + 2331)]);
+E               B[(i + 2590)] = half_float::atan(A[(i + 2590)]);
+E               B[(i + 2849)] = half_float::atanh(A[(i + 2849)]);
+E               B[(i + 3108)] = half_float::cos(A[(i + 3108)]);
+E               B[(i + 3367)] = half_float::acos(A[(i + 3367)]);
+E               B[(i + 3626)] = half_float::cosh(A[(i + 3626)]);
+E               B[(i + 3885)] = half_float::acosh(A[(i + 3885)]);
+E               B[(i + 4144)] = half_float::sin(A[(i + 4144)]);
+E               B[(i + 4403)] = half_float::asin(A[(i + 4403)]);
+E               B[(i + 4662)] = half_float::sinh(A[(i + 4662)]);
+E               B[(i + 4921)] = half_float::asinh(A[(i + 4921)]);
+E               B[(i + 5180)] = half_float::sqrt(A[(i + 5180)]);
+E               B[(i + 5439)] = half_float::floor(A[(i + 5439)]);
+E               B[(i + 5698)] = half_float::ceil(A[(i + 5698)]);
+E               B[(i + 5957)] = half_float::round(A[(i + 5957)]);
+E               B[(i + 6216)] = half_float::nearbyint(A[(i + 6216)]);
+E             }
+E             return 0;
+E           }
+E           
+E           
+E           #ifdef _WIN32
+E           #define TL_EXPORT __declspec(dllexport)
+E           #else
+E           #define TL_EXPORT
+E           #endif
+E           
+E           #define ERROR_BUF_SIZE 1024
+E           static char error_buf[ERROR_BUF_SIZE];
+E           
+E           extern "C" TL_EXPORT const char* get_last_error() {
+E               return error_buf;
+E           }
+E           
+E           extern "C" TL_EXPORT int init() {
+E               error_buf[0] = '\0';
+E               
+E               return 0;
+E           }
+E           
+E           #ifdef __cplusplus
+E           extern "C"
+E           #endif
+E           int32_t call(half* A, half* B) {
+E             return unary_math_kernel(A, B);
+E           }
+
+tilelang/jit/adapter/libgen.py:225: RuntimeError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_math" name="test_cpu_unary_math[259-float32]" time="0.648" /><testcase classname="testing.python.cpu.test_tilelang_cpu_math" name="test_cpu_unary_math[259-float64]" time="0.617" /></testsuite></testsuites>

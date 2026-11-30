@@ -1,0 +1,556 @@
+FFFF..                                                                   [100%]
+=================================== FAILURES ===================================
+_______________________ test_cpu_unary_math[256-float16] _______________________
+
+dtype = 'float16', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+            for i in T.Parallel(length):
+                B[1, i] = T.exp2(A[1, i])
+            for i in T.Parallel(length):
+                B[2, i] = T.erf(A[2, i])
+            for i in T.Parallel(length):
+                B[3, i] = T.log(A[3, i])
+            for i in T.Parallel(length):
+                B[4, i] = T.log2(A[4, i])
+            for i in T.Parallel(length):
+                B[5, i] = T.log10(A[5, i])
+            for i in T.Parallel(length):
+                B[6, i] = T.log1p(A[6, i])
+            for i in T.Parallel(length):
+                B[7, i] = T.tanh(A[7, i])
+            for i in T.Parallel(length):
+                B[8, i] = T.tan(A[8, i])
+            for i in T.Parallel(length):
+                B[9, i] = T.trunc(A[9, i])
+            for i in T.Parallel(length):
+                B[10, i] = T.atan(A[10, i])
+            for i in T.Parallel(length):
+                B[11, i] = T.atanh(A[11, i])
+            for i in T.Parallel(length):
+                B[12, i] = T.cos(A[12, i])
+            for i in T.Parallel(length):
+                B[13, i] = T.acos(A[13, i])
+            for i in T.Parallel(length):
+                B[14, i] = T.cosh(A[14, i])
+            for i in T.Parallel(length):
+                B[15, i] = T.acosh(A[15, i])
+            for i in T.Parallel(length):
+                B[16, i] = T.sin(A[16, i])
+            for i in T.Parallel(length):
+                B[17, i] = T.asin(A[17, i])
+            for i in T.Parallel(length):
+                B[18, i] = T.sinh(A[18, i])
+            for i in T.Parallel(length):
+                B[19, i] = T.asinh(A[19, i])
+            for i in T.Parallel(length):
+                B[20, i] = T.sqrt(A[20, i])
+            for i in T.Parallel(length):
+                B[21, i] = T.floor(A[21, i])
+            for i in T.Parallel(length):
+                B[22, i] = T.ceil(A[22, i])
+            for i in T.Parallel(length):
+                B[23, i] = T.round(A[23, i])
+            for i in T.Parallel(length):
+                B[24, i] = T.nearbyint(A[24, i])
+    
+>       kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_math.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:285: in _compile_and_create_adapter
+    self.artifact = self._compile_artifact(tilelang_func, pass_configs, compile_metadata)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:326: in _compile_artifact
+    artifact = lower_with_context(
+tilelang/engine/lower.py:171: in lower_with_context
+    return _lower_with_context_impl(
+tilelang/engine/lower.py:196: in _lower_with_context_impl
+    codegen_mod = device_codegen(device_mod, context) if enable_device_compile else device_codegen_without_compile(device_mod, context)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/engine/lower.py:106: in device_codegen_without_compile
+    return context.codegen_device(device_mod, compile_device=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:248: in codegen_device
+    return self.module.codegen_device(mod, self.target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:144: in codegen_device
+    return self.get_device_codegen(target).lower(mod, target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:45: in lower
+    return build_func(mod, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:21: in build
+    return run_codegen_with_instrumentation(
+tilelang/instrumentation/session.py:264: in run_codegen_with_instrumentation
+    return session.run_codegen(CodegenEvent(name=name, mod=mod, target=target, role=role), call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/instrumentation/session.py:111: in run_codegen
+    return wrapped()
+           ^^^^^^^^^
+tilelang/backend/device_codegen.py:25: in <lambda>
+    lambda: tvm.ffi.get_global_func(global_func_name)(mod, target),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm_ffi/cython/function.pxi:968: in tvm_ffi.core.Function.__call__
+    ???
+<unknown>:0: in tvm::codegen::BuildTileLangC(tvm::IRModule, tvm::Target)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangC::AddFunction(tvm::tirx::PrimFunc const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::ForNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::BufferStoreNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::PrintExpr[abi:cxx11](tvm::PrimExpr const&)
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   tvm.error.InternalError: Unresolved call ir.Op(span=None, struct_info_=None, name="tirx.exp", op_type=None, description="", arguments=(), attrs_type_key="", num_inputs=1, support_level=10)
+
+/project/3rdparty/tvm/src/target/source/codegen_c.cc:772: InternalError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:49:18  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `unary_math` with `out_idx=None`
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `unary_math` with `out_idx=None`
+_______________________ test_cpu_unary_math[256-float32] _______________________
+
+dtype = 'float32', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+            for i in T.Parallel(length):
+                B[1, i] = T.exp2(A[1, i])
+            for i in T.Parallel(length):
+                B[2, i] = T.erf(A[2, i])
+            for i in T.Parallel(length):
+                B[3, i] = T.log(A[3, i])
+            for i in T.Parallel(length):
+                B[4, i] = T.log2(A[4, i])
+            for i in T.Parallel(length):
+                B[5, i] = T.log10(A[5, i])
+            for i in T.Parallel(length):
+                B[6, i] = T.log1p(A[6, i])
+            for i in T.Parallel(length):
+                B[7, i] = T.tanh(A[7, i])
+            for i in T.Parallel(length):
+                B[8, i] = T.tan(A[8, i])
+            for i in T.Parallel(length):
+                B[9, i] = T.trunc(A[9, i])
+            for i in T.Parallel(length):
+                B[10, i] = T.atan(A[10, i])
+            for i in T.Parallel(length):
+                B[11, i] = T.atanh(A[11, i])
+            for i in T.Parallel(length):
+                B[12, i] = T.cos(A[12, i])
+            for i in T.Parallel(length):
+                B[13, i] = T.acos(A[13, i])
+            for i in T.Parallel(length):
+                B[14, i] = T.cosh(A[14, i])
+            for i in T.Parallel(length):
+                B[15, i] = T.acosh(A[15, i])
+            for i in T.Parallel(length):
+                B[16, i] = T.sin(A[16, i])
+            for i in T.Parallel(length):
+                B[17, i] = T.asin(A[17, i])
+            for i in T.Parallel(length):
+                B[18, i] = T.sinh(A[18, i])
+            for i in T.Parallel(length):
+                B[19, i] = T.asinh(A[19, i])
+            for i in T.Parallel(length):
+                B[20, i] = T.sqrt(A[20, i])
+            for i in T.Parallel(length):
+                B[21, i] = T.floor(A[21, i])
+            for i in T.Parallel(length):
+                B[22, i] = T.ceil(A[22, i])
+            for i in T.Parallel(length):
+                B[23, i] = T.round(A[23, i])
+            for i in T.Parallel(length):
+                B[24, i] = T.nearbyint(A[24, i])
+    
+>       kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_math.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:285: in _compile_and_create_adapter
+    self.artifact = self._compile_artifact(tilelang_func, pass_configs, compile_metadata)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:326: in _compile_artifact
+    artifact = lower_with_context(
+tilelang/engine/lower.py:171: in lower_with_context
+    return _lower_with_context_impl(
+tilelang/engine/lower.py:196: in _lower_with_context_impl
+    codegen_mod = device_codegen(device_mod, context) if enable_device_compile else device_codegen_without_compile(device_mod, context)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/engine/lower.py:106: in device_codegen_without_compile
+    return context.codegen_device(device_mod, compile_device=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:248: in codegen_device
+    return self.module.codegen_device(mod, self.target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:144: in codegen_device
+    return self.get_device_codegen(target).lower(mod, target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:45: in lower
+    return build_func(mod, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:21: in build
+    return run_codegen_with_instrumentation(
+tilelang/instrumentation/session.py:264: in run_codegen_with_instrumentation
+    return session.run_codegen(CodegenEvent(name=name, mod=mod, target=target, role=role), call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/instrumentation/session.py:111: in run_codegen
+    return wrapped()
+           ^^^^^^^^^
+tilelang/backend/device_codegen.py:25: in <lambda>
+    lambda: tvm.ffi.get_global_func(global_func_name)(mod, target),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm_ffi/cython/function.pxi:968: in tvm_ffi.core.Function.__call__
+    ???
+<unknown>:0: in tvm::codegen::BuildTileLangC(tvm::IRModule, tvm::Target)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangC::AddFunction(tvm::tirx::PrimFunc const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::ForNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::BufferStoreNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::PrintExpr[abi:cxx11](tvm::PrimExpr const&)
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   tvm.error.InternalError: Unresolved call ir.Op(span=None, struct_info_=None, name="tirx.exp", op_type=None, description="", arguments=(), attrs_type_key="", num_inputs=1, support_level=10)
+
+/project/3rdparty/tvm/src/target/source/codegen_c.cc:772: InternalError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:49:21  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `unary_math` with `out_idx=None`
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `unary_math` with `out_idx=None`
+_______________________ test_cpu_unary_math[256-float64] _______________________
+
+dtype = 'float64', length = 256
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+            for i in T.Parallel(length):
+                B[1, i] = T.exp2(A[1, i])
+            for i in T.Parallel(length):
+                B[2, i] = T.erf(A[2, i])
+            for i in T.Parallel(length):
+                B[3, i] = T.log(A[3, i])
+            for i in T.Parallel(length):
+                B[4, i] = T.log2(A[4, i])
+            for i in T.Parallel(length):
+                B[5, i] = T.log10(A[5, i])
+            for i in T.Parallel(length):
+                B[6, i] = T.log1p(A[6, i])
+            for i in T.Parallel(length):
+                B[7, i] = T.tanh(A[7, i])
+            for i in T.Parallel(length):
+                B[8, i] = T.tan(A[8, i])
+            for i in T.Parallel(length):
+                B[9, i] = T.trunc(A[9, i])
+            for i in T.Parallel(length):
+                B[10, i] = T.atan(A[10, i])
+            for i in T.Parallel(length):
+                B[11, i] = T.atanh(A[11, i])
+            for i in T.Parallel(length):
+                B[12, i] = T.cos(A[12, i])
+            for i in T.Parallel(length):
+                B[13, i] = T.acos(A[13, i])
+            for i in T.Parallel(length):
+                B[14, i] = T.cosh(A[14, i])
+            for i in T.Parallel(length):
+                B[15, i] = T.acosh(A[15, i])
+            for i in T.Parallel(length):
+                B[16, i] = T.sin(A[16, i])
+            for i in T.Parallel(length):
+                B[17, i] = T.asin(A[17, i])
+            for i in T.Parallel(length):
+                B[18, i] = T.sinh(A[18, i])
+            for i in T.Parallel(length):
+                B[19, i] = T.asinh(A[19, i])
+            for i in T.Parallel(length):
+                B[20, i] = T.sqrt(A[20, i])
+            for i in T.Parallel(length):
+                B[21, i] = T.floor(A[21, i])
+            for i in T.Parallel(length):
+                B[22, i] = T.ceil(A[22, i])
+            for i in T.Parallel(length):
+                B[23, i] = T.round(A[23, i])
+            for i in T.Parallel(length):
+                B[24, i] = T.nearbyint(A[24, i])
+    
+>       kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_math.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:285: in _compile_and_create_adapter
+    self.artifact = self._compile_artifact(tilelang_func, pass_configs, compile_metadata)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:326: in _compile_artifact
+    artifact = lower_with_context(
+tilelang/engine/lower.py:171: in lower_with_context
+    return _lower_with_context_impl(
+tilelang/engine/lower.py:196: in _lower_with_context_impl
+    codegen_mod = device_codegen(device_mod, context) if enable_device_compile else device_codegen_without_compile(device_mod, context)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/engine/lower.py:106: in device_codegen_without_compile
+    return context.codegen_device(device_mod, compile_device=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:248: in codegen_device
+    return self.module.codegen_device(mod, self.target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:144: in codegen_device
+    return self.get_device_codegen(target).lower(mod, target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:45: in lower
+    return build_func(mod, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:21: in build
+    return run_codegen_with_instrumentation(
+tilelang/instrumentation/session.py:264: in run_codegen_with_instrumentation
+    return session.run_codegen(CodegenEvent(name=name, mod=mod, target=target, role=role), call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/instrumentation/session.py:111: in run_codegen
+    return wrapped()
+           ^^^^^^^^^
+tilelang/backend/device_codegen.py:25: in <lambda>
+    lambda: tvm.ffi.get_global_func(global_func_name)(mod, target),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm_ffi/cython/function.pxi:968: in tvm_ffi.core.Function.__call__
+    ???
+<unknown>:0: in tvm::codegen::BuildTileLangC(tvm::IRModule, tvm::Target)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangC::AddFunction(tvm::tirx::PrimFunc const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::ForNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::BufferStoreNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::PrintExpr[abi:cxx11](tvm::PrimExpr const&)
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   tvm.error.InternalError: Unresolved call ir.Op(span=None, struct_info_=None, name="tirx.exp", op_type=None, description="", arguments=(), attrs_type_key="", num_inputs=1, support_level=10)
+
+/project/3rdparty/tvm/src/target/source/codegen_c.cc:772: InternalError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:49:22  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `unary_math` with `out_idx=None`
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `unary_math` with `out_idx=None`
+_______________________ test_cpu_unary_math[259-float16] _______________________
+
+dtype = 'float16', length = 259
+
+    @pytest.mark.parametrize("dtype", ["float16", "float32", "float64"])
+    @pytest.mark.parametrize("length", [256, 259])
+    def test_cpu_unary_math(dtype, length):
+        @T.prim_func
+        def unary_math(A: T.Tensor((25, length), dtype), B: T.Tensor((25, length), dtype)):
+            for i in T.Parallel(length):
+                B[0, i] = T.exp(A[0, i])
+            for i in T.Parallel(length):
+                B[1, i] = T.exp2(A[1, i])
+            for i in T.Parallel(length):
+                B[2, i] = T.erf(A[2, i])
+            for i in T.Parallel(length):
+                B[3, i] = T.log(A[3, i])
+            for i in T.Parallel(length):
+                B[4, i] = T.log2(A[4, i])
+            for i in T.Parallel(length):
+                B[5, i] = T.log10(A[5, i])
+            for i in T.Parallel(length):
+                B[6, i] = T.log1p(A[6, i])
+            for i in T.Parallel(length):
+                B[7, i] = T.tanh(A[7, i])
+            for i in T.Parallel(length):
+                B[8, i] = T.tan(A[8, i])
+            for i in T.Parallel(length):
+                B[9, i] = T.trunc(A[9, i])
+            for i in T.Parallel(length):
+                B[10, i] = T.atan(A[10, i])
+            for i in T.Parallel(length):
+                B[11, i] = T.atanh(A[11, i])
+            for i in T.Parallel(length):
+                B[12, i] = T.cos(A[12, i])
+            for i in T.Parallel(length):
+                B[13, i] = T.acos(A[13, i])
+            for i in T.Parallel(length):
+                B[14, i] = T.cosh(A[14, i])
+            for i in T.Parallel(length):
+                B[15, i] = T.acosh(A[15, i])
+            for i in T.Parallel(length):
+                B[16, i] = T.sin(A[16, i])
+            for i in T.Parallel(length):
+                B[17, i] = T.asin(A[17, i])
+            for i in T.Parallel(length):
+                B[18, i] = T.sinh(A[18, i])
+            for i in T.Parallel(length):
+                B[19, i] = T.asinh(A[19, i])
+            for i in T.Parallel(length):
+                B[20, i] = T.sqrt(A[20, i])
+            for i in T.Parallel(length):
+                B[21, i] = T.floor(A[21, i])
+            for i in T.Parallel(length):
+                B[22, i] = T.ceil(A[22, i])
+            for i in T.Parallel(length):
+                B[23, i] = T.round(A[23, i])
+            for i in T.Parallel(length):
+                B[24, i] = T.nearbyint(A[24, i])
+    
+>       kernel = tilelang.compile(unary_math, target="c", target_host="c", execution_backend="cython")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_math.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/jit/__init__.py:181: in compile
+    return cached(
+tilelang/cache/__init__.py:102: in cached
+    return cache.cached(
+tilelang/cache/kernel_cache.py:400: in cached
+    return JITKernel(
+tilelang/jit/kernel.py:145: in __init__
+    adapter = self._compile_and_create_adapter(func, out_idx)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:285: in _compile_and_create_adapter
+    self.artifact = self._compile_artifact(tilelang_func, pass_configs, compile_metadata)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/jit/kernel.py:326: in _compile_artifact
+    artifact = lower_with_context(
+tilelang/engine/lower.py:171: in lower_with_context
+    return _lower_with_context_impl(
+tilelang/engine/lower.py:196: in _lower_with_context_impl
+    codegen_mod = device_codegen(device_mod, context) if enable_device_compile else device_codegen_without_compile(device_mod, context)
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/engine/lower.py:106: in device_codegen_without_compile
+    return context.codegen_device(device_mod, compile_device=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:248: in codegen_device
+    return self.module.codegen_device(mod, self.target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/module.py:144: in codegen_device
+    return self.get_device_codegen(target).lower(mod, target, compile_device=compile_device)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:45: in lower
+    return build_func(mod, target)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/backend/device_codegen.py:21: in build
+    return run_codegen_with_instrumentation(
+tilelang/instrumentation/session.py:264: in run_codegen_with_instrumentation
+    return session.run_codegen(CodegenEvent(name=name, mod=mod, target=target, role=role), call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tilelang/instrumentation/session.py:111: in run_codegen
+    return wrapped()
+           ^^^^^^^^^
+tilelang/backend/device_codegen.py:25: in <lambda>
+    lambda: tvm.ffi.get_global_func(global_func_name)(mod, target),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python/tvm_ffi/cython/function.pxi:968: in tvm_ffi.core.Function.__call__
+    ???
+<unknown>:0: in tvm::codegen::BuildTileLangC(tvm::IRModule, tvm::Target)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangC::AddFunction(tvm::tirx::PrimFunc const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::SeqStmtNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::ForNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenTileLangCBase::VisitStmt(tvm::tirx::Stmt const&)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::VisitStmt_(tvm::tirx::BufferStoreNode const*)
+    ???
+<unknown>:0: in tvm::codegen::CodeGenC::PrintExpr[abi:cxx11](tvm::PrimExpr const&)
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   tvm.error.InternalError: Unresolved call ir.Op(span=None, struct_info_=None, name="tirx.exp", op_type=None, description="", arguments=(), attrs_type_key="", num_inputs=1, support_level=10)
+
+/project/3rdparty/tvm/src/target/source/codegen_c.cc:772: InternalError
+----------------------------- Captured stdout call -----------------------------
+2026-11-29 21:49:23  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `unary_math` with `out_idx=None`
+------------------------------ Captured log call -------------------------------
+INFO     tilelang.jit.kernel:kernel.py:142 TileLang begins to compile kernel `unary_math` with `out_idx=None`
+=========================== short test summary info ============================
+FAILED testing/python/cpu/test_tilelang_cpu_math.py::test_cpu_unary_math[256-float16]
+FAILED testing/python/cpu/test_tilelang_cpu_math.py::test_cpu_unary_math[256-float32]
+FAILED testing/python/cpu/test_tilelang_cpu_math.py::test_cpu_unary_math[256-float64]
+FAILED testing/python/cpu/test_tilelang_cpu_math.py::test_cpu_unary_math[259-float16]
+4 failed, 2 passed in 45.35s

@@ -1,0 +1,210 @@
+{
+  "branches": 43,
+  "paths": {
+    "src/cpu/codegen/codegen_c.cc": {
+      "64d4adbf3663a4abd9d714053be0f70ad4424f2c20acb531ec3f086bcc0d32f9": {
+        "refs": [
+          "afloat/audit/cpu-vector-bitwise-20261116",
+          "afloat/feat/cpu-widening-reductions",
+          "afloat/fix/cpu-conditional-atomic-effects",
+          "afloat/fix/cpu-fp16-scalar-abi-20261130b",
+          "afloat/fix/cpu-vector-bitwise-20261117",
+          "afloat/fix/cpu-vector-dtype-casts",
+          "afloat/fix/perf-comparison-invalid-inputs",
+          "afloat/fix/persistent-coordinate-scope",
+          "afloat/fix/preserve-multiline-kernel-source-20261130b",
+          "afloat/fix/profiler-missing-output-20261104",
+          "afloat/fix/profiler-output-consistency-20261104",
+          "afloat/fix/profiler-stream-suppression-20261104",
+          "afloat/fix/profiler-symbolic-expressions-20261029",
+          "afloat/fix/quoted-library-compile-flags-20261128",
+          "afloat/fix/regression-stderr-deadlock-20261127",
+          "afloat/fix/scalar-logical-reductions-20261129",
+          "afloat/fix/target-config-cache-order-20261029",
+          "afloat/fix/tensorcore-target-detection-20261029",
+          "afloat/fix/varlen-reference-empty-queries",
+          "afloat/maint/host-check-outcomes",
+          "afloat/perf/bitnet-host-weight-packing",
+          "afloat/perf/cpu-gemm-contiguous-inner-loop-20261130b",
+          "afloat/perf/cpu-nvfp4-scale-decode",
+          "afloat/perf/cpu-unpad-index-select",
+          "afloat/perf/merge-if-processed-bodies",
+          "afloat/perf/optimize-cpu-cython-kernels-20261130b",
+          "afloat/perf/simplify-buffer-definition-visits",
+          "afloat/validation/20261130b-cpu-cython-o2",
+          "afloat/validation/20261130b-cpu-fp16-scalar",
+          "afloat/validation/20261130b-cpu-gemm-locality",
+          "afloat/validation/20261130b-cpu-vector-minmax",
+          "afloat/validation/20261130b-multiline-source",
+          "afloat/validation/cpu-core-20261117",
+          "afloat/validation/cpu-core-baseline-20261116",
+          "afloat/validation/cpu-vector-bitwise-format-20261117",
+          "afloat/validation/library-failure-history-20261117",
+          "afloat/verification/cpu-cython-o2-20261130b",
+          "afloat/verification/cpu-fp16-scalar-20261130b",
+          "afloat/verification/cpu-gemm-locality-20261130b",
+          "afloat/verification/multiline-source-20261130b"
+        ],
+        "math_lines": []
+      },
+      "a369b6278238aad13cc9248cd3233fb60ed5c9e2cba9cd9c09ecbc2ba7885b20": {
+        "refs": [
+          "afloat/fix/cpu-vector-minmax-20261130b"
+        ],
+        "math_lines": []
+      },
+      "bd29b3b7e779e8e3c83f36b6dd91c50093c4fffbf6e546d6f292887237e546b2": {
+        "refs": [
+          "afloat/fix/implicit-profiler-device",
+          "afloat/main"
+        ],
+        "math_lines": []
+      }
+    },
+    "src/tl_templates/cpp/common.h": {
+      "6f26278a542e763f54b0360934ebd1fd9840ee721ccbe5f3b453b28039e8bd77": {
+        "refs": [
+          "afloat/audit/cpu-vector-bitwise-20261116",
+          "afloat/feat/cpu-widening-reductions",
+          "afloat/fix/cpu-conditional-atomic-effects",
+          "afloat/fix/cpu-fp16-scalar-abi-20261130b",
+          "afloat/fix/perf-comparison-invalid-inputs",
+          "afloat/fix/persistent-coordinate-scope",
+          "afloat/fix/preserve-multiline-kernel-source-20261130b",
+          "afloat/fix/profiler-missing-output-20261104",
+          "afloat/fix/profiler-output-consistency-20261104",
+          "afloat/fix/profiler-stream-suppression-20261104",
+          "afloat/fix/profiler-symbolic-expressions-20261029",
+          "afloat/fix/quoted-library-compile-flags-20261128",
+          "afloat/fix/regression-stderr-deadlock-20261127",
+          "afloat/fix/scalar-logical-reductions-20261129",
+          "afloat/fix/target-config-cache-order-20261029",
+          "afloat/fix/tensorcore-target-detection-20261029",
+          "afloat/fix/varlen-reference-empty-queries",
+          "afloat/maint/host-check-outcomes",
+          "afloat/perf/bitnet-host-weight-packing",
+          "afloat/perf/cpu-gemm-contiguous-inner-loop-20261130b",
+          "afloat/perf/cpu-nvfp4-scale-decode",
+          "afloat/perf/cpu-unpad-index-select",
+          "afloat/perf/merge-if-processed-bodies",
+          "afloat/perf/optimize-cpu-cython-kernels-20261130b",
+          "afloat/perf/simplify-buffer-definition-visits",
+          "afloat/validation/20261130b-cpu-cython-o2",
+          "afloat/validation/20261130b-cpu-fp16-scalar",
+          "afloat/validation/20261130b-cpu-gemm-locality",
+          "afloat/validation/20261130b-cpu-vector-minmax",
+          "afloat/validation/20261130b-multiline-source",
+          "afloat/validation/cpu-core-20261117",
+          "afloat/validation/cpu-core-baseline-20261116",
+          "afloat/validation/cpu-vector-bitwise-format-20261117",
+          "afloat/validation/library-failure-history-20261117",
+          "afloat/verification/cpu-cython-o2-20261130b",
+          "afloat/verification/cpu-fp16-scalar-20261130b",
+          "afloat/verification/cpu-gemm-locality-20261130b",
+          "afloat/verification/multiline-source-20261130b"
+        ],
+        "math_lines": [
+          {
+            "line": 9,
+            "text": "using half_float::half;"
+          }
+        ]
+      },
+      "2fa4fc4654e1a675cb0ef2616a8f68115038695b9b793a78305f88dc61605169": {
+        "refs": [
+          "afloat/fix/cpu-vector-bitwise-20261117"
+        ],
+        "math_lines": [
+          {
+            "line": 10,
+            "text": "using half_float::half;"
+          }
+        ]
+      },
+      "9187617cc871f364c118b830a4e0eb610cef0aba7ab0acfe9ce02ef1528b1fc3": {
+        "refs": [
+          "afloat/fix/cpu-vector-dtype-casts"
+        ],
+        "math_lines": [
+          {
+            "line": 9,
+            "text": "using half_float::half;"
+          }
+        ]
+      },
+      "0e4117e55e6b26c2e5c27c902d05bd903061a8a358a3ecbf418d93a048a500bb": {
+        "refs": [
+          "afloat/fix/cpu-vector-minmax-20261130b"
+        ],
+        "math_lines": [
+          {
+            "line": 9,
+            "text": "using half_float::half;"
+          }
+        ]
+      },
+      "11d3ba7abd65527d23cf325fb537f110f039776a08818bb2e99a1ccfd2e61868": {
+        "refs": [
+          "afloat/fix/implicit-profiler-device",
+          "afloat/main"
+        ],
+        "math_lines": [
+          {
+            "line": 9,
+            "text": "using half_float::half;"
+          }
+        ]
+      }
+    },
+    "src/cpu/codegen/intrin_rule_c.cc": {
+      "absent": {
+        "refs": [
+          "afloat/audit/cpu-vector-bitwise-20261116",
+          "afloat/feat/cpu-widening-reductions",
+          "afloat/fix/cpu-conditional-atomic-effects",
+          "afloat/fix/cpu-fp16-scalar-abi-20261130b",
+          "afloat/fix/cpu-vector-bitwise-20261117",
+          "afloat/fix/cpu-vector-dtype-casts",
+          "afloat/fix/cpu-vector-minmax-20261130b",
+          "afloat/fix/implicit-profiler-device",
+          "afloat/fix/perf-comparison-invalid-inputs",
+          "afloat/fix/persistent-coordinate-scope",
+          "afloat/fix/preserve-multiline-kernel-source-20261130b",
+          "afloat/fix/profiler-missing-output-20261104",
+          "afloat/fix/profiler-output-consistency-20261104",
+          "afloat/fix/profiler-stream-suppression-20261104",
+          "afloat/fix/profiler-symbolic-expressions-20261029",
+          "afloat/fix/quoted-library-compile-flags-20261128",
+          "afloat/fix/regression-stderr-deadlock-20261127",
+          "afloat/fix/scalar-logical-reductions-20261129",
+          "afloat/fix/target-config-cache-order-20261029",
+          "afloat/fix/tensorcore-target-detection-20261029",
+          "afloat/fix/varlen-reference-empty-queries",
+          "afloat/main",
+          "afloat/maint/host-check-outcomes",
+          "afloat/perf/bitnet-host-weight-packing",
+          "afloat/perf/cpu-gemm-contiguous-inner-loop-20261130b",
+          "afloat/perf/cpu-nvfp4-scale-decode",
+          "afloat/perf/cpu-unpad-index-select",
+          "afloat/perf/merge-if-processed-bodies",
+          "afloat/perf/optimize-cpu-cython-kernels-20261130b",
+          "afloat/perf/simplify-buffer-definition-visits",
+          "afloat/validation/20261130b-cpu-cython-o2",
+          "afloat/validation/20261130b-cpu-fp16-scalar",
+          "afloat/validation/20261130b-cpu-gemm-locality",
+          "afloat/validation/20261130b-cpu-vector-minmax",
+          "afloat/validation/20261130b-multiline-source",
+          "afloat/validation/cpu-core-20261117",
+          "afloat/validation/cpu-core-baseline-20261116",
+          "afloat/validation/cpu-vector-bitwise-format-20261117",
+          "afloat/validation/library-failure-history-20261117",
+          "afloat/verification/cpu-cython-o2-20261130b",
+          "afloat/verification/cpu-fp16-scalar-20261130b",
+          "afloat/verification/cpu-gemm-locality-20261130b",
+          "afloat/verification/multiline-source-20261130b"
+        ],
+        "math_lines": []
+      }
+    }
+  }
+}

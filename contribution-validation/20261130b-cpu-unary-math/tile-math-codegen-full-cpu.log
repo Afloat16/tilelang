@@ -1,0 +1,13 @@
+Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang-math/build
+...............................ss....................................... [ 31%]
+...........................................................s.s.......... [ 63%]
+.......s.s.............................................................. [ 95%]
+..........                                                               [100%]
+=============================== warnings summary ===============================
+testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+  /workspace/scratch/bca8d20cf45d/more_new/tilelang-math/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+220 passed, 6 skipped, 2 warnings in 102.04s (0:01:42)
