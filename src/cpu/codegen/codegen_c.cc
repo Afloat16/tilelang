@@ -18,7 +18,9 @@
 #include "target/source/codegen_params.h"
 #include "transform/common/attr.h"
 
+#include <algorithm>
 #include <cmath>
+#include <limits>
 #include <sstream>
 
 namespace tvm {
@@ -241,6 +243,7 @@ void CodeGenTileLangC::PrintFuncCallC(const std::string &packed_func_name,
 void CodeGenTileLangC::AddFunction(const PrimFunc &f) {
   // clear previous generated state.
   this->InitFuncState(f);
+  stack_allocation_bytes_ = 0;
   // reserve keywords
   ReserveKeywordsAsUnique();
 
@@ -434,22 +437,53 @@ void CodeGenTileLangC::VisitStmt_(const AssertStmtNode *op) { // NOLINT(*)
 
 void CodeGenTileLangC::VisitStmt_(const AllocBufferNode *op) {
   std::string vid = AllocVarID(op->buffer->data.get());
-
-  this->PrintIndent();
-  std::string scope = GetPtrStorageScope(op->buffer->data);
-
-  PrintType(op->buffer->dtype, stream);
   const auto &shape = op->buffer->shape;
   size_t constant_size = 1;
   for (const auto &dim : shape) {
     const IntImmNode *dim_imm = dim.as<IntImmNode>();
-    ICHECK(dim_imm) << "Can only handle constant size stack allocation for now";
-    constant_size *= dim_imm->value;
+    ICHECK(dim_imm) << "CPU local allocation requires constant extents";
+    ICHECK_GT(dim_imm->value, 0)
+        << "CPU local allocation requires positive extents";
+    ICHECK_LE(static_cast<uint64_t>(dim_imm->value),
+              std::numeric_limits<size_t>::max() / constant_size)
+        << "CPU local allocation element count overflows size_t";
+    constant_size *= static_cast<size_t>(dim_imm->value);
   }
-  ICHECK_GT(constant_size, 0)
-      << "Can only handle constant size stack allocation for now";
 
-  stream << ' ' << vid << '[' << constant_size << "];\n";
+  const auto dtype = op->buffer->dtype;
+  std::ostringstream type_stream;
+  PrintType(dtype, type_stream);
+  const std::string type = type_stream.str();
+  // PrintType represents non-scalar-bool 1-bit integers with int32_t lanes.
+  const size_t lane_bytes =
+      dtype.is_handle() ? sizeof(void *)
+                        : (dtype.bits() == 1 && dtype != DataType::Bool()
+                               ? sizeof(int32_t)
+                               : static_cast<size_t>((dtype.bits() + 7) / 8));
+  const size_t element_bytes = lane_bytes * static_cast<size_t>(dtype.lanes());
+  ICHECK_GT(element_bytes, 0) << "CPU local allocation requires a sized type";
+  ICHECK_LE(constant_size, std::numeric_limits<size_t>::max() / element_bytes)
+      << "CPU local allocation byte count overflows size_t";
+  const size_t allocation_bytes = constant_size * element_bytes;
+  constexpr size_t kStackBufferBudget = 64 * 1024;
+
+  this->PrintIndent();
+  if (allocation_bytes <= kStackBufferBudget - stack_allocation_bytes_) {
+    stream << type << ' ' << vid << '[' << constant_size << "];\n";
+    stack_allocation_bytes_ += allocation_bytes;
+  } else {
+    const int alignment = std::max(0, op->buffer->data_alignment);
+    ICHECK(alignment == 0 || (alignment & (alignment - 1)) == 0)
+        << "CPU local allocation alignment must be a power of two";
+    const std::string heap_type = "tl::CPUHeapBuffer<" + type + ", " +
+                                  std::to_string(constant_size) + ", " +
+                                  std::to_string(alignment) + ">";
+    const std::string owner = name_supply_->FreshName(vid + "_storage");
+    stream << "std::unique_ptr<" << heap_type << "> " << owner << "(new "
+           << heap_type << ");\n";
+    this->PrintIndent();
+    stream << type << "* " << vid << " = " << owner << "->data;\n";
+  }
 
   RegisterHandleType(op->buffer->data.get(), op->buffer->dtype);
 }

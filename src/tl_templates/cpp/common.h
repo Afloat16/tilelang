@@ -1,12 +1,26 @@
 #pragma once
 
 #include "half.hpp"
+#include <cstddef>
 #include <math.h>
+#include <memory>
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
 
 using half_float::half;
+
+namespace tl {
+
+// Default initialization intentionally matches an ordinary local T array.
+// An over-aligned aggregate uses matching C++17 aligned new/delete through
+// its unique_ptr owner, including on early returns and exception unwinding.
+template <typename T, std::size_t Size, std::size_t Alignment>
+struct alignas(Alignment > alignof(T) ? Alignment : alignof(T)) CPUHeapBuffer {
+  T data[Size];
+};
+
+} // namespace tl
 
 // Vector types for CPU codegen.
 // The C codegen emits vector pointer casts like *(float4*)(ptr + offset)
