@@ -1,0 +1,88 @@
+name: Verify large CPU GEMM row locality at exact source
+
+on:
+  push:
+    branches: [validation/20261130b-cpu-gemm-locality]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      TILELANG_DISABLE_CACHE: '1'
+      TVM_FFI_DISABLE_TORCH_C_DLPACK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 876849b1008948f15cd1cdf6c67375c9a762d87c
+          fetch-depth: 3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify native release source equivalence
+        run: |
+          test "$(git rev-parse HEAD)" = 876849b1008948f15cd1cdf6c67375c9a762d87c
+          git diff --name-only 640fdcae3cd93620e5fcf98d36ee0ef7e17ae1f1 20f39b93c48fd98b930fac68adfe2b2ccbebebe9 > native-source-diff.txt
+          python - <<'PY'
+          from pathlib import Path
+          assert Path('native-source-diff.txt').read_text().splitlines() == ['.github/workflows/dist.yml']
+          PY
+          git submodule update --init --depth 1 3rdparty/tvm
+          test "$(git -C 3rdparty/tvm rev-parse HEAD)" = de131ae4dc0186e9046ff3619289212ee1556937
+      - name: Install CPU dependencies and source-identical native release libraries
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install apache-tvm-ffi==0.1.12 z3-solver==4.15.4.0 cython==3.3.2 numpy==2.5.5 ml-dtypes==0.7.0 psutil==7.2.2 tqdm==4.70.1 pytest==9.2.0 cloudpickle pre-commit==4.5.1
+          curl -fL --retry 3 https://github.com/tile-ai/tilelang/releases/download/v0.1.16/tilelang-0.1.16-cp39-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl -o /tmp/tile-native.whl
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel = Path('/tmp/tile-native.whl')
+          assert hashlib.sha256(wheel.read_bytes()).hexdigest() == '26c190bbe2a65fd5702644e9ee18864ae1cef155f3333209f893b43e032895a5'
+          destination = Path('build/lib')
+          destination.mkdir(parents=True)
+          Path('build/tvm').mkdir()
+          with ZipFile(wheel) as archive:
+              names = [name for name in archive.namelist() if name.startswith('tilelang/lib/') and '.so' in name]
+              assert len(names) == 13, names
+              for name in names:
+                  data = archive.read(name)
+                  (destination / Path(name).name).write_bytes(data)
+                  print(Path(name).name, hashlib.sha256(data).hexdigest())
+          PY
+          python -c 'import tilelang; print(tilelang.__file__, tilelang.__version__)'
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: validation-harness
+          sparse-checkout: contribution-validation/20261130b-gemm-harness
+          sparse-checkout-cone-mode: false
+      - name: Compare exact original and changed native GEMM kernels
+        run: |
+          git show 20f39b93c48fd98b930fac68adfe2b2ccbebebe9:tilelang/cpu/op/gemm/gemm_scalar.py > /tmp/original-gemm-lower.py
+          cpu=$(python -c 'import os; print(min(os.sched_getaffinity(0)))')
+          python validation-harness/contribution-validation/20261130b-gemm-harness/benchmark_cpu_gemm_loop_order.py --root . --baseline /tmp/original-gemm-lower.py --output gemm-benchmark.json --cpu "$cpu" --case-index 7 --case-index 8 --case-index 9 --case-index 10 --case-index 12
+      - name: Run the complete native CPU test suite
+        run: python -m pytest testing/python/cpu/ -q -rs | tee after-tests.log
+      - name: Run the official formatter and verify exact source
+        run: |
+          bash format.sh --files tilelang/cpu/op/gemm/gemm_scalar.py testing/python/cpu/test_tilelang_cpu_tgemm.py
+          git diff --exit-code
+          test "$(git rev-parse HEAD)" = 876849b1008948f15cd1cdf6c67375c9a762d87c
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-source-native-cpu-validation
+          path: |
+            gemm-benchmark.json
+            gemm-benchmark-*.cpp
+            after-tests.log
+            native-source-diff.txt
