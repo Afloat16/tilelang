@@ -852,7 +852,16 @@ class TLCPUSourceWrapper:
                     }
                 )
             elif isinstance(param, tvm.tirx.Var):
-                function_args.append({"name": param.name, "type": self._lookup_type(param.dtype)})
+                # Cython passes FP16 scalars as c_float. The CPU half class
+                # has a different by-value ABI, so convert inside the C shim.
+                is_fp16 = str(param.dtype) == "float16"
+                function_args.append(
+                    {
+                        "name": param.name,
+                        "type": "float" if is_fp16 else self._lookup_type(param.dtype),
+                        "call_value": f"half({param.name})" if is_fp16 else param.name,
+                    }
+                )
             else:
                 raise ValueError(f"Parameter {param} is not in the buffer map of the primary function.")
         # Add dynamic symbols as integer arguments
@@ -868,7 +877,7 @@ class TLCPUSourceWrapper:
             for match in matches:
                 for arg in function_args:
                     if arg["name"] == match:
-                        call_args.append(match)
+                        call_args.append(arg.get("call_value", match))
             return call_args
 
         _call_str = """"""

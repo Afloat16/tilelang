@@ -1,6 +1,6 @@
-"""CPU codegen float literal regression tests.
+"""CPU codegen float literals and FP16 scalar arguments.
 
-Covers two paths through CodeGenTileLangC::VisitExpr_(FloatImmNode*) that have
+The literal cases cover two CodeGenTileLangC::VisitExpr_(FloatImmNode*) paths that have
 broken before:
 
 1. Finite fp16 constants must lower to the cast form `(half)1.5e+00f`
@@ -130,6 +130,52 @@ def test_float32_finite_constant_sanity():
     a = torch.tensor([0.0], dtype=torch.float32)
     out = kernel(a)
     torch.testing.assert_close(out, torch.tensor([3.75], dtype=torch.float32))
+
+
+def test_fp16_trailing_scalar_argument():
+    """FP16 scalars arrive as c_float and must be converted inside the CPU shim."""
+
+    @T.prim_func
+    def main(A: T.Tensor((4,), "float32"), B: T.Tensor((4,), "float32"), alpha: T.float16):
+        with T.Kernel(1):
+            for i in T.grid(4):
+                B[i] = A[i] * T.cast(alpha, "float32")
+
+    kernel = _compile_c(main, out_idx=[1])
+    a = torch.tensor([1.0, 2.0, -3.0, 0.5])
+    # Include halfway rounding, subnormal, signed zero and non-finite values.
+    for alpha in [1.5, -2.25, 1 + 2**-11, 1 + 3 * 2**-11, 2**-24, -0.0, 65504.0, float("inf"), -float("inf"), float("nan")]:
+        actual = kernel(a, alpha)
+        expected = a * torch.tensor(alpha, dtype=torch.float16).float()
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0, equal_nan=True)
+        if alpha == 0:
+            assert torch.equal(torch.signbit(actual), torch.signbit(expected))
+
+
+def test_fp16_scalar_mixed_signature():
+    """Scalar conversion must not shift pointers, integers or dynamic extents."""
+    size = T.dynamic("size")
+
+    @T.prim_func
+    def main(
+        alpha: T.float16,
+        A: T.Tensor((size,), "float16"),
+        offset: T.int32,
+        B: T.Tensor((size,), "float16"),
+        beta: T.float32,
+        omega: T.float16,
+    ):
+        with T.Kernel(1):
+            for i in T.grid(size):
+                B[i] = A[i] * alpha + T.cast(beta, "float16") * omega + T.cast(offset, "float16")
+
+    kernel = _compile_c(main, out_idx=[])
+    for length in [17, 53]:
+        a = torch.arange(length, dtype=torch.float16) / 8
+        actual = torch.empty_like(a)
+        kernel(1.5, a, 1, actual, -0.25, -2.0)
+        expected = a * 1.5 + 0.5 + 1
+        torch.testing.assert_close(actual, expected, rtol=0, atol=0)
 
 
 if __name__ == "__main__":
