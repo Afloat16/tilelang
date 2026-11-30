@@ -544,8 +544,14 @@ CodeGenTileLangC::PrintTernaryCondExpr(const T *op, const char *compare,
   VisitExpr(op->b, temp_b);
   std::string b_id = SSAGetID(temp_b.str(), op->b.dtype());
 
-  os << "((" << a_id << ") " << compare << " (" << b_id << ") "
-     << "? (" << a_id << ") : (" << b_id << "))";
+  if (op->dtype.is_vector()) {
+    // C++ conditional expressions cannot select individual vec_type lanes.
+    os << (compare[0] == '<' ? "tl::min(" : "tl::max(") << a_id << ", " << b_id
+       << ")";
+  } else {
+    os << "((" << a_id << ") " << compare << " (" << b_id << ") "
+       << "? (" << a_id << ") : (" << b_id << "))";
+  }
 }
 
 } // namespace codegen

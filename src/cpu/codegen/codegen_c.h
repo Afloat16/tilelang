@@ -47,8 +47,7 @@ public:
   // overload visitor functions
   void VisitExpr_(const BroadcastNode *op, std::ostream &os) final; // NOLINT(*)
   void VisitExpr_(const CallNode *op, std::ostream &os) override;   // NOLINT(*)
-  // overload min and max to use the ternary operator, so we don't rely on the
-  // standard library implementations
+  // Use scalar conditional selection and matching per-lane vector helpers.
   void VisitExpr_(const MinNode *op, std::ostream &os) final;      // NOLINT(*)
   void VisitExpr_(const MaxNode *op, std::ostream &os) final;      // NOLINT(*)
   void VisitExpr_(const FloatImmNode *op, std::ostream &os) final; // NOLINT(*)
@@ -101,7 +100,7 @@ private:
                       const std::string &resource_handle_name);
 
   /*!
-   * \brief Print ternary conditional operator implementing binary `op`
+   * \brief Print scalar or per-lane conditional selection for min/max `op`.
    * Forces the operands to be in SSA form.
    * \param op binary operator being expressed
    * \param compare string representation of comparison operator

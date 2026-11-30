@@ -14,6 +14,7 @@ results.
 
 import re
 
+import pytest
 import torch
 
 import tilelang
@@ -85,3 +86,54 @@ def test_vec_type_arith_compiles_and_executes_on_cpu():
     torch.testing.assert_close(sub, a - b)
     torch.testing.assert_close(mul, a * b)
     torch.testing.assert_close(div, a / b)
+
+
+@pytest.mark.parametrize("dtype", ["float16", "float32", "float64", "int32", "int64"])
+@pytest.mark.parametrize("length", [256, 259])
+def test_vec_type_min_max_and_activations(dtype, length):
+    @T.prim_func
+    def extrema(
+        A: T.Tensor((length,), dtype),
+        B: T.Tensor((length,), dtype),
+        Min: T.Tensor((length,), dtype),
+        Max: T.Tensor((length,), dtype),
+        Relu: T.Tensor((length,), dtype),
+        Clip: T.Tensor((length,), dtype),
+    ):
+        for i in T.Parallel(length):
+            Min[i] = T.min(A[i], B[i])
+        for i in T.Parallel(length):
+            Max[i] = T.max(A[i], B[i])
+        for i in T.Parallel(length):
+            Relu[i] = T.max(A[i], T.cast(0, dtype))
+        for i in T.Parallel(length):
+            Clip[i] = T.min(T.max(A[i], T.cast(-1, dtype)), T.cast(1, dtype))
+
+    kernel = tilelang.compile(extrema, target="c", target_host="c", execution_backend="cython")
+    if length == 256:
+        vector_type = {"float16": "half8", "float32": "float4", "float64": "double2", "int32": "int32_t4", "int64": "int64_t2"}[dtype]
+        assert vector_type in kernel.get_kernel_source()
+
+    torch_dtype = getattr(torch, dtype)
+    a = (torch.arange(length, device="cpu") % 17 - 8).to(torch_dtype)
+    b = (torch.arange(length, device="cpu") % 13 - 6).to(torch_dtype)
+    if a.is_floating_point():
+        a[:8] = torch.tensor([float("nan"), 1, float("inf"), -float("inf"), 0.0, -0.0, 0.0, -0.0], dtype=torch_dtype)
+        b[:8] = torch.tensor([1, float("nan"), -float("inf"), float("inf"), -0.0, 0.0, 0.0, -0.0], dtype=torch_dtype)
+
+    actual = [torch.empty_like(a) for _ in range(4)]
+    kernel(a, b, *actual)
+    # Preserve the existing scalar conditional's NaN and signed-zero choices.
+    zero, lower, upper = torch.zeros_like(a), torch.full_like(a, -1), torch.ones_like(a)
+    clipped_lower = torch.where(a > lower, a, lower)
+    expected = [
+        torch.where(a < b, a, b),
+        torch.where(a > b, a, b),
+        torch.where(a > zero, a, zero),
+        torch.where(clipped_lower < upper, clipped_lower, upper),
+    ]
+    for result, reference in zip(actual, expected):
+        torch.testing.assert_close(result, reference, rtol=0, atol=0, equal_nan=True)
+        if a.is_floating_point():
+            zero_mask = reference == 0
+            torch.testing.assert_close(torch.signbit(result[zero_mask]), torch.signbit(reference[zero_mask]))

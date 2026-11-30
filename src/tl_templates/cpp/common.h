@@ -85,3 +85,26 @@ TL_DEFINE_VEC(uint32_t)
 TL_DEFINE_VEC(uint64_t)
 
 #undef TL_DEFINE_VEC
+
+namespace tl {
+
+// Match the scalar codegen's conditional selection independently in every lane.
+template <typename T, int N>
+inline vec_type<T, N> min(const vec_type<T, N> &a, const vec_type<T, N> &b) {
+  vec_type<T, N> result;
+  for (int i = 0; i < N; ++i) {
+    result.data[i] = a.data[i] < b.data[i] ? a.data[i] : b.data[i];
+  }
+  return result;
+}
+
+template <typename T, int N>
+inline vec_type<T, N> max(const vec_type<T, N> &a, const vec_type<T, N> &b) {
+  vec_type<T, N> result;
+  for (int i = 0; i < N; ++i) {
+    result.data[i] = a.data[i] > b.data[i] ? a.data[i] : b.data[i];
+  }
+  return result;
+}
+
+} // namespace tl
