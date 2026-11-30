@@ -1,0 +1,16 @@
+...............................ss....................................... [ 30%]
+.......................................................s.s.............. [ 60%]
+...s.s.................................................................. [ 91%]
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+  /workspace/scratch/bca8d20cf45d/more_new/tilelang-prelude/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+    deprecated_warning(method_name, new_method_name, phaseout_version)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [2] testing/python/cpu/test_tilelang_cpu_bf16_legalize.py:80: Run-time support for LLVM not present
+SKIPPED [2] testing/python/cpu/test_tilelang_cpu_parallel_safety.py:230: LLVM support is not built
+SKIPPED [2] testing/python/cpu/test_tilelang_cpu_parallel_safety.py:336: LLVM support is not built
+231 passed, 6 skipped, 2 warnings in 143.95s (0:02:23)

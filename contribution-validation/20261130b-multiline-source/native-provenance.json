@@ -1,0 +1,28 @@
+{
+  "release_tag": "v0.1.16",
+  "release_sha": "640fdcae3cd93620e5fcf98d36ee0ef7e17ae1f1",
+  "base_sha": "20f39b93c48fd98b930fac68adfe2b2ccbebebe9",
+  "only_changed_paths": [
+    ".github/workflows/dist.yml"
+  ],
+  "all_other_git_trees_equal": true,
+  "wheel_url": "https://github.com/tile-ai/tilelang/releases/download/v0.1.16/tilelang-0.1.16-cp39-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "wheel_sha256": "26c190bbe2a65fd5702644e9ee18864ae1cef155f3333209f893b43e032895a5",
+  "loaded_native_library_sha256": {
+    "libstub_ascendcl.so": "e619d32388ea7f19393a53dfddc7516f6a2614212cd422bf0c269afa7942e9bc",
+    "libstub_cuda.so": "0612e2ecb7ebd1f0dd9c16b972771339bcb1bfe95c0f9ad540da406faad0c439",
+    "libstub_cudart.so": "f0a4c44814a0a23c16f63e97e95e046da67e3ebff2919dc575ac4872e94268a5",
+    "libstub_hip.so": "6acbdc525041f6cc8b83f324460d0fabd3f87d6c0ea8817b30c7820ce80c97b3",
+    "libstub_hiprtc.so": "589e01795af49cf26558496d5b2690b73708d9a9955eb36ef4baa10f2be6ffc4",
+    "libstub_nvrtc.so": "96ef6ff4e2507e21e43e77eeb939c0912f5e149c56cae08d0603a53c1cb19cf1",
+    "libtilelang.so": "b7fcf98f8e5f8dbee39dd55e2e452a6ce1adc87895d143d871e0d255b26e26ac",
+    "libtvm_compiler.so": "67c86dee06f85410c10ccf2f02f97cdfc85c5b17c5023ff8b509433b09d8d24c",
+    "libtvm_runtime.so": "cc8587a4329755632cd602f2bcc299cdd279379229cf8f38f97ed4da6c2f8aa9",
+    "tilelang_ascend_npu_exchange.abi3.so": "4a8a32a1b2bd021a6f6ccdd31a7c427cdf17124ad016afdb6ccc84d2808b914c",
+    "tilelang_cython_wrapper.abi3.so": "52226eccd7a007dfd9aa567c2aee9488c99e46ebff685676df2fda4da74ed7a5",
+    "tilelang_deepgemm_heuristics.abi3.so": "1ab2dac7e54dbdafb798c4c68d9dab5fd6a39330ceeb6f206c535008163b35a2",
+    "tilelang_pto_wrapper.abi3.so": "386ede95ec23facef047a7280f773e32e5a6f230e1ce716e1c2869d291b3d41f"
+  },
+  "native_tvm_sha": "de131ae4dc0186e9046ff3619289212ee1556937",
+  "python_source": "Current base plus candidate patch; native libraries are byte-identical official release artifacts."
+}

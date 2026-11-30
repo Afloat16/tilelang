@@ -1,0 +1,162 @@
+FF..FF...........                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_multiline_kernel_prelude_compiles_and_executes ______________
+
+    def test_multiline_kernel_prelude_compiles_and_executes():
+>       @T.prim_func
+         ^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_multiline_source.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/language/eager/builder.py:1801: in prim_func
+    return impl(func) if func is not None else impl
+           ^^^^^^^^^^
+tilelang/language/eager/builder.py:1764: in impl
+    ir_gen = mutate(func)
+             ^^^^^^^^^^^^
+tilelang/language/eager/ast.py:892: in mutate
+    tree = utils.get_ast(func)
+           ^^^^^^^^^^^^^^^^^^^
+tilelang/language/eager/utils.py:67: in get_ast
+    tree = ast.parse(source, filename=filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = '\n\n\n\n\n\n\n\n\n@T.prim_func\ndef add_offset(A: T.Tensor((4,), "int32"), B: T.Tensor((4,), "int32")):\n    with T.K...ue + 17;\n}\n\n    ):\n        for i in T.serial(4):\n            B[i] = T.call_extern("int32", "add_seventeen", A[i])'
+filename = '/workspace/scratch/bca8d20cf45d/more_new/tilelang-prelude/testing/python/cpu/test_tilelang_cpu_multiline_source.py'
+mode = 'exec', type_comments = False, feature_version = -1
+
+    def parse(source, filename='<unknown>', mode='exec', *,
+              type_comments=False, feature_version=None):
+        """
+        Parse the source into an AST node.
+        Equivalent to compile(source, filename, mode, PyCF_ONLY_AST).
+        Pass type_comments=True to get back type comments where the syntax allows.
+        """
+        flags = PyCF_ONLY_AST
+        if type_comments:
+            flags |= PyCF_TYPE_COMMENTS
+        if feature_version is None:
+            feature_version = -1
+        elif isinstance(feature_version, tuple):
+            major, minor = feature_version  # Should be a 2-tuple.
+            if major != 3:
+                raise ValueError(f"Unsupported major version: {major}")
+            feature_version = minor
+        # Else it should be an int giving the minor version for 3.x.
+>       return compile(source, filename, mode, flags,
+                       _feature_version=feature_version)
+E         File "/workspace/scratch/bca8d20cf45d/more_new/tilelang-prelude/testing/python/cpu/test_tilelang_cpu_multiline_source.py", line 14
+E           prelude="""
+E                   ^
+E       SyntaxError: unterminated triple-quoted string literal (detected at line 21)
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ast.py:52: SyntaxError
+______________ test_multiline_import_source_compiles_and_executes ______________
+
+    def test_multiline_import_source_compiles_and_executes():
+>       @T.prim_func
+         ^^^^^^^^^^^
+
+testing/python/cpu/test_tilelang_cpu_multiline_source.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tilelang/language/eager/builder.py:1801: in prim_func
+    return impl(func) if func is not None else impl
+           ^^^^^^^^^^
+tilelang/language/eager/builder.py:1764: in impl
+    ir_gen = mutate(func)
+             ^^^^^^^^^^^^
+tilelang/language/eager/ast.py:892: in mutate
+    tree = utils.get_ast(func)
+           ^^^^^^^^^^^^^^^^^^^
+tilelang/language/eager/utils.py:67: in get_ast
+    tree = ast.parse(source, filename=filename)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = '\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n@T.prim_func\ndef multiply(A: T.Tensor((4,), "int32"), B:...n value * 3;\n}\n\n        for i in T.serial(4):\n            B[i] = T.call_extern("int32", "multiply_by_three", A[i])'
+filename = '/workspace/scratch/bca8d20cf45d/more_new/tilelang-prelude/testing/python/cpu/test_tilelang_cpu_multiline_source.py'
+mode = 'exec', type_comments = False, feature_version = -1
+
+    def parse(source, filename='<unknown>', mode='exec', *,
+              type_comments=False, feature_version=None):
+        """
+        Parse the source into an AST node.
+        Equivalent to compile(source, filename, mode, PyCF_ONLY_AST).
+        Pass type_comments=True to get back type comments where the syntax allows.
+        """
+        flags = PyCF_ONLY_AST
+        if type_comments:
+            flags |= PyCF_TYPE_COMMENTS
+        if feature_version is None:
+            feature_version = -1
+        elif isinstance(feature_version, tuple):
+            major, minor = feature_version  # Should be a 2-tuple.
+            if major != 3:
+                raise ValueError(f"Unsupported major version: {major}")
+            feature_version = minor
+        # Else it should be an int giving the minor version for 3.x.
+>       return compile(source, filename, mode, flags,
+                       _feature_version=feature_version)
+E         File "/workspace/scratch/bca8d20cf45d/more_new/tilelang-prelude/testing/python/cpu/test_tilelang_cpu_multiline_source.py", line 34
+E           T.import_source(r"""
+E                           ^
+E       SyntaxError: unterminated triple-quoted string literal (detected at line 41)
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/ast.py:52: SyntaxError
+_______________ test_mutate_preserves_multiline_string_contents ________________
+
+    def test_mutate_preserves_multiline_string_contents():
+        def source_text():
+            return r"""first line
+        four spaces
+            eight spaces
+    unindented \n literal
+            """
+    
+        ir_gen = mutate(source_text)
+>       assert ir_gen.gen(_TestBuilder())() == source_text()
+E       AssertionError: assert 'first line\nfour spaces\n    eight spaces\ndented \\n literal\n    ' == 'first line\n    four spaces\n        eight spaces\nunindented \\n literal\n        '
+E         
+E           first line
+E         -     four spaces
+E         ? ----
+E         + four spaces
+E         -         eight spaces
+E         ? ----
+E         +     eight spaces
+E         - unindented \n literal
+E         ? ----
+E         + dented \n literal
+E         -         
+E         +
+
+testing/python/language/test_tilelang_language_eager_ast_signature.py:44: AssertionError
+______________ test_nested_function_ast_keeps_original_locations _______________
+
+    def test_nested_function_ast_keeps_original_locations():
+        import inspect
+    
+        from tilelang.language.eager.utils import get_ast
+    
+        def sample():
+            return "value"
+    
+        lines, start = inspect.getsourcelines(sample)
+        function = get_ast(sample).body[0]
+        assert function.lineno == start
+>       assert function.col_offset == len(lines[0]) - len(lines[0].lstrip())
+E       AssertionError: assert 0 == (18 - 14)
+E        +  where 0 = <ast.FunctionDef object at 0x7f14b1966dd0>.col_offset
+E        +  and   18 = len('    def sample():\n')
+E        +  and   14 = len('def sample():\n')
+E        +    where 'def sample():\n' = <built-in method lstrip of str object at 0x7f14b15aa470>()
+E        +      where <built-in method lstrip of str object at 0x7f14b15aa470> = '    def sample():\n'.lstrip
+
+testing/python/language/test_tilelang_language_eager_ast_signature.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED testing/python/cpu/test_tilelang_cpu_multiline_source.py::test_multiline_kernel_prelude_compiles_and_executes
+FAILED testing/python/cpu/test_tilelang_cpu_multiline_source.py::test_multiline_import_source_compiles_and_executes
+FAILED testing/python/language/test_tilelang_language_eager_ast_signature.py::test_mutate_preserves_multiline_string_contents
+FAILED testing/python/language/test_tilelang_language_eager_ast_signature.py::test_nested_function_ast_keeps_original_locations
+4 failed, 13 passed in 37.90s

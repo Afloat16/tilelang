@@ -1,0 +1,128 @@
+diff --git a/testing/python/cpu/test_tilelang_cpu_multiline_source.py b/testing/python/cpu/test_tilelang_cpu_multiline_source.py
+new file mode 100644
+index 00000000..e2f35687
+--- /dev/null
++++ b/testing/python/cpu/test_tilelang_cpu_multiline_source.py
+@@ -0,0 +1,47 @@
++"""Inline imported C source must retain its literal contents during parsing."""
++
++import torch
++
++import tilelang
++import tilelang.cpu.language as T
++
++
++def test_multiline_kernel_prelude_compiles_and_executes():
++    @T.prim_func
++    def add_offset(A: T.Tensor((4,), "int32"), B: T.Tensor((4,), "int32")):
++        with T.Kernel(
++            1,
++            prelude="""
++extern "C" int add_seventeen(int value) {
++    return value + 17;
++}
++""",
++        ):
++            for i in T.serial(4):
++                B[i] = T.call_extern("int32", "add_seventeen", A[i])
++
++    kernel = tilelang.compile(add_offset, target="c", target_host="c", execution_backend="cython")
++    values = torch.arange(4, dtype=torch.int32)
++    output = torch.empty_like(values)
++    kernel(values, output)
++    torch.testing.assert_close(output, values + 17)
++
++
++def test_multiline_import_source_compiles_and_executes():
++    @T.prim_func
++    def multiply(A: T.Tensor((4,), "int32"), B: T.Tensor((4,), "int32")):
++        with T.Kernel(1):
++            T.import_source(r"""
++// The source literal can contain backslashes: \n
++extern "C" int multiply_by_three(int value) {
++    return value * 3;
++}
++""")
++            for i in T.serial(4):
++                B[i] = T.call_extern("int32", "multiply_by_three", A[i])
++
++    kernel = tilelang.compile(multiply, target="c", target_host="c", execution_backend="cython")
++    values = torch.arange(4, dtype=torch.int32)
++    output = torch.empty_like(values)
++    kernel(values, output)
++    torch.testing.assert_close(output, values * 3)
+diff --git a/testing/python/language/test_tilelang_language_eager_ast_signature.py b/testing/python/language/test_tilelang_language_eager_ast_signature.py
+index 9fa61c56..c29aedfd 100644
+--- a/testing/python/language/test_tilelang_language_eager_ast_signature.py
++++ b/testing/python/language/test_tilelang_language_eager_ast_signature.py
+@@ -32,6 +32,33 @@ def test_mutate_preserves_kwargs_parameter():
+     assert ir_gen.gen(_TestBuilder())(key="value") == "value"
+ 
+ 
++def test_mutate_preserves_multiline_string_contents():
++    def source_text():
++        return r"""first line
++    four spaces
++        eight spaces
++unindented \n literal
++        """
++
++    ir_gen = mutate(source_text)
++    assert ir_gen.gen(_TestBuilder())() == source_text()
++
++
++def test_nested_function_ast_keeps_original_locations():
++    import inspect
++
++    from tilelang.language.eager.utils import get_ast
++
++    def sample():
++        return "value"
++
++    lines, start = inspect.getsourcelines(sample)
++    function = get_ast(sample).body[0]
++    assert function.lineno == start
++    assert function.col_offset == len(lines[0]) - len(lines[0].lstrip())
++    assert function.body[0].lineno == start + 1
++
++
+ def test_macro_rebinds_closure_values():
+     def make_macro(state, bias):
+         @T.macro
+diff --git a/tilelang/language/eager/utils.py b/tilelang/language/eager/utils.py
+index f1676700..bfcb4251 100644
+--- a/tilelang/language/eager/utils.py
++++ b/tilelang/language/eager/utils.py
+@@ -23,14 +23,6 @@ def disk_compile(source, name):
+     return compile(source, path, "exec")
+ 
+ 
+-def _remove_leading_ident(source: str):
+-    lines = source.splitlines()
+-    if not lines:
+-        return source
+-    ident_size = len(lines[0]) - len(lines[0].lstrip())
+-    return "\n".join([line[ident_size:] if len(line) >= ident_size else line for line in lines])
+-
+-
+ def get_func_nonlocals(func):
+     """A modified version of `inspect.getclosurevars`"""
+ 
+@@ -62,9 +54,14 @@ def get_ast(func: Callable | CodeType):
+     # tracebacks are clickable links regardless of the invocation cwd.
+     filename = os.path.abspath(filename)
+     source = inspect.getsource(func)
+-    source = _remove_leading_ident(source)
+-    source = "\n" * (start - 1) + source
+-    tree = ast.parse(source, filename=filename)
++    if source[0].isspace():
++        # Parse nested functions without trimming the contents of multiline strings.
++        tree = ast.parse("if True:\n" + source, filename=filename)
++        tree.body = tree.body[0].body
++        ast.increment_lineno(tree, start - 2)
++    else:
++        tree = ast.parse(source, filename=filename)
++        ast.increment_lineno(tree, start - 1)
+     return tree
+ 
+ 
