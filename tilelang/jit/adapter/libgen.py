@@ -174,6 +174,9 @@ class LibraryGenerator:
             libpath = src.name.replace(".cpp", ".so")
 
             command = [get_cplus_compiler(), "-std=c++17", "-fPIC", "-shared", src.name]
+            # Optimize serial kernels too, without reordering explicit optimization levels.
+            if not any(flag.startswith("-O") for flag in extra_compile_options):
+                command += ["-O2"]
             command += [
                 "-I" + TILELANG_TEMPLATE_PATH,
             ]

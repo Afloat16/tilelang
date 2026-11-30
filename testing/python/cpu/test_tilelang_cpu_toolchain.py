@@ -8,6 +8,45 @@ from tilelang.cpu import toolchain
 from tilelang import tvm
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="The CPU Cython adapter uses Unix compiler flags.")
+@pytest.mark.parametrize(
+    "compile_flags,expected",
+    [(None, 1), (["-O0"], 0), (["-Os"], 2), (["-O0", "-O2"], 1), (["-O2", "-O0"], 0)],
+)
+def test_cpu_cython_effective_optimization_level(compile_flags, expected):
+    import torch
+    import tilelang
+    import tilelang.cpu.language as T
+
+    prelude = """
+extern "C" int optimization_level() {
+#if defined(__OPTIMIZE_SIZE__)
+    return 2;
+#elif defined(__OPTIMIZE__)
+    return 1;
+#else
+    return 0;
+#endif
+}
+"""
+
+    @T.prim_func
+    def probe(output: T.Tensor((1,), "int32")):
+        with T.Kernel(1, prelude=prelude):
+            output[0] = T.call_extern("int32", "optimization_level")
+
+    kernel = tilelang.compile(
+        probe,
+        target="c",
+        target_host="c",
+        execution_backend="cython",
+        compile_flags=compile_flags,
+    )
+    output = torch.empty(1, dtype=torch.int32)
+    kernel(output)
+    assert output.item() == expected
+
+
 @pytest.mark.parametrize("backend", ["cython", "tvm_ffi"])
 @pytest.mark.parametrize(
     "target,pass_configs,expected",
