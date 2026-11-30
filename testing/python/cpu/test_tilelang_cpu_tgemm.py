@@ -119,5 +119,83 @@ def test_gemm_clear_accum_only_clears_output_region():
     torch.testing.assert_close(c, expected)
 
 
+@pytest.mark.parametrize("trans_a,trans_b,clear", [(a, b, c) for a in [False, True] for b in [False, True] for c in [False, True]])
+def test_gemm_large_tiles_preserve_accumulation_order_and_region(trans_a, trans_b, clear):
+    m, n, k = 3, 129, 128
+    a_shape = (k, m) if trans_a else (m, k)
+    b_shape = (n, k) if trans_b else (k, n)
+
+    @T.prim_func
+    def main(A: T.Tensor(a_shape, T.float32), B: T.Tensor(b_shape, T.float32), C: T.Tensor((m + 2, n + 4), T.float32)):
+        with T.Kernel(1):
+            A_local = T.alloc_local(a_shape, T.float32)
+            B_local = T.alloc_local(b_shape, T.float32)
+            C_local = T.alloc_local((m + 2, n + 4), T.float32)
+            T.copy(A, A_local)
+            T.copy(B, B_local)
+            T.copy(C, C_local)
+            T.gemm(A_local, B_local, C_local[1 : m + 1, 2 : n + 2], trans_a, trans_b, clear_accum=clear)
+            T.copy(C_local, C)
+
+    a = torch.arange(1, m + 1, dtype=torch.float32)[:, None].expand(m, k).clone()
+    b = torch.zeros(k, n, dtype=torch.float32)
+    # Reassociating the reduction would retain the small term between the two
+    # large terms. Each output must retain the original ascending-k order.
+    b[0, ::2], b[1, ::2], b[2, ::2], b[-1, ::2] = 1e8, 1.0, -1e8, 3.0
+    b[0, 1::2], b[1, 1::2], b[2, 1::2], b[-1, 1::2] = 2.0, 5.0, -1.0, 3.0
+    output = torch.full((m + 2, n + 4), 7.0)
+    expected = output.clone()
+    accumulator = torch.full((m, n), 0.0 if clear else 7.0)
+    for index in range(k):
+        accumulator += a[:, index, None] * b[index, None, :]
+    expected[1 : m + 1, 2 : n + 2] = accumulator
+
+    kernel = tilelang.compile(main, target="c", target_host="c", execution_backend="cython", compile_flags=["-O2"])
+    kernel(a.T.contiguous() if trans_a else a, b.T.contiguous() if trans_b else b, output)
+    torch.testing.assert_close(output, expected, rtol=0, atol=0)
+
+
+@pytest.mark.parametrize("alias_contract", ["same_local", "non_restrict", "no_noalias"])
+def test_gemm_large_aliased_tiles_keep_original_order(alias_contract):
+    @T.prim_func
+    def main(A: T.Tensor((1, 128), T.float32), B: T.Tensor((128, 128), T.float32), C: T.Tensor((1, 128), T.float32)):
+        with T.Kernel(1):
+            if alias_contract == "same_local":
+                A_local = T.alloc_local((1, 128), T.float32)
+                B_local = T.alloc_local((128, 128), T.float32)
+                T.copy(A, A_local)
+                T.copy(B, B_local)
+                T.gemm(A_local, B_local, A_local)
+                T.copy(A_local, C)
+            else:
+                if alias_contract == "non_restrict":
+                    T.annotate_restrict_buffers(A, C)
+                T.gemm(A, B, C)
+
+    if alias_contract == "no_noalias":
+        main = main.with_attr("tirx.noalias", False)
+    a = torch.arange(128, dtype=torch.float32).reshape(1, 128) / 128
+    b = torch.full((128, 128), 0.001)
+    expected = a.clone()
+    # Preserve the existing scalar loop's defined ordering for overlapping
+    # operands, even though this is not an out-of-place matrix product.
+    for j in range(128):
+        for k in range(128):
+            expected[0, j] += expected[0, k] * b[k, j]
+    kernel = tilelang.compile(main, target="c", target_host="c", execution_backend="cython", compile_flags=["-O2"])
+    output = torch.empty_like(a) if alias_contract == "same_local" else a
+    kernel(a, b, output)
+    torch.testing.assert_close(output, expected, rtol=0, atol=0)
+
+
+def test_gemm_fixed_tiles_with_dynamic_global_shapes():
+    m, n, k = T.dynamic("m, n, k")
+    kernel = tilelang.compile(
+        matmul(m, n, k, 4, 128, 128), out_idx=[2], target="c", target_host="c", execution_backend="cython", compile_flags=["-O2"]
+    )
+    a, b = torch.randn(3, 129), torch.randn(129, 131)
+    torch.testing.assert_close(kernel(a, b), a @ b, rtol=1e-3, atol=1e-4)
+
+
 if __name__ == "__main__":
     tilelang.testing.main()

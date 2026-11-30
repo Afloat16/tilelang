@@ -32,6 +32,18 @@ class GemmScalar(GemmBase):
         trans_B = self.trans_B
         clear_accum = self.clear_accum
         accum_dtype = self.accum_dtype
+        # Stream across rows of large FP32 B tiles instead of repeatedly walking
+        # their columns. Restrict this to separate local allocations: global
+        # parameters may overlap when their noalias contract is disabled.
+        interchange = (
+            not trans_B
+            and A_buf.dtype == B_buf.dtype == accum_dtype == "float32"
+            and N >= 128
+            and K >= 128
+            and A_buf.scope() == B_buf.scope() == C_buf.scope() == "local"
+            and not C_buf.data.same_as(A_buf.data)
+            and not C_buf.data.same_as(B_buf.data)
+        )
 
         # Region offsets for strided gemm (e.g. T.gemm(A[0:64, :], B, C))
         a0 = self.ARegion.region[0].min
@@ -45,7 +57,9 @@ class GemmScalar(GemmBase):
         def _gemm_scalar() -> None:
             if clear_accum:
                 T.clear(C_buf[c0 : c0 + M, c1 : c1 + N])
-            for i, j, k in T.grid(M, N, K):
+            for i, outer, inner in T.grid(M, K if interchange else N, N if interchange else K):
+                j = inner if interchange else outer
+                k = outer if interchange else inner
                 C_buf[c0 + i, c1 + j] += T.cast(
                     A_buf[a0 + (k if trans_A else i), a1 + (i if trans_A else k)],
                     accum_dtype,
