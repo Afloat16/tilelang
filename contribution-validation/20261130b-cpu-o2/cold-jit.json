@@ -1,0 +1,184 @@
+{
+  "order_each_size": [
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "cpu_affinity": [
+    7
+  ],
+  "samples": [
+    {
+      "size": 128,
+      "variant": "before",
+      "compile_flags": [
+        "-O0"
+      ],
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.6877229099999997,
+      "imports_and_input_wall_s": 2.7365971209992495,
+      "compile_cpu_s": 0.9274739639999998,
+      "compile_wall_s": 0.9276826119994439,
+      "first_call_cpu_s": 0.006781753999999918,
+      "first_call_wall_s": 0.006785376999687287,
+      "compile_and_first_call_cpu_s": 0.9342557179999997,
+      "compile_and_first_call_wall_s": 0.9344679889991312,
+      "cold_process_total_wall_s": 4.488668351000342
+    },
+    {
+      "size": 128,
+      "variant": "after",
+      "compile_flags": null,
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.4884317969999996,
+      "imports_and_input_wall_s": 2.515204346000246,
+      "compile_cpu_s": 0.7644774200000004,
+      "compile_wall_s": 0.7647595849994104,
+      "first_call_cpu_s": 0.00103423299999994,
+      "first_call_wall_s": 0.001039251999827684,
+      "compile_and_first_call_cpu_s": 0.7655116530000003,
+      "compile_and_first_call_wall_s": 0.7657988369992381,
+      "cold_process_total_wall_s": 3.733358412999223
+    },
+    {
+      "size": 128,
+      "variant": "after",
+      "compile_flags": null,
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.8073643089999996,
+      "imports_and_input_wall_s": 2.882958013999996,
+      "compile_cpu_s": 0.8317665689999996,
+      "compile_wall_s": 0.83242462599992,
+      "first_call_cpu_s": 0.0005456649999997509,
+      "first_call_wall_s": 0.0005477129998325836,
+      "compile_and_first_call_cpu_s": 0.8323122339999993,
+      "compile_and_first_call_wall_s": 0.8329723389997525,
+      "cold_process_total_wall_s": 4.255184264000491
+    },
+    {
+      "size": 128,
+      "variant": "before",
+      "compile_flags": [
+        "-O0"
+      ],
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.4129483940000003,
+      "imports_and_input_wall_s": 2.449985029000345,
+      "compile_cpu_s": 1.0154469810000002,
+      "compile_wall_s": 1.0502473059996191,
+      "first_call_cpu_s": 0.0070363499999999135,
+      "first_call_wall_s": 0.007039834999886807,
+      "compile_and_first_call_cpu_s": 1.022483331,
+      "compile_and_first_call_wall_s": 1.057287140999506,
+      "cold_process_total_wall_s": 3.974181225999928
+    },
+    {
+      "size": 512,
+      "variant": "before",
+      "compile_flags": [
+        "-O0"
+      ],
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.426123212,
+      "imports_and_input_wall_s": 2.463382390999868,
+      "compile_cpu_s": 0.8083550959999997,
+      "compile_wall_s": 0.8086834260002433,
+      "first_call_cpu_s": 0.47994709700000016,
+      "first_call_wall_s": 0.5142331970000669,
+      "compile_and_first_call_cpu_s": 1.2883021929999998,
+      "compile_and_first_call_wall_s": 1.3229166230003102,
+      "cold_process_total_wall_s": 4.342415502999756
+    },
+    {
+      "size": 512,
+      "variant": "after",
+      "compile_flags": null,
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.585397367,
+      "imports_and_input_wall_s": 2.653762316999746,
+      "compile_cpu_s": 0.918584412,
+      "compile_wall_s": 0.9188064319996556,
+      "first_call_cpu_s": 0.0316567430000001,
+      "first_call_wall_s": 0.031684327999755624,
+      "compile_and_first_call_cpu_s": 0.9502411550000001,
+      "compile_and_first_call_wall_s": 0.9504907599994112,
+      "cold_process_total_wall_s": 4.275667816999885
+    },
+    {
+      "size": 512,
+      "variant": "after",
+      "compile_flags": null,
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.1848707330000003,
+      "imports_and_input_wall_s": 2.246971970999766,
+      "compile_cpu_s": 1.202342174,
+      "compile_wall_s": 1.2028347209998174,
+      "first_call_cpu_s": 0.043083328000000254,
+      "first_call_wall_s": 0.04312690799997654,
+      "compile_and_first_call_cpu_s": 1.2454255020000002,
+      "compile_and_first_call_wall_s": 1.245961628999794,
+      "cold_process_total_wall_s": 4.3171451160005745
+    },
+    {
+      "size": 512,
+      "variant": "before",
+      "compile_flags": [
+        "-O0"
+      ],
+      "backend": "cython",
+      "imports_and_input_cpu_s": 2.338262411,
+      "imports_and_input_wall_s": 2.371843375000026,
+      "compile_cpu_s": 0.9841090729999995,
+      "compile_wall_s": 0.9845637359994726,
+      "first_call_cpu_s": 0.4754273090000001,
+      "first_call_wall_s": 0.5074636569997892,
+      "compile_and_first_call_cpu_s": 1.4595363819999996,
+      "compile_and_first_call_wall_s": 1.4920273929992618,
+      "cold_process_total_wall_s": 4.329523624999638
+    }
+  ],
+  "comparison": "Each fresh process runs patched source: explicit -O0 reproduces the original compiler default; no flag uses the new -O2 default.",
+  "medians": {
+    "128": {
+      "before": {
+        "compile_cpu_s": 0.9714604725,
+        "compile_wall_s": 0.9889649589995315,
+        "first_call_cpu_s": 0.006909051999999916,
+        "first_call_wall_s": 0.006912605999787047,
+        "compile_and_first_call_cpu_s": 0.9783695244999999,
+        "compile_and_first_call_wall_s": 0.9958775649993186,
+        "cold_process_total_wall_s": 4.231424788500135
+      },
+      "after": {
+        "compile_cpu_s": 0.7981219945,
+        "compile_wall_s": 0.7985921054996652,
+        "first_call_cpu_s": 0.0007899489999998455,
+        "first_call_wall_s": 0.0007934824998301337,
+        "compile_and_first_call_cpu_s": 0.7989119434999998,
+        "compile_and_first_call_wall_s": 0.7993855879994953,
+        "cold_process_total_wall_s": 3.994271338499857
+      }
+    },
+    "512": {
+      "before": {
+        "compile_cpu_s": 0.8962320844999996,
+        "compile_wall_s": 0.896623580999858,
+        "first_call_cpu_s": 0.4776872030000001,
+        "first_call_wall_s": 0.510848426999928,
+        "compile_and_first_call_cpu_s": 1.3739192874999997,
+        "compile_and_first_call_wall_s": 1.407472007999786,
+        "cold_process_total_wall_s": 4.335969563999697
+      },
+      "after": {
+        "compile_cpu_s": 1.060463293,
+        "compile_wall_s": 1.0608205764997365,
+        "first_call_cpu_s": 0.037370035500000176,
+        "first_call_wall_s": 0.03740561799986608,
+        "compile_and_first_call_cpu_s": 1.0978333285000001,
+        "compile_and_first_call_wall_s": 1.0982261944996026,
+        "cold_process_total_wall_s": 4.29640646650023
+      }
+    }
+  }
+}

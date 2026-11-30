@@ -1,0 +1,353 @@
+{
+  "stage": "after",
+  "source_head": "20f39b93c48fd98b930fac68adfe2b2ccbebebe9",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "torch": "2.6.0+cpu",
+  "tilelang": "0.1.16+git20f39b93",
+  "cpu_affinity": [
+    7
+  ],
+  "torch_threads": 1,
+  "torch_interop_threads": 1,
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "cache_enabled": false,
+  "compile_flags": {
+    "before": [
+      "-O0"
+    ],
+    "after": null
+  },
+  "measurement": "full public kernel invocation, including output allocation and Python/Cython dispatch",
+  "warmups_each": 2,
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before",
+    "before",
+    "after",
+    "after",
+    "before"
+  ],
+  "workloads": [
+    {
+      "shape": [
+        128,
+        128,
+        128
+      ],
+      "blocks": [
+        64,
+        64,
+        64
+      ],
+      "repeats_per_sample": 12,
+      "compilation": {
+        "before": {
+          "cpu_s_including_children": 1.0460836670000013,
+          "wall_s": 1.0464477469995472,
+          "first_call_cpu_s": 0.006289801999997735,
+          "first_call_wall_s": 0.006294073999924876,
+          "compile_plus_first_call_cpu_s": 1.052373468999999,
+          "compile_plus_first_call_wall_s": 1.052741820999472,
+          "execution_backend": "cython",
+          "output_sha256": "335eaec6a02f3a9b7d527a7bdefd7630565985cfae97a346cc911993f254019f",
+          "max_abs_error_vs_torch": 7.62939453125e-06
+        },
+        "after": {
+          "cpu_s_including_children": 0.6437102510000017,
+          "wall_s": 0.6441811269996833,
+          "first_call_cpu_s": 0.0004384229999985223,
+          "first_call_wall_s": 0.0004403530001582112,
+          "compile_plus_first_call_cpu_s": 0.6441486740000002,
+          "compile_plus_first_call_wall_s": 0.6446214799998415,
+          "execution_backend": "cython",
+          "output_sha256": "335eaec6a02f3a9b7d527a7bdefd7630565985cfae97a346cc911993f254019f",
+          "max_abs_error_vs_torch": 7.62939453125e-06
+        }
+      },
+      "samples": [
+        {
+          "variant": "before",
+          "total_cpu_s": 0.07915912600000041,
+          "total_wall_s": 0.07920379100050923,
+          "cpu_s_per_call": 0.006596593833333368,
+          "wall_s_per_call": 0.0066003159167091026
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.004319402000000139,
+          "total_wall_s": 0.004339553999670898,
+          "cpu_s_per_call": 0.00035995016666667823,
+          "wall_s_per_call": 0.0003616294999725748
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.0033975759999975708,
+          "total_wall_s": 0.003410645999792905,
+          "cpu_s_per_call": 0.0002831313333331309,
+          "wall_s_per_call": 0.00028422049998274207
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.07682948899999786,
+          "total_wall_s": 0.07684203799999523,
+          "cpu_s_per_call": 0.006402457416666489,
+          "wall_s_per_call": 0.006403503166666269
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.07637204599999592,
+          "total_wall_s": 0.07638567100002547,
+          "cpu_s_per_call": 0.006364337166666327,
+          "wall_s_per_call": 0.006365472583335456
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.003985675999999216,
+          "total_wall_s": 0.00400272299975768,
+          "cpu_s_per_call": 0.0003321396666666014,
+          "wall_s_per_call": 0.00033356024997980666
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.003483224000000007,
+          "total_wall_s": 0.003497034999782045,
+          "cpu_s_per_call": 0.00029026866666666723,
+          "wall_s_per_call": 0.0002914195833151704
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.07954791499999914,
+          "total_wall_s": 0.079559707000044,
+          "cpu_s_per_call": 0.006628992916666594,
+          "wall_s_per_call": 0.006629975583337
+        }
+      ],
+      "before_after_bitwise_equal": true,
+      "before_after_max_abs_error": 0.0,
+      "median_cpu_s_per_call": {
+        "before": 0.0064995256249999285,
+        "after": 0.0003112041666666343
+      },
+      "median_wall_s_per_call": {
+        "before": 0.006501909541687686,
+        "after": 0.00031248991664748854
+      },
+      "compile_cost_break_even_calls_cpu": 0.0
+    },
+    {
+      "shape": [
+        256,
+        256,
+        256
+      ],
+      "blocks": [
+        64,
+        64,
+        64
+      ],
+      "repeats_per_sample": 6,
+      "compilation": {
+        "before": {
+          "cpu_s_including_children": 0.8015097140000051,
+          "wall_s": 0.802674788999866,
+          "first_call_cpu_s": 0.053326254000005235,
+          "first_call_wall_s": 0.053355039000052784,
+          "compile_plus_first_call_cpu_s": 0.8548359680000104,
+          "compile_plus_first_call_wall_s": 0.8560298279999188,
+          "execution_backend": "cython",
+          "output_sha256": "22f5d755ca5671253af3f45ea71ee995da7abafdda4334542f4245849f09c2f7",
+          "max_abs_error_vs_torch": 1.71661376953125e-05
+        },
+        "after": {
+          "cpu_s_including_children": 0.6824526370000044,
+          "wall_s": 0.6832613820006372,
+          "first_call_cpu_s": 0.0022656869999977403,
+          "first_call_wall_s": 0.0022695389998261817,
+          "compile_plus_first_call_cpu_s": 0.6847183240000021,
+          "compile_plus_first_call_wall_s": 0.6855309210004634,
+          "execution_backend": "cython",
+          "output_sha256": "22f5d755ca5671253af3f45ea71ee995da7abafdda4334542f4245849f09c2f7",
+          "max_abs_error_vs_torch": 1.71661376953125e-05
+        }
+      },
+      "samples": [
+        {
+          "variant": "before",
+          "total_cpu_s": 0.31168323600000036,
+          "total_wall_s": 0.311996237999665,
+          "cpu_s_per_call": 0.05194720600000006,
+          "wall_s_per_call": 0.05199937299994417
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.015497796999994762,
+          "total_wall_s": 0.015524280999670736,
+          "cpu_s_per_call": 0.0025829661666657935,
+          "wall_s_per_call": 0.0025873801666117893
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.013434152999998616,
+          "total_wall_s": 0.013452115000291087,
+          "cpu_s_per_call": 0.0022390254999997694,
+          "wall_s_per_call": 0.002242019166715181
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.30232797699999736,
+          "total_wall_s": 0.3027945180001552,
+          "cpu_s_per_call": 0.05038799616666623,
+          "wall_s_per_call": 0.05046575300002587
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.30390754100000095,
+          "total_wall_s": 0.30395822299942665,
+          "cpu_s_per_call": 0.05065125683333349,
+          "wall_s_per_call": 0.05065970383323778
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.013058618000002298,
+          "total_wall_s": 0.013082897999993293,
+          "cpu_s_per_call": 0.0021764363333337164,
+          "wall_s_per_call": 0.002180482999998882
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.013436577999996757,
+          "total_wall_s": 0.013453379000566201,
+          "cpu_s_per_call": 0.002239429666666126,
+          "wall_s_per_call": 0.0022422298334277
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.35415402999999657,
+          "total_wall_s": 0.35476686600031826,
+          "cpu_s_per_call": 0.05902567166666609,
+          "wall_s_per_call": 0.05912781100005304
+        }
+      ],
+      "before_after_bitwise_equal": true,
+      "before_after_max_abs_error": 0.0,
+      "median_cpu_s_per_call": {
+        "before": 0.05129923141666677,
+        "after": 0.002239227583332948
+      },
+      "median_wall_s_per_call": {
+        "before": 0.05132953841659098,
+        "after": 0.0022421245000714407
+      },
+      "compile_cost_break_even_calls_cpu": 0.0
+    },
+    {
+      "shape": [
+        512,
+        512,
+        512
+      ],
+      "blocks": [
+        128,
+        128,
+        128
+      ],
+      "repeats_per_sample": 2,
+      "compilation": {
+        "before": {
+          "cpu_s_including_children": 0.7572327709999982,
+          "wall_s": 0.7586386490002042,
+          "first_call_cpu_s": 0.41947497499999997,
+          "first_call_wall_s": 0.41950816499957,
+          "compile_plus_first_call_cpu_s": 1.1767077459999982,
+          "compile_plus_first_call_wall_s": 1.1781468139997742,
+          "execution_backend": "cython",
+          "output_sha256": "9e40c786a50336d8677a8ccf7bb70c7bb76133ddf1892fa677b55eb14e8f16ff",
+          "max_abs_error_vs_torch": 0.00011444091796875
+        },
+        "after": {
+          "cpu_s_including_children": 0.7084075040000002,
+          "wall_s": 0.7087597270001424,
+          "first_call_cpu_s": 0.03131374299999834,
+          "first_call_wall_s": 0.03136743699997169,
+          "compile_plus_first_call_cpu_s": 0.7397212469999985,
+          "compile_plus_first_call_wall_s": 0.7401271640001141,
+          "execution_backend": "cython",
+          "output_sha256": "9e40c786a50336d8677a8ccf7bb70c7bb76133ddf1892fa677b55eb14e8f16ff",
+          "max_abs_error_vs_torch": 0.00011444091796875
+        }
+      },
+      "samples": [
+        {
+          "variant": "before",
+          "total_cpu_s": 0.8691967389999959,
+          "total_wall_s": 0.8698883890001525,
+          "cpu_s_per_call": 0.43459836949999797,
+          "wall_s_per_call": 0.43494419450007626
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.08820017999999408,
+          "total_wall_s": 0.08822450500065315,
+          "cpu_s_per_call": 0.04410008999999704,
+          "wall_s_per_call": 0.044112252500326576
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.06659177800000293,
+          "total_wall_s": 0.06662094599960255,
+          "cpu_s_per_call": 0.033295889000001466,
+          "wall_s_per_call": 0.03331047299980128
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.9410408020000034,
+          "total_wall_s": 1.0575175820004006,
+          "cpu_s_per_call": 0.4705204010000017,
+          "wall_s_per_call": 0.5287587910002003
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.8682932649999984,
+          "total_wall_s": 0.8694174920001387,
+          "cpu_s_per_call": 0.4341466324999992,
+          "wall_s_per_call": 0.43470874600006937
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.07309688499999822,
+          "total_wall_s": 0.0731200969994461,
+          "cpu_s_per_call": 0.03654844249999911,
+          "wall_s_per_call": 0.03656004849972305
+        },
+        {
+          "variant": "after",
+          "total_cpu_s": 0.05987101800000261,
+          "total_wall_s": 0.05989188700004888,
+          "cpu_s_per_call": 0.029935509000001304,
+          "wall_s_per_call": 0.02994594350002444
+        },
+        {
+          "variant": "before",
+          "total_cpu_s": 0.9035667810000021,
+          "total_wall_s": 0.9961364809996667,
+          "cpu_s_per_call": 0.45178339050000105,
+          "wall_s_per_call": 0.49806824049983334
+        }
+      ],
+      "before_after_bitwise_equal": true,
+      "before_after_max_abs_error": 0.0,
+      "median_cpu_s_per_call": {
+        "before": 0.4431908799999995,
+        "after": 0.03492216575000029
+      },
+      "median_wall_s_per_call": {
+        "before": 0.4665062174999548,
+        "after": 0.034935260749762165
+      },
+      "compile_cost_break_even_calls_cpu": 0.0
+    }
+  ]
+}
