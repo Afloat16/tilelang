@@ -1,0 +1,14 @@
+[
+  {
+    "length": 262144,
+    "returncode": 0,
+    "stdout": "2026-11-29 22:34:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `normalize` with `out_idx=None`\n2026-11-29 22:34:15  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `normalize`\n{\"stage\": \"compiled\", \"length\": 262144, \"stack_limit_bytes\": 8388608, \"source\": \"// tilelang target: {\\\"kind\\\":\\\"c\\\",\\\"tag\\\":\\\"\\\",\\\"keys\\\":[\\\"cpu\\\"],\\\"host\\\":{\\\"kind\\\":\\\"c\\\",\\\"tag\\\":\\\"\\\",\\\"keys\\\":[\\\"cpu\\\"]}}\\n#include <tl_templates/cpp/common.h>\\n\\n#ifdef __cplusplus\\nextern \\\"C\\\"\\n#endif\\nint32_t normalize_kernel(float* A, float* B);\\n#ifdef __cplusplus\\nextern \\\"C\\\"\\n#endif\\nint32_t normalize_kernel(float* A, float* B) {\\n  float local[262144];\\n  float total[1];\\n  for (int32_t i = 0; i < 65536; ++i) {\\n    *(float4*)(local + (i * 4)) = *(float4*)(A + (i * 4));\\n  }\\n  total[0] = 0.000000e+00f;\\n  for (int32_t rv = 0; rv < 262144; ++rv) {\\n    total[0] = (total[0] + local[rv]);\\n  }\\n  for (int32_t i_1 = 0; i_1 < 262144; ++i_1) {\\n    B[i_1] = (local[i_1] / total[0]);\\n  }\\n  return 0;\\n}\\n\\n\"}\n{\"stage\": \"passed\", \"first\": 3.814697265625e-06, \"last\": 3.814697265625e-06}\n",
+    "stderr": "Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/build\n"
+  },
+  {
+    "length": 3145728,
+    "returncode": -11,
+    "stdout": "2026-11-29 22:34:19  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:142): TileLang begins to compile kernel `normalize` with `out_idx=None`\n2026-11-29 22:34:20  [TileLang:tilelang.jit.kernel:INFO] (kernel.py:150): TileLang completes to compile kernel `normalize`\n{\"stage\": \"compiled\", \"length\": 3145728, \"stack_limit_bytes\": 8388608, \"source\": \"// tilelang target: {\\\"kind\\\":\\\"c\\\",\\\"tag\\\":\\\"\\\",\\\"keys\\\":[\\\"cpu\\\"],\\\"host\\\":{\\\"kind\\\":\\\"c\\\",\\\"tag\\\":\\\"\\\",\\\"keys\\\":[\\\"cpu\\\"]}}\\n#include <tl_templates/cpp/common.h>\\n\\n#ifdef __cplusplus\\nextern \\\"C\\\"\\n#endif\\nint32_t normalize_kernel(float* A, float* B);\\n#ifdef __cplusplus\\nextern \\\"C\\\"\\n#endif\\nint32_t normalize_kernel(float* A, float* B) {\\n  float local[3145728];\\n  float total[1];\\n  for (int32_t i = 0; i < 786432; ++i) {\\n    *(float4*)(local + (i * 4)) = *(float4*)(A + (i * 4));\\n  }\\n  total[0] = 0.000000e+00f;\\n  for (int32_t rv = 0; rv < 3145728; ++rv) {\\n    total[0] = (total[0] + local[rv]);\\n  }\\n  for (int32_t i_1 = 0; i_1 < 3145728; ++i_1) {\\n    B[i_1] = (local[i_1] / total[0]);\\n  }\\n  return 0;\\n}\\n\\n\"}\n",
+    "stderr": "Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/build\n"
+  }
+]

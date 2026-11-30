@@ -1,0 +1,25 @@
+Command: git log BASE --format="%h %s" -G "stack_allocation|constant_size|unique_ptr|HeapBuffer|aligned_alloc" -- src/cpu/codegen/codegen_c.cc src/backend/common/codegen/codegen_c.cc src/target/codegen_c.cc src/target/codegen_cpp.cc src/tl_templates/cpp/common.h
+
+b939fa01 [TIR][IR] Update to use tirx (#2216)
+913d14f2 [CPU] Support CPU Code generation (#17)
+
+Complete rename-following CPU generator history:
+a2cf4c2b [Language] Revert NaN-propagating clamp lowering (#3628)
+df289bd8 [CPU] Support OpenMP parallel of grid loops (#3109)
+2aa26cf4 [Codegen] Share C-like source emission and preserve import boundaries (#3289)
+73c8fa05 [BugFix][Language] Lower NaN-propagating clamp through device templates (#3205)
+f2ee1dd7 [Misc] Remove incorrect ASF license headers from src files (#3051)
+c5d0a6c8 [CPU] Support reduce ops on CPU (#2893)
+2913ad3f [Backend] Cleanup Metal Codegen, split AsyncCopy lowering and common target utils (#2361)
+8d315be5 [Backend][Transform] Move backend-specific transforms into separate namespaces (#2297)
+b939fa01 [TIR][IR] Update to use tirx (#2216)
+c2cabd9b [Feature] Add full Windows support and fix related cross-platform issues (#2093)
+057e5bad [Host CodeGen][Refactor] Cleanup namespace and remove useless C templates (#2091)
+8fe367c8 [Runtime] Improve TMA descriptor diagnostics (#1931)
+0814b171 [Language] Introduce `T.annotate_restrict_buffers` (#1428)
+74da3696 [FFI] Use tvm ffi as the default execution backend (#1259)
+10911e28 [FFI] Rebase tvm to v0.22.0 to utilize tvm-ffi (#1108)
+f58bcd43 [SM100] Add sm100 GEMM layouts and tcgen05 support (#887)
+a7c9a8b9 Refactor to support upstream tvm (#595)
+ec84188f [Refactor] Separate tilelang Pass Thread Sync (with Hopper support) from tvm (#85)
+913d14f2 [CPU] Support CPU Code generation (#17)

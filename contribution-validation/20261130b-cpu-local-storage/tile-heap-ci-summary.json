@@ -1,0 +1,359 @@
+{
+  "run": {
+    "id": 46371534764,
+    "name": "Verify CPU local storage at exact source",
+    "node_id": "WFR_kwLOU2im5c8AAAAKy_V3rA",
+    "head_branch": "validation/20261130b-cpu-unary-math",
+    "head_sha": "2b6cbbb210e0b5bb181b11702143b80973de750b",
+    "path": ".github/workflows/verify-cpu-local-storage.yml",
+    "display_title": "ci: validate exact CPU local storage source and baseline",
+    "run_number": 1,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 435347445,
+    "check_suite_id": 125428149841,
+    "check_suite_node_id": "CS_kwDOU2im5c8AAAAdNBmuUQ",
+    "url": "https://api.github.com/repos/Afloat16/tilelang/actions/runs/46371534764",
+    "html_url": "https://github.com/Afloat16/tilelang/actions/runs/46371534764",
+    "pull_requests": [],
+    "created_at": "2026-11-30T07:09:04Z",
+    "updated_at": "2026-11-30T07:13:08Z",
+    "actor": {
+      "login": "Afloat16",
+      "id": 132809511,
+      "node_id": "U_kgDOB-qDJw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Afloat16",
+      "html_url": "https://github.com/Afloat16",
+      "followers_url": "https://api.github.com/users/Afloat16/followers",
+      "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+      "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+      "repos_url": "https://api.github.com/users/Afloat16/repos",
+      "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-11-30T07:09:04Z",
+    "triggering_actor": {
+      "login": "Afloat16",
+      "id": 132809511,
+      "node_id": "U_kgDOB-qDJw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Afloat16",
+      "html_url": "https://github.com/Afloat16",
+      "followers_url": "https://api.github.com/users/Afloat16/followers",
+      "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+      "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+      "repos_url": "https://api.github.com/users/Afloat16/repos",
+      "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/Afloat16/tilelang/actions/runs/46371534764/jobs",
+    "logs_url": "https://api.github.com/repos/Afloat16/tilelang/actions/runs/46371534764/logs",
+    "check_suite_url": "https://api.github.com/repos/Afloat16/tilelang/check-suites/125428149841",
+    "artifacts_url": "https://api.github.com/repos/Afloat16/tilelang/actions/runs/46371534764/artifacts",
+    "cancel_url": "https://api.github.com/repos/Afloat16/tilelang/actions/runs/46371534764/cancel",
+    "rerun_url": "https://api.github.com/repos/Afloat16/tilelang/actions/runs/46371534764/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/Afloat16/tilelang/actions/workflows/435347445",
+    "head_commit": {
+      "id": "2b6cbbb210e0b5bb181b11702143b80973de750b",
+      "tree_id": "38e71d80693cc6d693da8399a655005c8d82f089",
+      "message": "ci: validate exact CPU local storage source and baseline\n\nPin source 673e2d21e259489a60651f778a7fb2e8dfc63d4a and its complete tree. Reuse the existing compiler cache without changing prior math commits or results.",
+      "timestamp": "2026-11-30T07:08:57Z",
+      "author": {
+        "name": "Afloat",
+        "email": "ShuffleMonkey@163.com"
+      },
+      "committer": {
+        "name": "Afloat",
+        "email": "ShuffleMonkey@163.com"
+      }
+    },
+    "repository": {
+      "id": 1399367397,
+      "node_id": "R_kgDOU2im5Q",
+      "name": "tilelang",
+      "full_name": "Afloat16/tilelang",
+      "private": false,
+      "owner": {
+        "login": "Afloat16",
+        "id": 132809511,
+        "node_id": "U_kgDOB-qDJw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Afloat16",
+        "html_url": "https://github.com/Afloat16",
+        "followers_url": "https://api.github.com/users/Afloat16/followers",
+        "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+        "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+        "repos_url": "https://api.github.com/users/Afloat16/repos",
+        "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/Afloat16/tilelang",
+      "description": " Domain-specific language designed to streamline the development of high-performance GPU/CPU/Accelerators kernels",
+      "fork": true,
+      "url": "https://api.github.com/repos/Afloat16/tilelang",
+      "forks_url": "https://api.github.com/repos/Afloat16/tilelang/forks",
+      "keys_url": "https://api.github.com/repos/Afloat16/tilelang/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/Afloat16/tilelang/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/Afloat16/tilelang/teams",
+      "hooks_url": "https://api.github.com/repos/Afloat16/tilelang/hooks",
+      "issue_events_url": "https://api.github.com/repos/Afloat16/tilelang/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/Afloat16/tilelang/events",
+      "assignees_url": "https://api.github.com/repos/Afloat16/tilelang/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/Afloat16/tilelang/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/Afloat16/tilelang/tags",
+      "blobs_url": "https://api.github.com/repos/Afloat16/tilelang/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/Afloat16/tilelang/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/Afloat16/tilelang/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/Afloat16/tilelang/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/Afloat16/tilelang/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/Afloat16/tilelang/languages",
+      "stargazers_url": "https://api.github.com/repos/Afloat16/tilelang/stargazers",
+      "contributors_url": "https://api.github.com/repos/Afloat16/tilelang/contributors",
+      "subscribers_url": "https://api.github.com/repos/Afloat16/tilelang/subscribers",
+      "subscription_url": "https://api.github.com/repos/Afloat16/tilelang/subscription",
+      "commits_url": "https://api.github.com/repos/Afloat16/tilelang/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/Afloat16/tilelang/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/Afloat16/tilelang/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/Afloat16/tilelang/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/Afloat16/tilelang/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/Afloat16/tilelang/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/Afloat16/tilelang/merges",
+      "archive_url": "https://api.github.com/repos/Afloat16/tilelang/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/Afloat16/tilelang/downloads",
+      "issues_url": "https://api.github.com/repos/Afloat16/tilelang/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/Afloat16/tilelang/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/Afloat16/tilelang/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/Afloat16/tilelang/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/Afloat16/tilelang/labels{/name}",
+      "releases_url": "https://api.github.com/repos/Afloat16/tilelang/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/Afloat16/tilelang/deployments"
+    },
+    "head_repository": {
+      "id": 1399367397,
+      "node_id": "R_kgDOU2im5Q",
+      "name": "tilelang",
+      "full_name": "Afloat16/tilelang",
+      "private": false,
+      "owner": {
+        "login": "Afloat16",
+        "id": 132809511,
+        "node_id": "U_kgDOB-qDJw",
+        "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/Afloat16",
+        "html_url": "https://github.com/Afloat16",
+        "followers_url": "https://api.github.com/users/Afloat16/followers",
+        "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+        "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+        "repos_url": "https://api.github.com/users/Afloat16/repos",
+        "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/Afloat16/tilelang",
+      "description": " Domain-specific language designed to streamline the development of high-performance GPU/CPU/Accelerators kernels",
+      "fork": true,
+      "url": "https://api.github.com/repos/Afloat16/tilelang",
+      "forks_url": "https://api.github.com/repos/Afloat16/tilelang/forks",
+      "keys_url": "https://api.github.com/repos/Afloat16/tilelang/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/Afloat16/tilelang/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/Afloat16/tilelang/teams",
+      "hooks_url": "https://api.github.com/repos/Afloat16/tilelang/hooks",
+      "issue_events_url": "https://api.github.com/repos/Afloat16/tilelang/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/Afloat16/tilelang/events",
+      "assignees_url": "https://api.github.com/repos/Afloat16/tilelang/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/Afloat16/tilelang/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/Afloat16/tilelang/tags",
+      "blobs_url": "https://api.github.com/repos/Afloat16/tilelang/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/Afloat16/tilelang/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/Afloat16/tilelang/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/Afloat16/tilelang/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/Afloat16/tilelang/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/Afloat16/tilelang/languages",
+      "stargazers_url": "https://api.github.com/repos/Afloat16/tilelang/stargazers",
+      "contributors_url": "https://api.github.com/repos/Afloat16/tilelang/contributors",
+      "subscribers_url": "https://api.github.com/repos/Afloat16/tilelang/subscribers",
+      "subscription_url": "https://api.github.com/repos/Afloat16/tilelang/subscription",
+      "commits_url": "https://api.github.com/repos/Afloat16/tilelang/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/Afloat16/tilelang/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/Afloat16/tilelang/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/Afloat16/tilelang/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/Afloat16/tilelang/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/Afloat16/tilelang/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/Afloat16/tilelang/merges",
+      "archive_url": "https://api.github.com/repos/Afloat16/tilelang/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/Afloat16/tilelang/downloads",
+      "issues_url": "https://api.github.com/repos/Afloat16/tilelang/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/Afloat16/tilelang/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/Afloat16/tilelang/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/Afloat16/tilelang/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/Afloat16/tilelang/labels{/name}",
+      "releases_url": "https://api.github.com/repos/Afloat16/tilelang/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/Afloat16/tilelang/deployments"
+    }
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 141689253523,
+        "name": "native-cpu",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 46371534764,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Install CPU build and test dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Verify exact source and project formatting",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/cache/restore@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Configure and build exact baseline native libraries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Confirm stack overflow and allocation regressions with two controls",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Restore and rebuild exact candidate native libraries",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Execute full native CPU suite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 22
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 23
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 24
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 25
+          }
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 15355145940,
+        "name": "cpu-local-storage-native-evidence",
+        "size_in_bytes": 26143,
+        "url": "https://api.github.com/repos/Afloat16/tilelang/actions/artifacts/15355145940",
+        "archive_download_url": "https://api.github.com/repos/Afloat16/tilelang/actions/artifacts/15355145940/zip",
+        "expired": false,
+        "created_at": "2026-11-30T07:13:04Z",
+        "expires_at": "2027-02-28T07:09:04Z",
+        "updated_at": "2026-11-30T07:13:04Z",
+        "digest": "sha256:d8df6d680fd127e02c8381f7bdfa7695b02b55a97a132bf27ae1e59fde15403e",
+        "workflow_run": {
+          "id": 46371534764,
+          "repository_id": 1399367397,
+          "head_repository_id": 1399367397,
+          "head_branch": "validation/20261130b-cpu-unary-math",
+          "head_sha": "2b6cbbb210e0b5bb181b11702143b80973de750b"
+        }
+      }
+    ]
+  }
+}

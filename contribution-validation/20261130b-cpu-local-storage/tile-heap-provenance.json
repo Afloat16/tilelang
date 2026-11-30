@@ -1,0 +1,44 @@
+{
+  "source_sha": "673e2d21e259489a60651f778a7fb2e8dfc63d4a",
+  "source_tree": "1b95df298e9a2a2ecb93990cc157897e4f0a52fa",
+  "base_sha": "20f39b93c48fd98b930fac68adfe2b2ccbebebe9",
+  "source_files_sha256": {
+    "src/cpu/codegen/codegen_c.cc": "cdec4a19831b1ad7a395382353cdaff310f90d1682e6463f0bbdc412fdad9238",
+    "src/cpu/codegen/codegen_c.h": "afd499a79d69cf5101237f0bfb21b31f64d3fed7f8ea7ed3ed1e9dafe9f9da1a",
+    "src/tl_templates/cpp/common.h": "2bd1fabce24b6e26ab692417a165351c901c2bf976f930f70aab4aa1980d9bc0",
+    "testing/python/cpu/test_tilelang_cpu_local_allocations.py": "3da95e21d79e15559c65ece6b3925692e732578983fba7f0ca1d9b8641fa2fb6"
+  },
+  "local_validation": "Supplemental actual public C/Cython compilation and execution using a separately compiled exact CPU codegen translation unit and its registered entry point over unchanged official matching native base libraries.",
+  "matching_base": "tile-native-provenance.json",
+  "exact_compile_commands": "tile-heap-native-plugin-build-final.log",
+  "runtime_registration_source": "tile-heap-validation-rt.cc",
+  "bootstrap": "heap-validation-sitecustomize.py",
+  "bootstrap_scope": "Local validation only. The temporary sitecustomize override is not included in the source commit or native CI. A child-import guard avoids recursive initialization by version-detection subprocesses.",
+  "plugin_sha256": "fc13f00c41c31ced0c8caf8009d8e440cd49a84e61fbe7b2eff1e06f7109e8b6",
+  "local_baseline": "8 failed / 2 passed; the large normalization exits -11. Remaining failures assert the new storage path/helper. Small-array and per-function controls pass.",
+  "local_candidate": "10 passed in 14.67 seconds; generated native kernels run, including the 12 MiB normalization twice with exact output.",
+  "independent_inspection": "tile-heap-review.json; applies to the recorded production file hashes. Review does not claim to have executed the test gates.",
+  "final_acceptance": "Exact-source complete CMake native baseline and candidate build plus full CPU pytest suite in Actions; local modular loading is supplemental.",
+  "ci_run": "https://github.com/Afloat16/tilelang/actions/runs/46371534764",
+  "ci_validation_head": "2b6cbbb210e0b5bb181b11702143b80973de750b",
+  "ci_validation_branch": "validation/20261130b-cpu-unary-math",
+  "validation_branch_reuse": "Fast-forward append from 17ba4a074f2c829029a142caf9d0bba8408b287f to reuse the content-addressed compiler cache. This commit contains only the new local-storage workflow, which checks out and asserts the independent source commit and full tree. Prior math run 46362669100, source 212b9270d8c22ad5e97a2d167e203f566accd707 and evidence 7c9b0f0977037be5a61f261c66d330f21f9c3a34 are unchanged.",
+  "discarded_probe": "tile-large-local-baseline-probe.json is retained as an invalid initial probe (unsupported local T.Parallel indexing and an overlapping script edit); it is not counted as baseline evidence. The subsequent valid native probe and final regression use T.serial.",
+  "limitations": [
+    "64 KiB is an aggregate emitted local-array payload budget, not an upper bound on total stack-frame size.",
+    "Small custom thread stacks can still overflow due to other frame data/callees.",
+    "No GPU/LLVM performance or validation claim, no new dtype support or OOM recovery contract."
+  ],
+  "ci_observed": {
+    "conclusion": "success",
+    "full_cpu_passed": 224,
+    "llvm_disabled_skipped": 6,
+    "existing_warnings": 2,
+    "full_cpu_seconds": 62.08,
+    "baseline_failed": 8,
+    "baseline_passed": 2,
+    "baseline_seconds": 19.47,
+    "compiler_cache_hit": true,
+    "artifact_sha256": "d8df6d680fd127e02c8381f7bdfa7695b02b55a97a132bf27ae1e59fde15403e"
+  }
+}

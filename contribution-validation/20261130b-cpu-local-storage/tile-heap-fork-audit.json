@@ -1,0 +1,77 @@
+{
+  "branches": 47,
+  "cpu_codegen_variants": 4,
+  "variants": {
+    "64d4adbf3663a4abd9d714053be0f70ad4424f2c20acb531ec3f086bcc0d32f9": {
+      "refs": [
+        "afloat/audit/cpu-vector-bitwise-20261116",
+        "afloat/feat/cpu-widening-reductions",
+        "afloat/fix/cpu-conditional-atomic-effects",
+        "afloat/fix/cpu-fp16-scalar-abi-20261130b",
+        "afloat/fix/cpu-vector-bitwise-20261117",
+        "afloat/fix/cpu-vector-dtype-casts",
+        "afloat/fix/perf-comparison-invalid-inputs",
+        "afloat/fix/persistent-coordinate-scope",
+        "afloat/fix/preserve-multiline-kernel-source-20261130b",
+        "afloat/fix/profiler-missing-output-20261104",
+        "afloat/fix/profiler-output-consistency-20261104",
+        "afloat/fix/profiler-stream-suppression-20261104",
+        "afloat/fix/profiler-symbolic-expressions-20261029",
+        "afloat/fix/quoted-library-compile-flags-20261128",
+        "afloat/fix/regression-stderr-deadlock-20261127",
+        "afloat/fix/scalar-logical-reductions-20261129",
+        "afloat/fix/target-config-cache-order-20261029",
+        "afloat/fix/tensorcore-target-detection-20261029",
+        "afloat/fix/varlen-reference-empty-queries",
+        "afloat/maint/host-check-outcomes",
+        "afloat/perf/bitnet-host-weight-packing",
+        "afloat/perf/cpu-gemm-contiguous-inner-loop-20261130b",
+        "afloat/perf/cpu-nvfp4-scale-decode",
+        "afloat/perf/cpu-unpad-index-select",
+        "afloat/perf/merge-if-processed-bodies",
+        "afloat/perf/optimize-cpu-cython-kernels-20261130b",
+        "afloat/perf/simplify-buffer-definition-visits",
+        "afloat/validation/20261130b-cpu-cython-o2",
+        "afloat/validation/20261130b-cpu-fp16-scalar",
+        "afloat/validation/20261130b-cpu-gemm-locality",
+        "afloat/validation/20261130b-cpu-unary-math",
+        "afloat/validation/20261130b-cpu-vector-minmax",
+        "afloat/validation/20261130b-multiline-source",
+        "afloat/validation/cpu-core-20261117",
+        "afloat/validation/cpu-core-baseline-20261116",
+        "afloat/validation/cpu-vector-bitwise-format-20261117",
+        "afloat/validation/library-failure-history-20261117",
+        "afloat/verification/cpu-cython-o2-20261130b",
+        "afloat/verification/cpu-fp16-scalar-20261130b",
+        "afloat/verification/cpu-gemm-locality-20261130b",
+        "afloat/verification/multiline-source-20261130b"
+      ],
+      "allocation_code": "void CodeGenTileLangC::VisitStmt_(const AllocBufferNode *op) {\n  std::string vid = AllocVarID(op->buffer->data.get());\n\n  this->PrintIndent();\n  std::string scope = GetPtrStorageScope(op->buffer->data);\n\n  PrintType(op->buffer->dtype, stream);\n  const auto &shape = op->buffer->shape;\n  size_t constant_size = 1;\n  for (const auto &dim : shape) {\n    const IntImmNode *dim_imm = dim.as<IntImmNode>();\n    ICHECK(dim_imm) << \"Can only handle constant size stack allocation for now\";\n    constant_size *= dim_imm->value;\n  }\n  ICHECK_GT(constant_size, 0)\n      << \"Can only handle constant size stack allocation for now\";\n\n  stream << ' ' << vid << '[' << constant_size << \"];\\n\";\n\n  RegisterHandleType(op->buffer->data.get(), op->buffer->dtype);\n}\n",
+      "heap_mentions": []
+    },
+    "dca4bbac48a117d28e303cdf1ed7b08f12dac0aa68187ddbab212fe7d43650af": {
+      "refs": [
+        "afloat/fix/cpu-vector-math-intrinsics-20261130b",
+        "afloat/verification/cpu-unary-math-20261130b"
+      ],
+      "allocation_code": "void CodeGenTileLangC::VisitStmt_(const AllocBufferNode *op) {\n  std::string vid = AllocVarID(op->buffer->data.get());\n\n  this->PrintIndent();\n  std::string scope = GetPtrStorageScope(op->buffer->data);\n\n  PrintType(op->buffer->dtype, stream);\n  const auto &shape = op->buffer->shape;\n  size_t constant_size = 1;\n  for (const auto &dim : shape) {\n    const IntImmNode *dim_imm = dim.as<IntImmNode>();\n    ICHECK(dim_imm) << \"Can only handle constant size stack allocation for now\";\n    constant_size *= dim_imm->value;\n  }\n  ICHECK_GT(constant_size, 0)\n      << \"Can only handle constant size stack allocation for now\";\n\n  stream << ' ' << vid << '[' << constant_size << \"];\\n\";\n\n  RegisterHandleType(op->buffer->data.get(), op->buffer->dtype);\n}\n",
+      "heap_mentions": []
+    },
+    "a369b6278238aad13cc9248cd3233fb60ed5c9e2cba9cd9c09ecbc2ba7885b20": {
+      "refs": [
+        "afloat/fix/cpu-vector-minmax-20261130b",
+        "afloat/verification/cpu-vector-minmax-20261130b"
+      ],
+      "allocation_code": "void CodeGenTileLangC::VisitStmt_(const AllocBufferNode *op) {\n  std::string vid = AllocVarID(op->buffer->data.get());\n\n  this->PrintIndent();\n  std::string scope = GetPtrStorageScope(op->buffer->data);\n\n  PrintType(op->buffer->dtype, stream);\n  const auto &shape = op->buffer->shape;\n  size_t constant_size = 1;\n  for (const auto &dim : shape) {\n    const IntImmNode *dim_imm = dim.as<IntImmNode>();\n    ICHECK(dim_imm) << \"Can only handle constant size stack allocation for now\";\n    constant_size *= dim_imm->value;\n  }\n  ICHECK_GT(constant_size, 0)\n      << \"Can only handle constant size stack allocation for now\";\n\n  stream << ' ' << vid << '[' << constant_size << \"];\\n\";\n\n  RegisterHandleType(op->buffer->data.get(), op->buffer->dtype);\n}\n",
+      "heap_mentions": []
+    },
+    "bd29b3b7e779e8e3c83f36b6dd91c50093c4fffbf6e546d6f292887237e546b2": {
+      "refs": [
+        "afloat/fix/implicit-profiler-device",
+        "afloat/main"
+      ],
+      "allocation_code": "void CodeGenTileLangC::VisitStmt_(const AllocBufferNode *op) {\n  std::string vid = AllocVarID(op->buffer->data.get());\n\n  this->PrintIndent();\n  std::string scope = GetPtrStorageScope(op->buffer->data);\n\n  PrintType(op->buffer->dtype, stream);\n  const auto &shape = op->buffer->shape;\n  size_t constant_size = 1;\n  for (const auto &dim : shape) {\n    const IntImmNode *dim_imm = dim.as<IntImmNode>();\n    ICHECK(dim_imm) << \"Can only handle constant size stack allocation for now\";\n    constant_size *= dim_imm->value;\n  }\n  ICHECK_GT(constant_size, 0)\n      << \"Can only handle constant size stack allocation for now\";\n\n  stream << ' ' << vid << '[' << constant_size << \"];\\n\";\n\n  RegisterHandleType(op->buffer->data.get(), op->buffer->dtype);\n}\n",
+      "heap_mentions": []
+    }
+  }
+}

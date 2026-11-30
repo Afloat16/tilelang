@@ -1,0 +1,129 @@
+name: Verify CPU local storage at exact source
+
+on:
+  push:
+    branches: [validation/20261130b-cpu-unary-math]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      TILELANG_DISABLE_CACHE: '1'
+      TVM_FFI_DISABLE_TORCH_C_DLPACK: '1'
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Afloat16/tilelang
+          ref: 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+          path: source
+          fetch-depth: 2
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU build and test dependencies
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'apache-tvm-ffi==0.1.12' 'z3-solver==4.15.4.0' 'Cython==3.3.2' 'numpy==2.5.5' 'ml-dtypes==0.7.0' 'cmake==4.4.5' 'ninja==1.13.2' cloudpickle psutil tqdm typing-extensions pytest setuptools packaging pre-commit
+          sudo apt-get update -qq
+          sudo apt-get install -y ccache
+          python -m pip freeze
+          g++ --version
+      - name: Verify exact source and project formatting
+        working-directory: source
+        run: |
+          test "$(git rev-parse HEAD)" = 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+          test "$(git rev-parse HEAD^)" = 20f39b93c48fd98b930fac68adfe2b2ccbebebe9
+          test "$(git rev-parse HEAD^{tree})" = 1b95df298e9a2a2ecb93990cc157897e4f0a52fa
+          git diff --check HEAD^ HEAD
+          bash format.sh --files src/cpu/codegen/codegen_c.cc src/cpu/codegen/codegen_c.h src/tl_templates/cpp/common.h testing/python/cpu/test_tilelang_cpu_local_allocations.py
+          git diff --exit-code
+          mkdir -p ../reports
+          cp testing/python/cpu/test_tilelang_cpu_local_allocations.py ../reports/new-regression.py
+          git diff HEAD^ HEAD > ../reports/source.patch
+          git show -s --format=fuller HEAD > ../reports/source-commit.txt
+          git rev-parse HEAD^{tree} > ../reports/source-tree.txt
+          git submodule status --recursive > ../reports/submodules.txt
+      - uses: actions/cache/restore@v4
+        id: compiler-cache
+        with:
+          path: .ccache
+          key: tilelang-cpu-gcc13-py312-20f39b9-math-v1
+          restore-keys: |
+            tilelang-cpu-gcc13-py312-20f39b9-
+            tilelang-cpu-gcc13-py31216-562cbc7-
+      - name: Configure and build exact baseline native libraries
+        id: base-build
+        working-directory: source
+        run: |
+          git checkout --detach 20f39b93c48fd98b930fac68adfe2b2ccbebebe9
+          cmake -S . -B build -G Ninja -DUSE_CUDA=OFF -DUSE_ROCM=OFF -DUSE_METAL=OFF -DUSE_LLVM=OFF -DUSE_ASCEND=OFF -DUSE_WEBGPU=OFF -DPython_EXECUTABLE="$(command -v python)" -DPython3_EXECUTABLE="$(command -v python)" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache
+          cmake --build build -j 4
+          sha256sum build/lib/libtilelang.so > ../reports/baseline-native.sha256
+          cp build/CMakeCache.txt ../reports/baseline-CMakeCache.txt
+      - name: Confirm stack overflow and allocation regressions with two controls
+        working-directory: source
+        run: |
+          cp ../reports/new-regression.py testing/python/cpu/test_tilelang_cpu_local_allocations.py
+          ulimit -s 8192
+          set +e
+          python -m pytest -q -p no:cacheprovider testing/python/cpu/test_tilelang_cpu_local_allocations.py --junitxml=../reports/baseline.xml > ../reports/baseline.log 2>&1
+          baseline_status=$?
+          set -e
+          tail -60 ../reports/baseline.log
+          test "$baseline_status" = 1
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          cases=list(ET.parse("../reports/baseline.xml").iter("testcase"))
+          failed=[case for case in cases if case.find("failure") is not None]
+          expected = {
+              "test_large_local_normalization_completes_in_native_subprocess",
+              "test_multiple_live_buffers_share_the_stack_budget",
+              "test_heap_owner_alignment_and_unwinding",
+          } | {f"test_heap_local_storage_preserves_scalar_dtype[{dtype}]" for dtype in
+               ("float16", "float64", "int32", "int64", "bool")}
+          assert len(cases)==10 and {case.attrib["name"] for case in failed} == expected
+          assert all(case.find("error") is None and case.find("skipped") is None for case in cases)
+          large = next(case for case in failed if case.attrib["name"].startswith("test_large_local"))
+          assert "-11" in large.find("failure").text, large.find("failure").text
+          print("Baseline: 12 MiB normalization SIGSEGV at an 8 MiB stack limit; eight regressions fail and two controls pass.")
+          PY
+          rm testing/python/cpu/test_tilelang_cpu_local_allocations.py
+      - name: Restore and rebuild exact candidate native libraries
+        id: candidate-build
+        working-directory: source
+        run: |
+          git checkout --detach 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+          cmake --build build -j 4
+          test "$(git rev-parse HEAD)" = 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+          git diff --exit-code
+          sha256sum build/lib/libtilelang.so > ../reports/candidate-native.sha256
+          sha256sum src/cpu/codegen/codegen_c.cc src/cpu/codegen/codegen_c.h src/tl_templates/cpp/common.h testing/python/cpu/test_tilelang_cpu_local_allocations.py > ../reports/source.sha256
+      - name: Execute full native CPU suite
+        working-directory: source
+        run: |
+          ulimit -s 8192
+          test "$(git rev-parse HEAD^{tree})" = 1b95df298e9a2a2ecb93990cc157897e4f0a52fa
+          python -m pytest -q -p no:cacheprovider testing/python/cpu --junitxml=../reports/candidate-cpu.xml | tee ../reports/candidate-cpu.log
+          git diff --exit-code
+          ccache --show-stats
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpu-local-storage-native-evidence
+          path: reports
+          if-no-files-found: warn

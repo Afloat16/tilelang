@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="10" time="57.525" timestamp="2026-11-29T23:00:36.472496-08:00" hostname="4571051d6e2c"><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_small_local_arrays_remain_on_stack" time="1.089" /><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_large_local_normalization_completes_in_native_subprocess" time="4.942"><failure message="AssertionError: (-11, '', 'Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/build&#10;  ')&#10;assert -11 == 0&#10;[+1 more line; full report in element text]">def test_large_local_normalization_completes_in_native_subprocess():
+        # Isolate the original native stack overflow so the regression reports a
+        # failed test rather than terminating the entire test runner.
+        repo = Path(__file__).resolve().parents[3]
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(repo) + os.pathsep + env.get("PYTHONPATH", "")
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).resolve()), "--large-normalization"],
+            cwd=repo,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (-11, '', 'Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/build
+E         ')
+E       assert -11 == 0
+E        +  where -11 = CompletedProcess(args=['/workspace/scratch/bca8d20cf45d/more_new/tile-py/bin/python', '/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py', '--large-normalization'], returncode=-11, stdout='', stderr='Loading tilelang libs from dev root: /workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/build\n').returncode
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:62: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_multiple_live_buffers_share_the_stack_budget" time="1.167"><failure message="assert 'CPUHeapBuffer' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t combine_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t combine_kernel(float* A, float* B) {\n  float first[8192];\n  float second[8192];\n  float third[8192];\n  for (int32_t i = 0; i &lt; 2048; ++i) {\n    *(float4*)(first + (i * 4)) = *(float4*)(A + (i *...&#10;[+2 more lines; full report in element text]">def test_multiple_live_buffers_share_the_stack_budget():
+        length = 8192
+    
+        @T.prim_func
+        def combine(A: T.Tensor((length,), "float32"), B: T.Tensor((length,), "float32")):
+            with T.Kernel(1):
+                first = T.alloc_local((length,), "float32")
+                second = T.alloc_local((length,), "float32")
+                third = T.alloc_local((length,), "float32")
+                T.copy(A, first)
+                for i in T.serial(length):
+                    second[i] = A[i] * 2
+                    third[i] = A[i] * 3
+                for i in T.serial(length):
+                    B[i] = first[i] + second[i] + third[i]
+    
+        kernel = tilelang.compile(combine, target="c", target_host="c", execution_backend="cython")
+&gt;       assert "CPUHeapBuffer" in kernel.get_kernel_source()
+E       assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B) {\n  float first[8192];\n  float second[8192];\n  float third[8192];\n  for (int32_t i = 0; i &lt; 2048; ++i) {\n    *(float4*)(first + (i * 4)) = *(float4*)(A + (i * 4));\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 8192; ++i_1) {\n    second[i_1] = (A[i_1] * 2.000000e+00f);\n    third[i_1] = (A[i_1] * 3.000000e+00f);\n  }\n  for (int32_t i_2 = 0; i_2 &lt; 8192; ++i_2) {\n    B[i_2] = ((first[i_2] + second[i_2]) + third[i_2]);\n  }\n  return 0;\n}\n\n'
+E        +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B) {\n  float first[8192];\n  float second[8192];\n  float third[8192];\n  for (int32_t i = 0; i &lt; 2048; ++i) {\n    *(float4*)(first + (i * 4)) = *(float4*)(A + (i * 4));\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 8192; ++i_1) {\n    second[i_1] = (A[i_1] * 2.000000e+00f);\n    third[i_1] = (A[i_1] * 3.000000e+00f);\n  }\n  for (int32_t i_2 = 0; i_2 &lt; 8192; ++i_2) {\n    B[i_2] = ((first[i_2] + second[i_2]) + third[i_2]);\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E        +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f90fc5edca0&gt;.get_kernel_source
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:83: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_heap_local_storage_preserves_scalar_dtype[float16]" time="0.851"><failure message="assert 'CPUHeapBuffer' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(half* A, half* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(half* A, half* B) {\n  half local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_...&#10;[+2 more lines; full report in element text]">dtype = 'float16'
+
+    @pytest.mark.parametrize("dtype", ["float16", "float64", "int32", "int64", "bool"])
+    def test_heap_local_storage_preserves_scalar_dtype(dtype):
+        length = 65537
+    
+        @T.prim_func
+        def copy_local(A: T.Tensor((length,), dtype), B: T.Tensor((length,), dtype)):
+            with T.Kernel(1):
+                local = T.alloc_local((length,), dtype)
+                for i in T.serial(length):
+                    local[i] = A[i]
+                for i in T.serial(length):
+                    B[i] = local[i]
+    
+        kernel = tilelang.compile(copy_local, target="c", target_host="c", execution_backend="cython")
+&gt;       assert "CPUHeapBuffer" in kernel.get_kernel_source()
+E       assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B) {\n  half local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+E        +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B) {\n  half local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E        +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f90fc257d40&gt;.get_kernel_source
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:104: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_heap_local_storage_preserves_scalar_dtype[float64]" time="0.896"><failure message="assert 'CPUHeapBuffer' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(double* A, double* B) {\n  double local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] ...&#10;[+2 more lines; full report in element text]">dtype = 'float64'
+
+    @pytest.mark.parametrize("dtype", ["float16", "float64", "int32", "int64", "bool"])
+    def test_heap_local_storage_preserves_scalar_dtype(dtype):
+        length = 65537
+    
+        @T.prim_func
+        def copy_local(A: T.Tensor((length,), dtype), B: T.Tensor((length,), dtype)):
+            with T.Kernel(1):
+                local = T.alloc_local((length,), dtype)
+                for i in T.serial(length):
+                    local[i] = A[i]
+                for i in T.serial(length):
+                    B[i] = local[i]
+    
+        kernel = tilelang.compile(copy_local, target="c", target_host="c", execution_backend="cython")
+&gt;       assert "CPUHeapBuffer" in kernel.get_kernel_source()
+E       assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B) {\n  double local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+E        +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B) {\n  double local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E        +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f90fc297a70&gt;.get_kernel_source
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:104: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_heap_local_storage_preserves_scalar_dtype[int32]" time="1.021"><failure message="assert 'CPUHeapBuffer' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B) {\n  int32_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[...&#10;[+2 more lines; full report in element text]">dtype = 'int32'
+
+    @pytest.mark.parametrize("dtype", ["float16", "float64", "int32", "int64", "bool"])
+    def test_heap_local_storage_preserves_scalar_dtype(dtype):
+        length = 65537
+    
+        @T.prim_func
+        def copy_local(A: T.Tensor((length,), dtype), B: T.Tensor((length,), dtype)):
+            with T.Kernel(1):
+                local = T.alloc_local((length,), dtype)
+                for i in T.serial(length):
+                    local[i] = A[i]
+                for i in T.serial(length):
+                    B[i] = local[i]
+    
+        kernel = tilelang.compile(copy_local, target="c", target_host="c", execution_backend="cython")
+&gt;       assert "CPUHeapBuffer" in kernel.get_kernel_source()
+E       assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B) {\n  int32_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+E        +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B) {\n  int32_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E        +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f90fc294170&gt;.get_kernel_source
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:104: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_heap_local_storage_preserves_scalar_dtype[int64]" time="0.842"><failure message="assert 'CPUHeapBuffer' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B) {\n  int64_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[...&#10;[+2 more lines; full report in element text]">dtype = 'int64'
+
+    @pytest.mark.parametrize("dtype", ["float16", "float64", "int32", "int64", "bool"])
+    def test_heap_local_storage_preserves_scalar_dtype(dtype):
+        length = 65537
+    
+        @T.prim_func
+        def copy_local(A: T.Tensor((length,), dtype), B: T.Tensor((length,), dtype)):
+            with T.Kernel(1):
+                local = T.alloc_local((length,), dtype)
+                for i in T.serial(length):
+                    local[i] = A[i]
+                for i in T.serial(length):
+                    B[i] = local[i]
+    
+        kernel = tilelang.compile(copy_local, target="c", target_host="c", execution_backend="cython")
+&gt;       assert "CPUHeapBuffer" in kernel.get_kernel_source()
+E       assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B) {\n  int64_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+E        +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B) {\n  int64_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E        +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f90fc295fd0&gt;.get_kernel_source
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:104: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_heap_local_storage_preserves_scalar_dtype[bool]" time="1.129"><failure message="assert 'CPUHeapBuffer' in '// tilelang target: {&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;],&quot;host&quot;:{&quot;kind&quot;:&quot;c&quot;,&quot;tag&quot;:&quot;&quot;,&quot;keys&quot;:[&quot;cpu&quot;]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B);\n#ifdef __cplusplus\nextern &quot;C&quot;\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B) {\n  int8_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = ((int8_t)((bool)A[i]));\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i...&#10;[+2 more lines; full report in element text]">dtype = 'bool'
+
+    @pytest.mark.parametrize("dtype", ["float16", "float64", "int32", "int64", "bool"])
+    def test_heap_local_storage_preserves_scalar_dtype(dtype):
+        length = 65537
+    
+        @T.prim_func
+        def copy_local(A: T.Tensor((length,), dtype), B: T.Tensor((length,), dtype)):
+            with T.Kernel(1):
+                local = T.alloc_local((length,), dtype)
+                for i in T.serial(length):
+                    local[i] = A[i]
+                for i in T.serial(length):
+                    B[i] = local[i]
+    
+        kernel = tilelang.compile(copy_local, target="c", target_host="c", execution_backend="cython")
+&gt;       assert "CPUHeapBuffer" in kernel.get_kernel_source()
+E       assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B) {\n  int8_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = ((int8_t)((bool)A[i]));\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = ((int8_t)((bool)local[i_1]));\n  }\n  return 0;\n}\n\n'
+E        +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include &lt;tl_templates/cpp/common.h&gt;\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B) {\n  int8_t local[65537];\n  for (int32_t i = 0; i &lt; 65537; ++i) {\n    local[i] = ((int8_t)((bool)A[i]));\n  }\n  for (int32_t i_1 = 0; i_1 &lt; 65537; ++i_1) {\n    B[i_1] = ((int8_t)((bool)local[i_1]));\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+E        +    where get_kernel_source = &lt;tilelang.jit.kernel.JITKernel object at 0x7f90fc297e00&gt;.get_kernel_source
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:104: AssertionError</failure></testcase><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_stack_budget_resets_for_each_generated_function" time="0.053" /><testcase classname="testing.python.cpu.test_tilelang_cpu_local_allocations" name="test_heap_owner_alignment_and_unwinding" time="0.838"><failure message="subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/pytest-of-agent/pytest-7/test_heap_owner_alignment_and_0/heap_owner.cc', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/pytest-of-agent/pytest-7/test_heap_owner_alignment_and_0/heap_owner']' returned non-zero exit status 1.">tmp_path = PosixPath('/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/pytest-of-agent/pytest-7/test_heap_owner_alignment_and_0')
+
+    def test_heap_owner_alignment_and_unwinding(tmp_path):
+        source = tmp_path / "heap_owner.cc"
+        source.write_text(r"""
+    #include &lt;tl_templates/cpp/common.h&gt;
+    #include &lt;cassert&gt;
+    #include &lt;cstdint&gt;
+    #include &lt;stdexcept&gt;
+    
+    struct Tracked {
+      static int live, calls, fail;
+      Tracked() {
+        if (++calls == fail) throw std::runtime_error("construction");
+        ++live;
+      }
+      ~Tracked() { --live; }
+    };
+    int Tracked::live = 0;
+    int Tracked::calls = 0;
+    int Tracked::fail = -1;
+    
+    void early_return() {
+      using Block = tl::CPUHeapBuffer&lt;Tracked, 17, 128&gt;;
+      std::unique_ptr&lt;Block&gt; owner(new Block);
+      assert(reinterpret_cast&lt;std::uintptr_t&gt;(owner-&gt;data) % 128 == 0);
+      assert(Tracked::live == 17);
+    }
+    
+    int main() {
+      using Natural = tl::CPUHeapBuffer&lt;double, 17, 1&gt;;
+      static_assert(alignof(Natural) &gt;= alignof(double));
+      std::unique_ptr&lt;Natural&gt; natural(new Natural);
+      assert(reinterpret_cast&lt;std::uintptr_t&gt;(natural-&gt;data) % alignof(double) == 0);
+      early_return();
+      assert(Tracked::live == 0);
+      try {
+        using Block = tl::CPUHeapBuffer&lt;Tracked, 17, 128&gt;;
+        std::unique_ptr&lt;Block&gt; owner(new Block);
+        throw std::runtime_error("body");
+      } catch (const std::runtime_error &amp;) {}
+      assert(Tracked::live == 0);
+      Tracked::calls = 0;
+      Tracked::fail = 5;
+      try {
+        using Block = tl::CPUHeapBuffer&lt;Tracked, 17, 128&gt;;
+        std::unique_ptr&lt;Block&gt; owner(new Block);
+        assert(false);
+      } catch (const std::runtime_error &amp;) {}
+      assert(Tracked::live == 0);
+    }
+    """)
+        executable = tmp_path / ("heap_owner.exe" if os.name == "nt" else "heap_owner")
+&gt;       subprocess.run(
+            [get_cplus_compiler(), "-std=c++17", "-I" + TILELANG_TEMPLATE_PATH, str(source), "-o", str(executable)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+
+more_new/tilelang-half-baseline/testing/python/cpu/test_tilelang_cpu_local_allocations.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['/usr/bin/g++', '-std=c++17', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '...orkspace/scratch/bca8d20cf45d/more_new/tile-tmp/pytest-of-agent/pytest-7/test_heap_owner_alignment_and_0/heap_owner'],)
+kwargs = {'text': True, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output &amp; stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+&gt;               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-I/workspace/scratch/bca8d20cf45d/more_new/tilelang-half-baseline/3rdparty/../src', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/pytest-of-agent/pytest-7/test_heap_owner_alignment_and_0/heap_owner.cc', '-o', '/workspace/scratch/bca8d20cf45d/more_new/tile-tmp/pytest-of-agent/pytest-7/test_heap_owner_alignment_and_0/heap_owner']' returned non-zero exit status 1.
+
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py:571: CalledProcessError</failure></testcase></testsuite></testsuites>

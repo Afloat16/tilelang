@@ -1,0 +1,7 @@
+commit 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+Author:     Afloat <ShuffleMonkey@163.com>
+AuthorDate: Mon Nov 30 15:08:00 2026 +0800
+Commit:     Afloat <ShuffleMonkey@163.com>
+CommitDate: Mon Nov 30 15:08:00 2026 +0800
+
+    fix(cpu): keep large local buffers off the native stack

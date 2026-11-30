@@ -1,0 +1,76 @@
+{
+  "repository": "tile-ai/tilelang",
+  "author": "Afloat16",
+  "all_states_checked": true,
+  "author_pr_count": 9,
+  "author_open_prs": 8,
+  "fork_branches_checked_before_this_source": 47,
+  "cpu_codegen_variants": 4,
+  "distinct_allocation_implementations_in_fork_variants": 1,
+  "fork_audit": "tile-heap-fork-audit.json",
+  "fork_snapshot": "tile-heap-branch-snapshot.json",
+  "base_sha": "20f39b93c48fd98b930fac68adfe2b2ccbebebe9",
+  "latest_main_sha": "1413cb19791c79313a14b7cd0c016f1a28fc488e",
+  "base_reachable_commits": 2234,
+  "latest_main_difference": "Only four Ascend backend files from #3326; CPU allocation unchanged.",
+  "complete_targeted_searches": [
+    {
+      "query": "repo:tile-ai/tilelang is:pr \"stack overflow\"",
+      "total_count": 6,
+      "incomplete_results": false,
+      "returned": 6
+    },
+    {
+      "query": "repo:tile-ai/tilelang is:pr \"stack allocation\"",
+      "total_count": 11,
+      "incomplete_results": false,
+      "returned": 11
+    },
+    {
+      "query": "repo:tile-ai/tilelang is:pr CPU heap",
+      "total_count": 2,
+      "incomplete_results": false,
+      "returned": 2
+    },
+    {
+      "query": "repo:tile-ai/tilelang is:pr CPU large buffer",
+      "total_count": 68,
+      "incomplete_results": false,
+      "returned": 68
+    },
+    {
+      "query": "repo:tile-ai/tilelang is:pr CPU unique_ptr",
+      "total_count": 3,
+      "incomplete_results": false,
+      "returned": 3
+    },
+    {
+      "query": "repo:tile-ai/tilelang is:pr CPU aligned allocation",
+      "total_count": 44,
+      "incomplete_results": false,
+      "returned": 44
+    }
+  ],
+  "prior_patch_findings": {
+    "3637": "AMX helpers use aligned reusable GEMM scratch; CPU AllocBuffer emission is unchanged. This change covers ordinary CPU local buffers independently of AMX dispatch.",
+    "3634": "CPU FFI migration, host ABI and compilation-option changes do not replace the CPU device AllocBuffer stack arrays.",
+    "3897": "Serial CPU scans use a one-element accumulator and retain existing local stack allocation; no large-buffer heap fallback.",
+    "3720": "Buffer bit-count integer arithmetic is separate from storage selection and lifetime.",
+    "1259": "TVM-FFI integration does not provide scoped CPU local heap storage.",
+    "1311": "Analyzer-aware vectorization refactor; no CPU heap allocator.",
+    "1376": "Buffer LCA allocation planning; no CPU stack-budget/heap emission."
+  },
+  "upstream_allocation_history": [
+    "b939fa01 [TIR][IR] Update to use tirx (#2216)",
+    "913d14f2 [CPU] Support CPU Code generation (#17)"
+  ],
+  "duplicate_found": false,
+  "capacity": {
+    "open_prs": 8,
+    "limit": 20,
+    "lower_repository_limit_found": false,
+    "reserved_new_source_items_including_this": 7,
+    "open_plus_reserved": 15
+  },
+  "scope": "One CPU local-storage correctness fix; size checks, alignment, ownership and the aggregate stack budget form one change."
+}

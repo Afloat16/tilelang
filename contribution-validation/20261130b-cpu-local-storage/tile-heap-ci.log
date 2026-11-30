@@ -1,0 +1,1826 @@
+﻿2026-11-30T07:09:08.7390832Z Current runner version: '2.338.2'
+2026-11-30T07:09:08.7407829Z ##[group]Runner Image Provisioner
+2026-11-30T07:09:08.7408599Z Hosted Compute Agent
+2026-11-30T07:09:08.7409411Z Version: 20261111.635
+2026-11-30T07:09:08.7409882Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T07:09:08.7410453Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T07:09:08.7410950Z Worker ID: {327c48df-a583-4f92-b3b1-933190dfc5a0}
+2026-11-30T07:09:08.7411476Z Region: us-west-2
+2026-11-30T07:09:08.7411891Z Cloud: AWS
+2026-11-30T07:09:08.7412259Z ##[endgroup]
+2026-11-30T07:09:08.7413291Z ##[group]Operating System
+2026-11-30T07:09:08.7413743Z Ubuntu
+2026-11-30T07:09:08.7414114Z 24.04.5
+2026-11-30T07:09:08.7414492Z LTS
+2026-11-30T07:09:08.7414897Z ##[endgroup]
+2026-11-30T07:09:08.7415283Z ##[group]Runner Image
+2026-11-30T07:09:08.7415707Z Image: ubuntu-24.04
+2026-11-30T07:09:08.7416122Z Version: 20261122.23.1
+2026-11-30T07:09:08.7417106Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T07:09:08.7418311Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T07:09:08.7419237Z ##[endgroup]
+2026-11-30T07:09:08.7420088Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T07:09:08.7421973Z Contents: read
+2026-11-30T07:09:08.7422400Z Metadata: read
+2026-11-30T07:09:08.7422827Z ##[endgroup]
+2026-11-30T07:09:08.7424353Z Secret source: Actions
+2026-11-30T07:09:08.7425055Z Cache mode: write
+2026-11-30T07:09:08.7425661Z Prepare workflow directory
+2026-11-30T07:09:08.7784298Z Prepare all required actions
+2026-11-30T07:09:08.7821523Z Getting action download info
+2026-11-30T07:09:09.1839458Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T07:09:10.6443441Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-11-30T07:09:10.8034490Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-11-30T07:09:10.9751790Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T07:09:11.3039708Z Complete job name: native-cpu
+2026-11-30T07:09:11.3822958Z ##[group]Run actions/checkout@v4
+2026-11-30T07:09:11.3824007Z with:
+2026-11-30T07:09:11.3824786Z   persist-credentials: false
+2026-11-30T07:09:11.3825643Z   repository: Afloat16/tilelang
+2026-11-30T07:09:11.3832480Z   token: ***
+2026-11-30T07:09:11.3833227Z   ssh-strict: true
+2026-11-30T07:09:11.3833940Z   ssh-user: git
+2026-11-30T07:09:11.3834651Z   clean: true
+2026-11-30T07:09:11.3835376Z   sparse-checkout-cone-mode: true
+2026-11-30T07:09:11.3836209Z   fetch-depth: 1
+2026-11-30T07:09:11.3836953Z   fetch-tags: false
+2026-11-30T07:09:11.3837683Z   show-progress: true
+2026-11-30T07:09:11.3838433Z   lfs: false
+2026-11-30T07:09:11.3839253Z   submodules: false
+2026-11-30T07:09:11.3839974Z   set-safe-directory: true
+2026-11-30T07:09:11.3840827Z   allow-unsafe-pr-checkout: false
+2026-11-30T07:09:11.3841881Z env:
+2026-11-30T07:09:11.3842576Z   OMP_NUM_THREADS: 1
+2026-11-30T07:09:11.3843300Z   MKL_NUM_THREADS: 1
+2026-11-30T07:09:11.3844046Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:09:11.3844935Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:09:11.3845741Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:09:11.3846718Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:09:11.3847690Z ##[endgroup]
+2026-11-30T07:09:14.3752359Z Syncing repository: Afloat16/tilelang
+2026-11-30T07:09:14.3753832Z ##[group]Getting Git version info
+2026-11-30T07:09:14.3754263Z Working directory is '/home/runner/work/tilelang/tilelang'
+2026-11-30T07:09:14.3754870Z [command]/usr/bin/git version
+2026-11-30T07:09:14.5226260Z git version 2.56.1
+2026-11-30T07:09:14.5239781Z ##[endgroup]
+2026-11-30T07:09:14.5249680Z Temporarily overriding HOME='/home/runner/work/_temp/ab6bf69f-ae6e-4940-856c-d2284dbb5c61' before making global git config changes
+2026-11-30T07:09:14.5250782Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T07:09:14.5254345Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang
+2026-11-30T07:09:14.5665928Z Deleting the contents of '/home/runner/work/tilelang/tilelang'
+2026-11-30T07:09:14.5668971Z ##[group]Initializing the repository
+2026-11-30T07:09:14.5671391Z [command]/usr/bin/git init /home/runner/work/tilelang/tilelang
+2026-11-30T07:09:14.5783672Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T07:09:14.5784192Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T07:09:14.5784829Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T07:09:14.5785232Z hint: call:
+2026-11-30T07:09:14.5785469Z hint:
+2026-11-30T07:09:14.5785804Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T07:09:14.5786115Z hint:
+2026-11-30T07:09:14.5786490Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T07:09:14.5786960Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T07:09:14.5787310Z hint:
+2026-11-30T07:09:14.5787570Z hint: 	git branch -m <name>
+2026-11-30T07:09:14.5787851Z hint:
+2026-11-30T07:09:14.5788217Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T07:09:14.5808917Z Initialized empty Git repository in /home/runner/work/tilelang/tilelang/.git/
+2026-11-30T07:09:14.5816036Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/tilelang
+2026-11-30T07:09:14.5854364Z ##[endgroup]
+2026-11-30T07:09:14.5855142Z ##[group]Disabling automatic garbage collection
+2026-11-30T07:09:14.5857044Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T07:09:14.5878623Z ##[endgroup]
+2026-11-30T07:09:14.5879542Z ##[group]Setting up auth
+2026-11-30T07:09:14.5883597Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:09:14.5910736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:09:14.8386480Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:09:14.8408367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:09:14.8556235Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:14.8580385Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:09:14.8725136Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T07:09:14.8751291Z ##[endgroup]
+2026-11-30T07:09:14.8752055Z ##[group]Fetching the repository
+2026-11-30T07:09:14.8760041Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2b6cbbb210e0b5bb181b11702143b80973de750b:refs/remotes/origin/validation/20261130b-cpu-unary-math
+2026-11-30T07:09:16.1293407Z From https://github.com/Afloat16/tilelang
+2026-11-30T07:09:16.1294152Z  * [new ref]         2b6cbbb210e0b5bb181b11702143b80973de750b -> origin/validation/20261130b-cpu-unary-math
+2026-11-30T07:09:16.1297481Z ##[endgroup]
+2026-11-30T07:09:16.1298025Z ##[group]Determining the checkout info
+2026-11-30T07:09:16.1299977Z ##[endgroup]
+2026-11-30T07:09:16.1304691Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T07:09:16.1350825Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T07:09:16.1373141Z ##[group]Checking out the ref
+2026-11-30T07:09:16.1376169Z [command]/usr/bin/git checkout --progress --force -B validation/20261130b-cpu-unary-math refs/remotes/origin/validation/20261130b-cpu-unary-math
+2026-11-30T07:09:16.2967488Z Switched to a new branch 'validation/20261130b-cpu-unary-math'
+2026-11-30T07:09:16.2971859Z branch 'validation/20261130b-cpu-unary-math' set up to track 'origin/validation/20261130b-cpu-unary-math'.
+2026-11-30T07:09:16.2978017Z ##[endgroup]
+2026-11-30T07:09:16.3010074Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T07:09:16.3027983Z 2b6cbbb210e0b5bb181b11702143b80973de750b
+2026-11-30T07:09:16.3036465Z ##[group]Removing auth
+2026-11-30T07:09:16.3036852Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:09:16.3059963Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:09:16.3210313Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:09:16.3230578Z http.https://github.com/.extraheader
+2026-11-30T07:09:16.3235704Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T07:09:16.3257809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:09:16.3406364Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:16.3427088Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:09:16.3570379Z ##[endgroup]
+2026-11-30T07:09:16.3756619Z ##[group]Run actions/checkout@v4
+2026-11-30T07:09:16.3756885Z with:
+2026-11-30T07:09:16.3757110Z   repository: Afloat16/tilelang
+2026-11-30T07:09:16.3757377Z   ref: 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+2026-11-30T07:09:16.3757649Z   path: source
+2026-11-30T07:09:16.3757869Z   fetch-depth: 2
+2026-11-30T07:09:16.3758074Z   submodules: recursive
+2026-11-30T07:09:16.3758374Z   persist-credentials: false
+2026-11-30T07:09:16.3760646Z   token: ***
+2026-11-30T07:09:16.3760884Z   ssh-strict: true
+2026-11-30T07:09:16.3761115Z   ssh-user: git
+2026-11-30T07:09:16.3761319Z   clean: true
+2026-11-30T07:09:16.3761561Z   sparse-checkout-cone-mode: true
+2026-11-30T07:09:16.3761832Z   fetch-tags: false
+2026-11-30T07:09:16.3762051Z   show-progress: true
+2026-11-30T07:09:16.3762275Z   lfs: false
+2026-11-30T07:09:16.3762469Z   set-safe-directory: true
+2026-11-30T07:09:16.3762727Z   allow-unsafe-pr-checkout: false
+2026-11-30T07:09:16.3762977Z env:
+2026-11-30T07:09:16.3763181Z   OMP_NUM_THREADS: 1
+2026-11-30T07:09:16.3763497Z   MKL_NUM_THREADS: 1
+2026-11-30T07:09:16.3763714Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:09:16.3763992Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:09:16.3764226Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:09:16.3764539Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:09:16.3764837Z ##[endgroup]
+2026-11-30T07:09:16.4379642Z Syncing repository: Afloat16/tilelang
+2026-11-30T07:09:16.4389984Z ##[group]Getting Git version info
+2026-11-30T07:09:16.4390542Z Working directory is '/home/runner/work/tilelang/tilelang/source'
+2026-11-30T07:09:16.4413212Z [command]/usr/bin/git version
+2026-11-30T07:09:16.4440646Z git version 2.56.1
+2026-11-30T07:09:16.4453362Z ##[endgroup]
+2026-11-30T07:09:16.4463322Z Temporarily overriding HOME='/home/runner/work/_temp/fb448221-b2c6-4d85-93bd-5ab854ec0eea' before making global git config changes
+2026-11-30T07:09:16.4466913Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T07:09:16.4467844Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang/source
+2026-11-30T07:09:16.4488604Z ##[group]Initializing the repository
+2026-11-30T07:09:16.4492378Z [command]/usr/bin/git init /home/runner/work/tilelang/tilelang/source
+2026-11-30T07:09:16.4519898Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T07:09:16.4520494Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T07:09:16.4520952Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T07:09:16.4521323Z hint: call:
+2026-11-30T07:09:16.4521528Z hint:
+2026-11-30T07:09:16.4521793Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T07:09:16.4522065Z hint:
+2026-11-30T07:09:16.4522322Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T07:09:16.4522740Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T07:09:16.4523056Z hint:
+2026-11-30T07:09:16.4523276Z hint: 	git branch -m <name>
+2026-11-30T07:09:16.4523700Z hint:
+2026-11-30T07:09:16.4524013Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T07:09:16.4524470Z Initialized empty Git repository in /home/runner/work/tilelang/tilelang/source/.git/
+2026-11-30T07:09:16.4525285Z [command]/usr/bin/git remote add origin https://github.com/Afloat16/tilelang
+2026-11-30T07:09:16.4547100Z ##[endgroup]
+2026-11-30T07:09:16.4547532Z ##[group]Disabling automatic garbage collection
+2026-11-30T07:09:16.4551668Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T07:09:16.4572469Z ##[endgroup]
+2026-11-30T07:09:16.4572833Z ##[group]Setting up auth
+2026-11-30T07:09:16.4578671Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:09:16.4602383Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:09:16.4759368Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:09:16.4780207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:09:16.4949127Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:16.4970223Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:09:16.5123381Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T07:09:16.5149712Z ##[endgroup]
+2026-11-30T07:09:16.5150228Z ##[group]Fetching the repository
+2026-11-30T07:09:16.5157446Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+2026-11-30T07:09:17.6216837Z From https://github.com/Afloat16/tilelang
+2026-11-30T07:09:17.6217270Z  * branch            673e2d21e259489a60651f778a7fb2e8dfc63d4a -> FETCH_HEAD
+2026-11-30T07:09:17.6221134Z ##[endgroup]
+2026-11-30T07:09:17.6221516Z ##[group]Determining the checkout info
+2026-11-30T07:09:17.6222863Z ##[endgroup]
+2026-11-30T07:09:17.6227171Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T07:09:17.6257171Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T07:09:17.6280708Z ##[group]Checking out the ref
+2026-11-30T07:09:17.6282640Z [command]/usr/bin/git checkout --progress --force 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+2026-11-30T07:09:17.7850130Z Note: switching to '673e2d21e259489a60651f778a7fb2e8dfc63d4a'.
+2026-11-30T07:09:17.7850567Z 
+2026-11-30T07:09:17.7850799Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-11-30T07:09:17.7851410Z changes and commit them, and you can discard any commits you make in this
+2026-11-30T07:09:17.7851992Z state without impacting any branches by switching back to a branch.
+2026-11-30T07:09:17.7852316Z 
+2026-11-30T07:09:17.7852550Z If you want to create a new branch to retain commits you create, you may
+2026-11-30T07:09:17.7853045Z do so (now or later) by using -c with the switch command. Example:
+2026-11-30T07:09:17.7853542Z 
+2026-11-30T07:09:17.7853678Z   git switch -c <new-branch-name>
+2026-11-30T07:09:17.7853841Z 
+2026-11-30T07:09:17.7853936Z Or undo this operation with:
+2026-11-30T07:09:17.7854090Z 
+2026-11-30T07:09:17.7854159Z   git switch -
+2026-11-30T07:09:17.7854320Z 
+2026-11-30T07:09:17.7854522Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-11-30T07:09:17.7854812Z 
+2026-11-30T07:09:17.7854998Z HEAD is now at 673e2d2 fix(cpu): keep large local buffers off the native stack
+2026-11-30T07:09:17.7856075Z ##[endgroup]
+2026-11-30T07:09:17.7856530Z ##[group]Setting up auth for fetching submodules
+2026-11-30T07:09:17.7859885Z [command]/usr/bin/git config --global http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T07:09:17.7888072Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+2026-11-30T07:09:17.7910690Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+2026-11-30T07:09:17.7932813Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-132809511@github.com:
+2026-11-30T07:09:17.7952013Z ##[endgroup]
+2026-11-30T07:09:17.7952486Z ##[group]Fetching submodules
+2026-11-30T07:09:17.7954444Z [command]/usr/bin/git submodule sync --recursive
+2026-11-30T07:09:17.8105391Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=2 --recursive
+2026-11-30T07:09:17.8257990Z Submodule '3rdparty/cutlass' (https://github.com/NVIDIA/cutlass) registered for path '3rdparty/cutlass'
+2026-11-30T07:09:17.8259651Z Submodule '3rdparty/tvm' (https://github.com/TileLang/tvm) registered for path '3rdparty/tvm'
+2026-11-30T07:09:17.8277740Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/cutlass'...
+2026-11-30T07:09:21.6948985Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm'...
+2026-11-30T07:09:26.3232654Z From https://github.com/NVIDIA/cutlass
+2026-11-30T07:09:26.3233226Z  * branch            b2dd65dc864e09688245b316ac46c4a6cd07e15c -> FETCH_HEAD
+2026-11-30T07:09:26.7549815Z Submodule path '3rdparty/cutlass': checked out 'b2dd65dc864e09688245b316ac46c4a6cd07e15c'
+2026-11-30T07:09:26.9022683Z Submodule path '3rdparty/tvm': checked out 'de131ae4dc0186e9046ff3619289212ee1556937'
+2026-11-30T07:09:26.9039470Z Submodule '3rdparty/OpenCL-Headers' (https://github.com/KhronosGroup/OpenCL-Headers.git) registered for path '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:09:26.9043162Z Submodule '3rdparty/cutlass' (https://github.com/NVIDIA/cutlass.git) registered for path '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:09:26.9045847Z Submodule '3rdparty/cutlass_fpA_intB_gemm' (https://github.com/tlc-pack/cutlass_fpA_intB_gemm) registered for path '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:09:26.9048472Z Submodule '3rdparty/libflash_attn' (https://github.com/tlc-pack/libflash_attn) registered for path '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:09:26.9051272Z Submodule '3rdparty/tvm-ffi' (https://github.com/apache/tvm-ffi) registered for path '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:09:26.9074175Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/OpenCL-Headers'...
+2026-11-30T07:09:27.3420209Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/cutlass'...
+2026-11-30T07:09:31.1676975Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'...
+2026-11-30T07:09:31.7436532Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/libflash_attn'...
+2026-11-30T07:09:32.1406336Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/tvm-ffi'...
+2026-11-30T07:09:33.8161889Z From https://github.com/KhronosGroup/OpenCL-Headers
+2026-11-30T07:09:33.8162392Z  * branch            b590a6bfe034ea3a418b7b523e3490956bcb367a -> FETCH_HEAD
+2026-11-30T07:09:33.8243640Z Submodule path '3rdparty/tvm/3rdparty/OpenCL-Headers': checked out 'b590a6bfe034ea3a418b7b523e3490956bcb367a'
+2026-11-30T07:09:35.9830738Z From https://github.com/NVIDIA/cutlass
+2026-11-30T07:09:35.9831411Z  * branch            b2dd65dc864e09688245b316ac46c4a6cd07e15c -> FETCH_HEAD
+2026-11-30T07:09:36.4155031Z Submodule path '3rdparty/tvm/3rdparty/cutlass': checked out 'b2dd65dc864e09688245b316ac46c4a6cd07e15c'
+2026-11-30T07:09:37.0828131Z From https://github.com/tlc-pack/cutlass_fpA_intB_gemm
+2026-11-30T07:09:37.0828695Z  * branch            72b9883c986a2ff427ca61ac0b14ad59be1dc862 -> FETCH_HEAD
+2026-11-30T07:09:37.0900630Z Submodule path '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm': checked out '72b9883c986a2ff427ca61ac0b14ad59be1dc862'
+2026-11-30T07:09:37.0912139Z Submodule 'cutlass' (https://github.com/NVIDIA/cutlass) registered for path '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:09:37.0932733Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'...
+2026-11-30T07:09:42.5397970Z From https://github.com/NVIDIA/cutlass
+2026-11-30T07:09:42.5398595Z  * branch            cc85b64cf676c45f98a17e3a47c0aafcf817f088 -> FETCH_HEAD
+2026-11-30T07:09:42.8063680Z Submodule path '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass': checked out 'cc85b64cf676c45f98a17e3a47c0aafcf817f088'
+2026-11-30T07:09:43.5429506Z From https://github.com/tlc-pack/libflash_attn
+2026-11-30T07:09:43.5430147Z  * branch            07ba35bae96900e51b4d63ef3487ba24850da870 -> FETCH_HEAD
+2026-11-30T07:09:43.5484389Z Submodule path '3rdparty/tvm/3rdparty/libflash_attn': checked out '07ba35bae96900e51b4d63ef3487ba24850da870'
+2026-11-30T07:09:43.5497003Z Submodule 'cutlass' (https://github.com/NVIDIA/cutlass/) registered for path '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:09:43.5516227Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/libflash_attn/cutlass'...
+2026-11-30T07:09:49.1227647Z From https://github.com/NVIDIA/cutlass
+2026-11-30T07:09:49.1228248Z  * branch            e0aaa3c3b38db9a89c31f04fef91e92123ad5e2e -> FETCH_HEAD
+2026-11-30T07:09:49.4419210Z Submodule path '3rdparty/tvm/3rdparty/libflash_attn/cutlass': checked out 'e0aaa3c3b38db9a89c31f04fef91e92123ad5e2e'
+2026-11-30T07:09:50.5999712Z From https://github.com/apache/tvm-ffi
+2026-11-30T07:09:50.6000317Z  * branch            3c35034fd1026011736e19a4e0e1ed0f22058c42 -> FETCH_HEAD
+2026-11-30T07:09:50.6392801Z Submodule path '3rdparty/tvm/3rdparty/tvm-ffi': checked out '3c35034fd1026011736e19a4e0e1ed0f22058c42'
+2026-11-30T07:09:50.6430113Z Submodule '3rdparty/dlpack' (https://github.com/dmlc/dlpack) registered for path '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:09:50.6454146Z Submodule '3rdparty/libbacktrace' (https://github.com/ianlancetaylor/libbacktrace) registered for path '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:09:50.6475605Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'...
+2026-11-30T07:09:51.0909900Z Cloning into '/home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'...
+2026-11-30T07:09:52.3499588Z From https://github.com/dmlc/dlpack
+2026-11-30T07:09:52.3500093Z  * branch            84d107bf416c6bab9ae68ad285876600d230490d -> FETCH_HEAD
+2026-11-30T07:09:52.3563817Z Submodule path '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack': checked out '84d107bf416c6bab9ae68ad285876600d230490d'
+2026-11-30T07:09:53.0513502Z From https://github.com/ianlancetaylor/libbacktrace
+2026-11-30T07:09:53.0514043Z  * branch            793921876c981ce49759114d7bb89bb89b2d3a2d -> FETCH_HEAD
+2026-11-30T07:09:53.0656929Z Submodule path '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace': checked out '793921876c981ce49759114d7bb89bb89b2d3a2d'
+2026-11-30T07:09:53.0686708Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+2026-11-30T07:09:53.0836642Z Entering '3rdparty/cutlass'
+2026-11-30T07:09:53.0881086Z Entering '3rdparty/tvm'
+2026-11-30T07:09:53.0908517Z Entering '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:09:53.0935853Z Entering '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:09:53.0968663Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:09:53.0993808Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:09:53.1026938Z Entering '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:09:53.1052488Z Entering '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:09:53.1085047Z Entering '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:09:53.1112603Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:09:53.1137566Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:09:53.1172923Z ##[endgroup]
+2026-11-30T07:09:53.1208428Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T07:09:53.1226370Z 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+2026-11-30T07:09:53.1237273Z ##[group]Removing auth
+2026-11-30T07:09:53.1239062Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:09:53.1262549Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:09:53.1401483Z Entering '3rdparty/cutlass'
+2026-11-30T07:09:53.1442482Z Entering '3rdparty/tvm'
+2026-11-30T07:09:53.1474732Z Entering '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:09:53.1505246Z Entering '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:09:53.1541840Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:09:53.1571533Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:09:53.1607760Z Entering '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:09:53.1636359Z Entering '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:09:53.1671976Z Entering '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:09:53.1701506Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:09:53.1731562Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:09:53.1770703Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:09:53.1787366Z http.https://github.com/.extraheader
+2026-11-30T07:09:53.1792125Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T07:09:53.1813383Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:09:53.1952338Z Entering '3rdparty/cutlass'
+2026-11-30T07:09:53.1989511Z Entering '3rdparty/tvm'
+2026-11-30T07:09:53.2020432Z Entering '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:09:53.2051361Z Entering '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:09:53.2087074Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:09:53.2116390Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:09:53.2150826Z Entering '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:09:53.2179734Z Entering '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:09:53.2214452Z Entering '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:09:53.2243967Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:09:53.2273229Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:09:53.2313351Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2335547Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:09:53.2476697Z Entering '3rdparty/cutlass'
+2026-11-30T07:09:53.2493755Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/cutlass/config	remote.origin.url
+2026-11-30T07:09:53.2513045Z Entering '3rdparty/tvm'
+2026-11-30T07:09:53.2526295Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/config	remote.origin.url
+2026-11-30T07:09:53.2541066Z Entering '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:09:53.2554401Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/OpenCL-Headers/config	remote.origin.url
+2026-11-30T07:09:53.2566186Z Entering '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:09:53.2579965Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass/config	remote.origin.url
+2026-11-30T07:09:53.2598125Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:09:53.2610969Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/config	remote.origin.url
+2026-11-30T07:09:53.2622028Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:09:53.2635309Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/modules/cutlass/config	remote.origin.url
+2026-11-30T07:09:53.2651718Z Entering '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:09:53.2665106Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/config	remote.origin.url
+2026-11-30T07:09:53.2675941Z Entering '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:09:53.2689520Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/modules/cutlass/config	remote.origin.url
+2026-11-30T07:09:53.2706856Z Entering '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:09:53.2721563Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/config	remote.origin.url
+2026-11-30T07:09:53.2733002Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:09:53.2746924Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/dlpack/config	remote.origin.url
+2026-11-30T07:09:53.2761545Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:09:53.2775133Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/libbacktrace/config	remote.origin.url
+2026-11-30T07:09:53.2800153Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2829470Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2851695Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/OpenCL-Headers/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2876087Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2897164Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2918459Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/modules/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2939843Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2961364Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/modules/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.2981876Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.3004532Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/dlpack/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.3024864Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/libbacktrace/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:09:53.3044120Z ##[endgroup]
+2026-11-30T07:09:53.3177894Z ##[group]Run actions/setup-python@v5
+2026-11-30T07:09:53.3178170Z with:
+2026-11-30T07:09:53.3178385Z   python-version: 3.12
+2026-11-30T07:09:53.3178611Z   check-latest: false
+2026-11-30T07:09:53.3181006Z   token: ***
+2026-11-30T07:09:53.3181237Z   update-environment: true
+2026-11-30T07:09:53.3181525Z   allow-prereleases: false
+2026-11-30T07:09:53.3181755Z   freethreaded: false
+2026-11-30T07:09:53.3181954Z env:
+2026-11-30T07:09:53.3182183Z   OMP_NUM_THREADS: 1
+2026-11-30T07:09:53.3182385Z   MKL_NUM_THREADS: 1
+2026-11-30T07:09:53.3182600Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:09:53.3182851Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:09:53.3183089Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:09:53.3183373Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:09:53.3183685Z ##[endgroup]
+2026-11-30T07:09:53.4205831Z ##[group]Installed versions
+2026-11-30T07:09:53.6659333Z (node:3152) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T07:09:53.6660241Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T07:09:53.6660805Z Successfully set up CPython (3.12.16)
+2026-11-30T07:09:53.6661463Z ##[endgroup]
+2026-11-30T07:09:53.6774829Z ##[group]Run python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+2026-11-30T07:09:53.6775453Z [36;1mpython -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu[0m
+2026-11-30T07:09:53.6776387Z [36;1mpython -m pip install 'apache-tvm-ffi==0.1.12' 'z3-solver==4.15.4.0' 'Cython==3.3.2' 'numpy==2.5.5' 'ml-dtypes==0.7.0' 'cmake==4.4.5' 'ninja==1.13.2' cloudpickle psutil tqdm typing-extensions pytest setuptools packaging pre-commit[0m
+2026-11-30T07:09:53.6777077Z [36;1msudo apt-get update -qq[0m
+2026-11-30T07:09:53.6777340Z [36;1msudo apt-get install -y ccache[0m
+2026-11-30T07:09:53.6777638Z [36;1mpython -m pip freeze[0m
+2026-11-30T07:09:53.6777902Z [36;1mg++ --version[0m
+2026-11-30T07:09:54.1087098Z shell: /usr/bin/bash -e {0}
+2026-11-30T07:09:54.1087424Z env:
+2026-11-30T07:09:54.1087628Z   OMP_NUM_THREADS: 1
+2026-11-30T07:09:54.1087888Z   MKL_NUM_THREADS: 1
+2026-11-30T07:09:54.1088138Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:09:54.1088500Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:09:54.1089019Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:09:54.1089331Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:09:54.1089706Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:09:54.1090094Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:09:54.1090761Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:09:54.1091125Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:09:54.1091459Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:09:54.1091817Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:09:54.1092108Z ##[endgroup]
+2026-11-30T07:09:58.3019357Z Looking in indexes: https://download.pytorch.org/whl/cpu
+2026-11-30T07:09:58.4240762Z Collecting torch==2.6.0
+2026-11-30T07:09:58.4815705Z   Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl.metadata (26 kB)
+2026-11-30T07:09:58.5070417Z Collecting filelock (from torch==2.6.0)
+2026-11-30T07:09:58.5623648Z   Downloading filelock-4.2.4-py3-none-any.whl.metadata (2.0 kB)
+2026-11-30T07:09:58.5788349Z Collecting typing-extensions>=4.10.0 (from torch==2.6.0)
+2026-11-30T07:09:58.5866390Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-30T07:09:58.6058346Z Collecting networkx (from torch==2.6.0)
+2026-11-30T07:09:58.6155202Z   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+2026-11-30T07:09:58.6288436Z Collecting jinja2 (from torch==2.6.0)
+2026-11-30T07:09:58.6363314Z   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-30T07:09:58.6699119Z Collecting fsspec (from torch==2.6.0)
+2026-11-30T07:09:58.6780021Z   Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+2026-11-30T07:09:58.6965657Z Collecting setuptools (from torch==2.6.0)
+2026-11-30T07:09:58.7041462Z   Downloading setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+2026-11-30T07:09:58.7224932Z Collecting sympy==1.13.1 (from torch==2.6.0)
+2026-11-30T07:09:58.7302869Z   Downloading sympy-1.13.1-py3-none-any.whl.metadata (12 kB)
+2026-11-30T07:09:58.7453938Z Collecting mpmath<1.4,>=1.1.0 (from sympy==1.13.1->torch==2.6.0)
+2026-11-30T07:09:58.7545174Z   Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-11-30T07:09:58.7737667Z Collecting MarkupSafe>=2.0 (from jinja2->torch==2.6.0)
+2026-11-30T07:09:58.7809070Z   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-30T07:09:58.7952312Z Downloading torch-2.6.0%2Bcpu-cp312-cp312-linux_x86_64.whl (178.6 MB)
+2026-11-30T07:09:59.2825683Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 178.6/178.6 MB 380.6 MB/s  0:00:00
+2026-11-30T07:09:59.2909397Z Downloading sympy-1.13.1-py3-none-any.whl (6.2 MB)
+2026-11-30T07:09:59.3724430Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.2/6.2 MB 97.7 MB/s  0:00:00
+2026-11-30T07:09:59.3807582Z Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-11-30T07:09:59.3852325Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 100.4 MB/s  0:00:00
+2026-11-30T07:09:59.3934795Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-11-30T07:09:59.4023290Z Downloading filelock-4.2.4-py3-none-any.whl (162 kB)
+2026-11-30T07:09:59.4119784Z Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+2026-11-30T07:09:59.4212607Z Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-30T07:09:59.4300354Z Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-11-30T07:09:59.4388678Z Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+2026-11-30T07:09:59.4459253Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 336.2 MB/s  0:00:00
+2026-11-30T07:09:59.4529461Z Downloading setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+2026-11-30T07:09:59.4672077Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 87.5 MB/s  0:00:00
+2026-11-30T07:10:00.0927189Z Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+2026-11-30T07:10:12.2128135Z 
+2026-11-30T07:10:12.2140498Z Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.13.1 torch-2.6.0+cpu typing-extensions-4.16.0
+2026-11-30T07:10:13.1581349Z Collecting apache-tvm-ffi==0.1.12
+2026-11-30T07:10:13.2175285Z   Downloading apache_tvm_ffi-0.1.12-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+2026-11-30T07:10:13.2590553Z Collecting z3-solver==4.15.4.0
+2026-11-30T07:10:13.2678115Z   Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (602 bytes)
+2026-11-30T07:10:13.4333729Z Collecting Cython==3.3.2
+2026-11-30T07:10:13.4414438Z   Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.0 kB)
+2026-11-30T07:10:13.5757199Z Collecting numpy==2.5.5
+2026-11-30T07:10:13.5841143Z   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-11-30T07:10:13.6076216Z Collecting ml-dtypes==0.7.0
+2026-11-30T07:10:13.6156990Z   Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-11-30T07:10:13.6829324Z Collecting cmake==4.4.5
+2026-11-30T07:10:13.6909429Z   Downloading cmake-4.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (7.0 kB)
+2026-11-30T07:10:13.7138176Z Collecting ninja==1.13.2
+2026-11-30T07:10:13.7216993Z   Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+2026-11-30T07:10:13.7372192Z Collecting cloudpickle
+2026-11-30T07:10:13.7449536Z   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+2026-11-30T07:10:13.7921076Z Collecting psutil
+2026-11-30T07:10:13.7998186Z   Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+2026-11-30T07:10:13.8262587Z Collecting tqdm
+2026-11-30T07:10:13.8341961Z   Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+2026-11-30T07:10:13.8443828Z Requirement already satisfied: typing-extensions in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (4.16.0)
+2026-11-30T07:10:13.8666996Z Collecting pytest
+2026-11-30T07:10:13.8765562Z   Downloading pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+2026-11-30T07:10:13.8794731Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (78.1.0)
+2026-11-30T07:10:13.8933948Z Collecting packaging
+2026-11-30T07:10:13.9016255Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+2026-11-30T07:10:13.9284069Z Collecting pre-commit
+2026-11-30T07:10:13.9359447Z   Downloading pre_commit-4.7.0-py2.py3-none-any.whl.metadata (1.2 kB)
+2026-11-30T07:10:13.9512068Z Collecting iniconfig>=2 (from pytest)
+2026-11-30T07:10:13.9587842Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+2026-11-30T07:10:13.9726225Z Collecting pluggy<2,>=1.6 (from pytest)
+2026-11-30T07:10:13.9807503Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+2026-11-30T07:10:14.0121782Z Collecting pygments>=2.15 (from pytest)
+2026-11-30T07:10:14.0203181Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-30T07:10:14.0367022Z Collecting cfgv>=2.0.0 (from pre-commit)
+2026-11-30T07:10:14.0445593Z   Downloading cfgv-3.5.0-py2.py3-none-any.whl.metadata (8.9 kB)
+2026-11-30T07:10:14.0701794Z Collecting identify>=1.0.0 (from pre-commit)
+2026-11-30T07:10:14.0797810Z   Downloading identify-2.6.20-py2.py3-none-any.whl.metadata (4.4 kB)
+2026-11-30T07:10:14.0954781Z Collecting nodeenv>=0.11.1 (from pre-commit)
+2026-11-30T07:10:14.1036454Z   Downloading nodeenv-1.12.0-py3-none-any.whl.metadata (49 kB)
+2026-11-30T07:10:14.1345972Z Collecting pyyaml>=5.1 (from pre-commit)
+2026-11-30T07:10:14.1427090Z   Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+2026-11-30T07:10:14.1723230Z Collecting virtualenv>=20.10.0 (from pre-commit)
+2026-11-30T07:10:14.1880269Z   Downloading virtualenv-21.15.14-py3-none-any.whl.metadata (4.1 kB)
+2026-11-30T07:10:14.2019577Z Collecting distlib<1,>=0.4.3 (from virtualenv>=20.10.0->pre-commit)
+2026-11-30T07:10:14.2098370Z   Downloading distlib-0.4.4-py2.py3-none-any.whl.metadata (5.3 kB)
+2026-11-30T07:10:14.2121791Z Requirement already satisfied: filelock<5,>=3.24.2 in /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages (from virtualenv>=20.10.0->pre-commit) (4.2.4)
+2026-11-30T07:10:14.2289561Z Collecting platformdirs<5,>=4.4 (from virtualenv>=20.10.0->pre-commit)
+2026-11-30T07:10:14.2395015Z   Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+2026-11-30T07:10:14.2539954Z Collecting python-discovery>=1.6.1 (from virtualenv>=20.10.0->pre-commit)
+2026-11-30T07:10:14.2616934Z   Downloading python_discovery-1.9.8-py3-none-any.whl.metadata (4.2 kB)
+2026-11-30T07:10:14.2763340Z Downloading apache_tvm_ffi-0.1.12-cp312-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (2.7 MB)
+2026-11-30T07:10:14.3159504Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 106.7 MB/s  0:00:00
+2026-11-30T07:10:14.3246603Z Downloading z3_solver-4.15.4.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (29.3 MB)
+2026-11-30T07:10:14.5410667Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.3/29.3 MB 136.7 MB/s  0:00:00
+2026-11-30T07:10:14.5495811Z Downloading cython-3.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.4 MB)
+2026-11-30T07:10:14.5623781Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.4/3.4 MB 290.3 MB/s  0:00:00
+2026-11-30T07:10:14.5701698Z Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+2026-11-30T07:10:14.6147540Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 361.0 MB/s  0:00:00
+2026-11-30T07:10:14.6260665Z Downloading ml_dtypes-0.7.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (463 kB)
+2026-11-30T07:10:14.6357452Z Downloading cmake-4.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (30.2 MB)
+2026-11-30T07:10:14.7895820Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 30.2/30.2 MB 197.9 MB/s  0:00:00
+2026-11-30T07:10:14.7972976Z Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+2026-11-30T07:10:14.8077747Z Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+2026-11-30T07:10:14.8166488Z Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+2026-11-30T07:10:14.8259813Z Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-11-30T07:10:14.8360731Z Downloading pytest-9.2.0-py3-none-any.whl (411 kB)
+2026-11-30T07:10:14.8456780Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+2026-11-30T07:10:14.8551394Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+2026-11-30T07:10:14.8648952Z Downloading pre_commit-4.7.0-py2.py3-none-any.whl (226 kB)
+2026-11-30T07:10:14.8740324Z Downloading cfgv-3.5.0-py2.py3-none-any.whl (7.4 kB)
+2026-11-30T07:10:14.8829070Z Downloading identify-2.6.20-py2.py3-none-any.whl (99 kB)
+2026-11-30T07:10:14.8923428Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+2026-11-30T07:10:14.9008294Z Downloading nodeenv-1.12.0-py3-none-any.whl (39 kB)
+2026-11-30T07:10:14.9094737Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-11-30T07:10:14.9145725Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 314.1 MB/s  0:00:00
+2026-11-30T07:10:14.9222446Z Downloading pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (849 kB)
+2026-11-30T07:10:14.9259529Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.2/849.2 kB 291.0 MB/s  0:00:00
+2026-11-30T07:10:14.9337722Z Downloading virtualenv-21.15.14-py3-none-any.whl (5.8 MB)
+2026-11-30T07:10:14.9547124Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.8/5.8 MB 287.3 MB/s  0:00:00
+2026-11-30T07:10:14.9622932Z Downloading distlib-0.4.4-py2.py3-none-any.whl (472 kB)
+2026-11-30T07:10:14.9716420Z Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+2026-11-30T07:10:14.9820021Z Downloading python_discovery-1.9.8-py3-none-any.whl (99 kB)
+2026-11-30T07:10:15.1699168Z Installing collected packages: z3-solver, distlib, tqdm, pyyaml, python-discovery, pygments, psutil, pluggy, platformdirs, packaging, numpy, nodeenv, ninja, iniconfig, identify, Cython, cmake, cloudpickle, cfgv, apache-tvm-ffi, virtualenv, pytest, ml-dtypes, pre-commit
+2026-11-30T07:10:19.1631305Z 
+2026-11-30T07:10:19.1651588Z Successfully installed Cython-3.3.2 apache-tvm-ffi-0.1.12 cfgv-3.5.0 cloudpickle-3.1.3 cmake-4.4.5 distlib-0.4.4 identify-2.6.20 iniconfig-2.3.1 ml-dtypes-0.7.0 ninja-1.13.2 nodeenv-1.12.0 numpy-2.5.5 packaging-26.4 platformdirs-4.14.9 pluggy-1.7.0 pre-commit-4.7.0 psutil-7.2.2 pygments-2.21.0 pytest-9.2.0 python-discovery-1.9.8 pyyaml-6.0.4 tqdm-4.70.1 virtualenv-21.15.14 z3-solver-4.15.4.0
+2026-11-30T07:10:29.9299602Z Reading package lists...
+2026-11-30T07:10:30.1430581Z Building dependency tree...
+2026-11-30T07:10:30.1436526Z Reading state information...
+2026-11-30T07:10:30.2902705Z The following additional packages will be installed:
+2026-11-30T07:10:30.2907639Z   libhiredis1.1.0
+2026-11-30T07:10:30.2913057Z Suggested packages:
+2026-11-30T07:10:30.2913404Z   distcc | icecc
+2026-11-30T07:10:30.3056025Z The following NEW packages will be installed:
+2026-11-30T07:10:30.3062716Z   ccache libhiredis1.1.0
+2026-11-30T07:10:30.3214156Z 0 upgraded, 2 newly installed, 0 to remove and 43 not upgraded.
+2026-11-30T07:10:30.3214692Z Need to get 633 kB of archives.
+2026-11-30T07:10:30.3215010Z After this operation, 1756 kB of additional disk space will be used.
+2026-11-30T07:10:30.3215357Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-11-30T07:10:30.4231213Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 libhiredis1.1.0 amd64 1.2.0-6ubuntu3 [41.4 kB]
+2026-11-30T07:10:30.4961762Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 ccache amd64 4.9.1-1 [592 kB]
+2026-11-30T07:10:31.5029398Z Fetched 633 kB in 0s (1981 kB/s)
+2026-11-30T07:10:31.5229299Z Selecting previously unselected package libhiredis1.1.0:amd64.
+2026-11-30T07:10:31.8149709Z (Reading database ... 
+2026-11-30T07:10:31.8150162Z (Reading database ... 5%
+2026-11-30T07:10:31.8150720Z (Reading database ... 10%
+2026-11-30T07:10:31.8150984Z (Reading database ... 15%
+2026-11-30T07:10:31.8151215Z (Reading database ... 20%
+2026-11-30T07:10:31.8151442Z (Reading database ... 25%
+2026-11-30T07:10:31.8151680Z (Reading database ... 30%
+2026-11-30T07:10:31.8151917Z (Reading database ... 35%
+2026-11-30T07:10:31.8152136Z (Reading database ... 40%
+2026-11-30T07:10:31.8152342Z (Reading database ... 45%
+2026-11-30T07:10:31.8152582Z (Reading database ... 50%
+2026-11-30T07:10:31.9016422Z (Reading database ... 55%
+2026-11-30T07:10:32.5394240Z (Reading database ... 60%
+2026-11-30T07:10:32.5917346Z (Reading database ... 65%
+2026-11-30T07:10:32.6926903Z (Reading database ... 70%
+2026-11-30T07:10:32.7380673Z (Reading database ... 75%
+2026-11-30T07:10:33.1731684Z (Reading database ... 80%
+2026-11-30T07:10:33.9275022Z (Reading database ... 85%
+2026-11-30T07:10:35.6228659Z (Reading database ... 90%
+2026-11-30T07:10:37.0124693Z (Reading database ... 95%
+2026-11-30T07:10:37.0125224Z (Reading database ... 100%
+2026-11-30T07:10:37.0125971Z (Reading database ... 216824 files and directories currently installed.)
+2026-11-30T07:10:37.0167585Z Preparing to unpack .../libhiredis1.1.0_1.2.0-6ubuntu3_amd64.deb ...
+2026-11-30T07:10:37.0526587Z Unpacking libhiredis1.1.0:amd64 (1.2.0-6ubuntu3) ...
+2026-11-30T07:10:37.0690827Z Selecting previously unselected package ccache.
+2026-11-30T07:10:37.0793273Z Preparing to unpack .../ccache_4.9.1-1_amd64.deb ...
+2026-11-30T07:10:37.0796176Z Unpacking ccache (4.9.1-1) ...
+2026-11-30T07:10:37.1487304Z Setting up libhiredis1.1.0:amd64 (1.2.0-6ubuntu3) ...
+2026-11-30T07:10:37.1495903Z Setting up ccache (4.9.1-1) ...
+2026-11-30T07:10:37.1507809Z Updating symlinks in /usr/lib/ccache ...
+2026-11-30T07:10:37.1994410Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-11-30T07:10:42.9762634Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-11-30T07:10:42.9789960Z Not building database; man-db/auto-update is not 'true'.
+2026-11-30T07:10:43.7172861Z 
+2026-11-30T07:10:43.7173591Z Running kernel seems to be up-to-date.
+2026-11-30T07:10:43.7173865Z 
+2026-11-30T07:10:43.7173978Z No services need to be restarted.
+2026-11-30T07:10:43.7174317Z 
+2026-11-30T07:10:43.7174416Z No containers need to be restarted.
+2026-11-30T07:10:43.7174599Z 
+2026-11-30T07:10:43.7174801Z No user sessions are running outdated binaries.
+2026-11-30T07:10:43.7174958Z 
+2026-11-30T07:10:43.7175171Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-11-30T07:10:44.6799819Z apache-tvm-ffi==0.1.12
+2026-11-30T07:10:44.6800406Z cfgv==3.5.0
+2026-11-30T07:10:44.6800631Z cloudpickle==3.1.3
+2026-11-30T07:10:44.6800841Z cmake==4.4.5
+2026-11-30T07:10:44.6801141Z Cython==3.3.2
+2026-11-30T07:10:44.6801365Z distlib==0.4.4
+2026-11-30T07:10:44.6801578Z filelock==4.2.4
+2026-11-30T07:10:44.6801784Z fsspec==2026.9.0
+2026-11-30T07:10:44.6801980Z identify==2.6.20
+2026-11-30T07:10:44.6802226Z iniconfig==2.3.1
+2026-11-30T07:10:44.6802428Z Jinja2==3.1.6
+2026-11-30T07:10:44.6802648Z MarkupSafe==3.0.3
+2026-11-30T07:10:44.6802870Z ml_dtypes==0.7.0
+2026-11-30T07:10:44.6803076Z mpmath==1.3.0
+2026-11-30T07:10:44.6803285Z networkx==3.7
+2026-11-30T07:10:44.6803527Z ninja==1.13.2
+2026-11-30T07:10:44.6803729Z nodeenv==1.12.0
+2026-11-30T07:10:44.6803936Z numpy==2.5.5
+2026-11-30T07:10:44.6804138Z packaging==26.4
+2026-11-30T07:10:44.6804361Z platformdirs==4.14.9
+2026-11-30T07:10:44.6804578Z pluggy==1.7.0
+2026-11-30T07:10:44.6804784Z pre_commit==4.7.0
+2026-11-30T07:10:44.6805012Z psutil==7.2.2
+2026-11-30T07:10:44.6805213Z Pygments==2.21.0
+2026-11-30T07:10:44.6805424Z pytest==9.2.0
+2026-11-30T07:10:44.6805685Z python-discovery==1.9.8
+2026-11-30T07:10:44.6805892Z PyYAML==6.0.4
+2026-11-30T07:10:44.6806384Z setuptools==78.1.0
+2026-11-30T07:10:44.6806600Z sympy==1.13.1
+2026-11-30T07:10:44.6806806Z torch==2.6.0+cpu
+2026-11-30T07:10:44.6807041Z tqdm==4.70.1
+2026-11-30T07:10:44.6807254Z typing_extensions==4.16.0
+2026-11-30T07:10:44.6807507Z virtualenv==21.15.14
+2026-11-30T07:10:44.6807721Z z3-solver==4.15.4.0
+2026-11-30T07:10:44.7802526Z g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-11-30T07:10:44.7802944Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-11-30T07:10:44.7803615Z This is free software; see the source for copying conditions.  There is NO
+2026-11-30T07:10:44.7804145Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-11-30T07:10:44.7804398Z 
+2026-11-30T07:10:44.7834624Z ##[group]Run test "$(git rev-parse HEAD)" = 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+2026-11-30T07:10:44.7835116Z [36;1mtest "$(git rev-parse HEAD)" = 673e2d21e259489a60651f778a7fb2e8dfc63d4a[0m
+2026-11-30T07:10:44.7835564Z [36;1mtest "$(git rev-parse HEAD^)" = 20f39b93c48fd98b930fac68adfe2b2ccbebebe9[0m
+2026-11-30T07:10:44.7835991Z [36;1mtest "$(git rev-parse HEAD^{tree})" = 1b95df298e9a2a2ecb93990cc157897e4f0a52fa[0m
+2026-11-30T07:10:44.7836332Z [36;1mgit diff --check HEAD^ HEAD[0m
+2026-11-30T07:10:44.7836914Z [36;1mbash format.sh --files src/cpu/codegen/codegen_c.cc src/cpu/codegen/codegen_c.h src/tl_templates/cpp/common.h testing/python/cpu/test_tilelang_cpu_local_allocations.py[0m
+2026-11-30T07:10:44.7837516Z [36;1mgit diff --exit-code[0m
+2026-11-30T07:10:44.7837759Z [36;1mmkdir -p ../reports[0m
+2026-11-30T07:10:44.7838178Z [36;1mcp testing/python/cpu/test_tilelang_cpu_local_allocations.py ../reports/new-regression.py[0m
+2026-11-30T07:10:44.7838640Z [36;1mgit diff HEAD^ HEAD > ../reports/source.patch[0m
+2026-11-30T07:10:44.7839249Z [36;1mgit show -s --format=fuller HEAD > ../reports/source-commit.txt[0m
+2026-11-30T07:10:44.7839601Z [36;1mgit rev-parse HEAD^{tree} > ../reports/source-tree.txt[0m
+2026-11-30T07:10:44.7840004Z [36;1mgit submodule status --recursive > ../reports/submodules.txt[0m
+2026-11-30T07:10:44.7865003Z shell: /usr/bin/bash -e {0}
+2026-11-30T07:10:44.7865269Z env:
+2026-11-30T07:10:44.7865462Z   OMP_NUM_THREADS: 1
+2026-11-30T07:10:44.7865725Z   MKL_NUM_THREADS: 1
+2026-11-30T07:10:44.7866090Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:10:44.7866336Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:10:44.7866573Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:10:44.7866879Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:10:44.7867250Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:10:44.7867600Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:10:44.7867967Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:10:44.7868304Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:10:44.7868661Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:10:44.7869167Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:10:44.7869460Z ##[endgroup]
+2026-11-30T07:10:44.7997176Z Checking specified files: src/cpu/codegen/codegen_c.cc src/cpu/codegen/codegen_c.h src/tl_templates/cpp/common.h testing/python/cpu/test_tilelang_cpu_local_allocations.py...
+2026-11-30T07:10:45.2463436Z tile-lang pre-commit: Check Start
+2026-11-30T07:10:45.3356417Z [INFO] Initializing environment for https://github.com/pre-commit/pre-commit-hooks.
+2026-11-30T07:10:45.7176493Z [INFO] Initializing environment for https://github.com/pre-commit/mirrors-clang-format.
+2026-11-30T07:10:46.0404662Z [INFO] Initializing environment for https://github.com/astral-sh/ruff-pre-commit.
+2026-11-30T07:10:46.3745490Z [INFO] Initializing environment for https://github.com/codespell-project/codespell.
+2026-11-30T07:10:46.8363720Z [INFO] Initializing environment for https://github.com/codespell-project/codespell:.[toml].
+2026-11-30T07:10:47.3178146Z [INFO] Initializing environment for https://github.com/jackdewinter/pymarkdown.
+2026-11-30T07:10:48.2281885Z [INFO] Installing environment for https://github.com/pre-commit/pre-commit-hooks.
+2026-11-30T07:10:48.2282445Z [INFO] Once installed this environment will be reused.
+2026-11-30T07:10:48.2282743Z [INFO] This may take a few minutes...
+2026-11-30T07:10:51.8934106Z [INFO] Installing environment for https://github.com/pre-commit/mirrors-clang-format.
+2026-11-30T07:10:51.8934663Z [INFO] Once installed this environment will be reused.
+2026-11-30T07:10:51.8935093Z [INFO] This may take a few minutes...
+2026-11-30T07:10:54.9131471Z [INFO] Installing environment for https://github.com/astral-sh/ruff-pre-commit.
+2026-11-30T07:10:54.9131925Z [INFO] Once installed this environment will be reused.
+2026-11-30T07:10:54.9132614Z [INFO] This may take a few minutes...
+2026-11-30T07:10:57.4539434Z [INFO] Installing environment for https://github.com/codespell-project/codespell.
+2026-11-30T07:10:57.4539946Z [INFO] Once installed this environment will be reused.
+2026-11-30T07:10:57.4540351Z [INFO] This may take a few minutes...
+2026-11-30T07:11:00.7678111Z [INFO] Installing environment for https://github.com/jackdewinter/pymarkdown.
+2026-11-30T07:11:00.7678567Z [INFO] Once installed this environment will be reused.
+2026-11-30T07:11:00.7679264Z [INFO] This may take a few minutes...
+2026-11-30T07:11:03.9561717Z check for broken symlinks............................(no files to check)Skipped
+2026-11-30T07:11:04.0906369Z detect destroyed symlinks................................................Passed
+2026-11-30T07:11:04.1129820Z trim trailing whitespace.................................................Passed
+2026-11-30T07:11:04.1373217Z fix end of files.........................................................Passed
+2026-11-30T07:11:04.1667816Z check for added large files..............................................Passed
+2026-11-30T07:11:04.1952551Z check for merge conflicts................................................Passed
+2026-11-30T07:11:04.1953224Z check that executables have shebangs.................(no files to check)Skipped
+2026-11-30T07:11:04.2255403Z check that scripts with shebangs are executable..........................Passed
+2026-11-30T07:11:04.2461315Z detect private key.......................................................Passed
+2026-11-30T07:11:04.2462088Z check yaml...........................................(no files to check)Skipped
+2026-11-30T07:11:04.2462470Z check toml...........................................(no files to check)Skipped
+2026-11-30T07:11:04.2740888Z check python ast.........................................................Passed
+2026-11-30T07:11:04.3048463Z debug statements (python)................................................Passed
+2026-11-30T07:11:04.3049267Z file contents sorter.................................(no files to check)Skipped
+2026-11-30T07:11:04.3397279Z clang-format.............................................................Passed
+2026-11-30T07:11:04.3485184Z ruff check...............................................................Passed
+2026-11-30T07:11:04.3567230Z ruff format..............................................................Passed
+2026-11-30T07:11:04.4447972Z codespell................................................................Passed
+2026-11-30T07:11:04.4448518Z PyMarkdown...........................................(no files to check)Skipped
+2026-11-30T07:11:04.4619869Z tile-lang pre-commit: Done
+2026-11-30T07:11:05.5851076Z tile-lang: All checks passed
+2026-11-30T07:11:05.7086010Z ##[group]Run actions/cache/restore@v4
+2026-11-30T07:11:05.7086289Z with:
+2026-11-30T07:11:05.7086475Z   path: .ccache
+2026-11-30T07:11:05.7086689Z   key: tilelang-cpu-gcc13-py312-20f39b9-math-v1
+2026-11-30T07:11:05.7087092Z   restore-keys: tilelang-cpu-gcc13-py312-20f39b9-
+tilelang-cpu-gcc13-py31216-562cbc7-
+
+2026-11-30T07:11:05.7087460Z   enableCrossOsArchive: false
+2026-11-30T07:11:05.7087739Z   fail-on-cache-miss: false
+2026-11-30T07:11:05.7087957Z   lookup-only: false
+2026-11-30T07:11:05.7088144Z env:
+2026-11-30T07:11:05.7088352Z   OMP_NUM_THREADS: 1
+2026-11-30T07:11:05.7088550Z   MKL_NUM_THREADS: 1
+2026-11-30T07:11:05.7088975Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:11:05.7089204Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:11:05.7089431Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:11:05.7089729Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:11:05.7090076Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:05.7090498Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:11:05.7090870Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:05.7091188Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:05.7091515Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:05.7091861Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:11:05.7092147Z ##[endgroup]
+2026-11-30T07:11:05.7872420Z (node:4596) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T07:11:05.7872996Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T07:11:06.0717069Z Cache hit for: tilelang-cpu-gcc13-py312-20f39b9-math-v1
+2026-11-30T07:11:06.0797117Z (node:4596) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T07:11:07.4055507Z Received 0 of 76671375 (0.0%), 0.0 MBs/sec
+2026-11-30T07:11:08.3832862Z Received 76671375 of 76671375 (100.0%), 37.0 MBs/sec
+2026-11-30T07:11:08.3833321Z Cache Size: ~73 MB (76671375 B)
+2026-11-30T07:11:08.3932014Z [command]/usr/bin/tar -xf /home/runner/work/_temp/fc39aad2-1778-42b8-bce8-8ef32a1f1e9c/cache.tzst -P -C /home/runner/work/tilelang/tilelang --use-compress-program unzstd
+2026-11-30T07:11:08.4620426Z Cache restored successfully
+2026-11-30T07:11:08.7379601Z Cache restored from key: tilelang-cpu-gcc13-py312-20f39b9-math-v1
+2026-11-30T07:11:08.7498514Z ##[group]Run git checkout --detach 20f39b93c48fd98b930fac68adfe2b2ccbebebe9
+2026-11-30T07:11:08.7499481Z [36;1mgit checkout --detach 20f39b93c48fd98b930fac68adfe2b2ccbebebe9[0m
+2026-11-30T07:11:08.7500616Z [36;1mcmake -S . -B build -G Ninja -DUSE_CUDA=OFF -DUSE_ROCM=OFF -DUSE_METAL=OFF -DUSE_LLVM=OFF -DUSE_ASCEND=OFF -DUSE_WEBGPU=OFF -DPython_EXECUTABLE="$(command -v python)" -DPython3_EXECUTABLE="$(command -v python)" -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache[0m
+2026-11-30T07:11:08.7501606Z [36;1mcmake --build build -j 4[0m
+2026-11-30T07:11:08.7501967Z [36;1msha256sum build/lib/libtilelang.so > ../reports/baseline-native.sha256[0m
+2026-11-30T07:11:08.7502438Z [36;1mcp build/CMakeCache.txt ../reports/baseline-CMakeCache.txt[0m
+2026-11-30T07:11:08.7526341Z shell: /usr/bin/bash -e {0}
+2026-11-30T07:11:08.7526592Z env:
+2026-11-30T07:11:08.7527095Z   OMP_NUM_THREADS: 1
+2026-11-30T07:11:08.7527349Z   MKL_NUM_THREADS: 1
+2026-11-30T07:11:08.7527655Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:11:08.7527901Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:11:08.7528150Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:11:08.7528502Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:11:08.7529042Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:08.7529423Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:11:08.7529788Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:08.7530135Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:08.7530508Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:08.7530840Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:11:08.7531122Z ##[endgroup]
+2026-11-30T07:11:08.8217330Z Warning: you are leaving 1 commit behind, not connected to
+2026-11-30T07:11:08.8217905Z any of your branches:
+2026-11-30T07:11:08.8218068Z 
+2026-11-30T07:11:08.8218296Z   673e2d2 fix(cpu): keep large local buffers off the native stack
+2026-11-30T07:11:08.8218566Z 
+2026-11-30T07:11:08.8219006Z If you want to keep it by creating a new branch, this may be a good time
+2026-11-30T07:11:08.8219689Z to do so with:
+2026-11-30T07:11:08.8219855Z 
+2026-11-30T07:11:08.8219993Z  git branch <new-branch-name> 673e2d2
+2026-11-30T07:11:08.8220343Z 
+2026-11-30T07:11:08.8229818Z HEAD is now at 20f39b9 [CI] Fix release asset JSON parsing in nightly wheel publishing (#4488)
+2026-11-30T07:11:08.9193603Z -- FindPipCUDAToolkit: using Ninja from /opt/hostedtoolcache/Python/3.12.16/x64/bin/ninja
+2026-11-30T07:11:10.4254230Z -- The C compiler identification is GNU 13.3.0
+2026-11-30T07:11:12.0141052Z -- The CXX compiler identification is GNU 13.3.0
+2026-11-30T07:11:12.0203754Z -- Detecting C compiler ABI info
+2026-11-30T07:11:12.1074152Z -- Detecting C compiler ABI info - done
+2026-11-30T07:11:12.1178360Z -- Check for working C compiler: /usr/bin/cc - skipped
+2026-11-30T07:11:12.1181307Z -- Detecting C compile features
+2026-11-30T07:11:12.1184486Z -- Detecting C compile features - done
+2026-11-30T07:11:12.1285448Z -- Detecting CXX compiler ABI info
+2026-11-30T07:11:12.2092021Z -- Detecting CXX compiler ABI info - done
+2026-11-30T07:11:12.2196807Z -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-11-30T07:11:12.2199508Z -- Detecting CXX compile features
+2026-11-30T07:11:12.2203907Z -- Detecting CXX compile features - done
+2026-11-30T07:11:12.2795741Z -- FindPipCUDAToolkit: pip-installed CUDA toolkit not found
+2026-11-30T07:11:12.3144392Z -- Using ccache: /usr/bin/ccache with base_dir=/home/runner/work/tilelang/tilelang/source
+2026-11-30T07:11:12.3146628Z -- Using TVM source: /home/runner/work/tilelang/tilelang/source/3rdparty/tvm
+2026-11-30T07:11:12.3943410Z -- Found Python3: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python (found version "3.12.16") found components: Interpreter
+2026-11-30T07:11:12.4492276Z -- Find Z3 in path: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/z3
+2026-11-30T07:11:12.4493766Z -- Found Z3 include dir: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/z3/include
+2026-11-30T07:11:12.4494399Z -- Found Z3 library: /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/z3/lib/libz3.so
+2026-11-30T07:11:12.4535318Z -- Forbidding undefined symbols in shared library, using -Wl,--no-undefined on platform Linux
+2026-11-30T07:11:12.5087441Z -- Build with RPC support...
+2026-11-30T07:11:12.5087790Z -- Build Alloc alignment set to 64
+2026-11-30T07:11:12.5088236Z -- CMAKE_C_COMPILER_LAUNCHER already defined.  Not using ccache.
+2026-11-30T07:11:12.5145418Z -- Build with contrib.random
+2026-11-30T07:11:12.5146989Z -- Build with contrib.sort
+2026-11-30T07:11:12.5162947Z -- Git found: /usr/bin/git
+2026-11-30T07:11:12.5179325Z -- Found TVM_GIT_COMMIT_HASH=de131ae4dc0186e9046ff3619289212ee1556937
+2026-11-30T07:11:12.5197553Z -- Found TVM_GIT_COMMIT_TIME=2026-11-24 12:04:57 +0800
+2026-11-30T07:11:12.5294350Z -- Detected target triple: x86_64-linux-gnu
+2026-11-30T07:11:12.5394045Z -- Setting C++ macro TVM_FFI_USE_LIBBACKTRACE - 1
+2026-11-30T07:11:12.5394563Z -- Setting C++ macro TVM_FFI_BACKTRACE_ON_SEGFAULT - 1
+2026-11-30T07:11:12.5405742Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-11-30T07:11:12.9474543Z -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+2026-11-30T07:11:12.9482185Z -- Found Threads: TRUE
+2026-11-30T07:11:12.9485152Z -- Build with thread support...
+2026-11-30T07:11:13.0535156Z -- Found Python: /opt/hostedtoolcache/Python/3.12.16/x64/bin/python (found version "3.12.16") found components: Interpreter Development.Module
+2026-11-30T07:11:13.0735250Z -- Configuring done (4.2s)
+2026-11-30T07:11:13.1811564Z CMake Warning (unused-cli):
+2026-11-30T07:11:13.1812015Z -- Generating done (0.1s)
+2026-11-30T07:11:13.1812375Z   Manually-specified variables were not used by the project:
+2026-11-30T07:11:13.1812612Z 
+2026-11-30T07:11:13.1812728Z     USE_WEBGPU
+2026-11-30T07:11:13.1812867Z 
+2026-11-30T07:11:13.1812906Z 
+2026-11-30T07:11:13.1815477Z -- Build files have been written to: /home/runner/work/tilelang/tilelang/source/build
+2026-11-30T07:11:13.2867537Z [0/2] Re-checking globbed directories...
+2026-11-30T07:11:13.3102703Z [1/693] Creating directories for 'project_libbacktrace'
+2026-11-30T07:11:13.3131451Z [2/693] No download step for 'project_libbacktrace'
+2026-11-30T07:11:13.3170989Z [3/693] No update step for 'project_libbacktrace'
+2026-11-30T07:11:13.3208509Z [4/693] No checkout step for 'project_libbacktrace'
+2026-11-30T07:11:13.3246592Z [5/693] No patch step for 'project_libbacktrace'
+2026-11-30T07:11:13.3431428Z [6/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/builtin_fp16.cc.o
+2026-11-30T07:11:13.7814899Z [7/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/cpu_device_api.cc.o
+2026-11-30T07:11:13.7817894Z [8/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/const_loader_module.cc.o
+2026-11-30T07:11:13.7821235Z [9/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/device_api.cc.o
+2026-11-30T07:11:13.7882033Z [10/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/bcast_session.cc.o
+2026-11-30T07:11:13.7885789Z [11/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/builtin.cc.o
+2026-11-30T07:11:13.7939965Z [12/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/loader.cc.o
+2026-11-30T07:11:13.7941415Z [13/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/process_session.cc.o
+2026-11-30T07:11:13.7942443Z [14/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/disco_worker.cc.o
+2026-11-30T07:11:13.7978174Z [15/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/session.cc.o
+2026-11-30T07:11:13.7991296Z [16/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/threaded_session.cc.o
+2026-11-30T07:11:13.8007585Z [17/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/file_utils.cc.o
+2026-11-30T07:11:13.8049069Z [18/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/logging.cc.o
+2026-11-30T07:11:13.8062733Z [19/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/memory/memory_manager.cc.o
+2026-11-30T07:11:13.8069972Z [20/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/nvtx.cc.o
+2026-11-30T07:11:13.8070818Z [21/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/module.cc.o
+2026-11-30T07:11:13.8079285Z [22/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/regex.cc.o
+2026-11-30T07:11:13.8112179Z [23/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/tensor.cc.o
+2026-11-30T07:11:13.8132158Z [24/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/static_library.cc.o
+2026-11-30T07:11:13.8155141Z [25/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/threading_backend.cc.o
+2026-11-30T07:11:13.8192027Z [26/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/timer.cc.o
+2026-11-30T07:11:13.8196456Z [27/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/attn_backend.cc.o
+2026-11-30T07:11:13.8239735Z [28/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/thread_pool.cc.o
+2026-11-30T07:11:13.8259851Z [29/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/builtin.cc.o
+2026-11-30T07:11:13.8269655Z [30/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/bytecode.cc.o
+2026-11-30T07:11:13.8279969Z [31/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/executable.cc.o
+2026-11-30T07:11:13.8292369Z [32/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/kv_state.cc.o
+2026-11-30T07:11:13.8326103Z [33/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/paged_kv_cache.cc.o
+2026-11-30T07:11:13.8332001Z [34/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/rnn_state.cc.o
+2026-11-30T07:11:13.8372644Z [35/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/vm.cc.o
+2026-11-30T07:11:13.8389799Z [36/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/tensor_cache_support.cc.o
+2026-11-30T07:11:13.8412879Z [37/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/workspace_pool.cc.o
+2026-11-30T07:11:13.8416095Z [38/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/vm/lm_support.cc.o
+2026-11-30T07:11:13.8448250Z [39/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_channel.cc.o
+2026-11-30T07:11:13.8460714Z [40/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_device_api.cc.o
+2026-11-30T07:11:13.8497493Z [41/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_endpoint.cc.o
+2026-11-30T07:11:13.8504799Z [42/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_event_impl.cc.o
+2026-11-30T07:11:13.8525753Z [43/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_local_session.cc.o
+2026-11-30T07:11:13.8561779Z [44/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_pipe_impl.cc.o
+2026-11-30T07:11:13.8603167Z [45/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_server_env.cc.o
+2026-11-30T07:11:13.8636473Z [46/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_session.cc.o
+2026-11-30T07:11:13.9307704Z [47/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_socket_impl.cc.o
+2026-11-30T07:11:13.9311344Z [48/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/disco/distributed/socket_session.cc.o
+2026-11-30T07:11:13.9346154Z [49/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/testing.cc.o
+2026-11-30T07:11:13.9382090Z [50/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/contrib/sort/sort.cc.o
+2026-11-30T07:11:13.9415508Z [51/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/__/__/src/runtime/logging.cc.o
+2026-11-30T07:11:13.9630903Z [52/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/rpc/rpc_module.cc.o
+2026-11-30T07:11:13.9802510Z [53/693] Building CXX object tvm/CMakeFiles/tvm_runtime_objs.dir/src/runtime/contrib/random/random.cc.o
+2026-11-30T07:11:14.9387803Z [54/693] Cythoning tilelang/ascend/torch_npu_exchange.pyx
+2026-11-30T07:11:14.9889616Z [55/693] Cythoning tilelang/jit/adapter/cython/cython_wrapper.pyx
+2026-11-30T07:11:14.9961666Z [56/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/analyzer.cc.o
+2026-11-30T07:11:15.0019914Z [57/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/bound_deducer.cc.o
+2026-11-30T07:11:15.0077020Z [58/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/canonical_simplify.cc.o
+2026-11-30T07:11:15.0129650Z [59/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/conjunctive_normal_form.cc.o
+2026-11-30T07:11:15.0185106Z [60/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/const_int_bound.cc.o
+2026-11-30T07:11:15.0228938Z [61/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/constraint_extract.cc.o
+2026-11-30T07:11:15.0283104Z [62/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/detect_linear_equation.cc.o
+2026-11-30T07:11:15.0339115Z [63/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/domain_touched.cc.o
+2026-11-30T07:11:15.0394311Z [64/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/int_constraints.cc.o
+2026-11-30T07:11:15.0459094Z [65/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/int_set.cc.o
+2026-11-30T07:11:15.0491213Z [66/693] Cythoning tilelang/jit/adapter/pto/cython_wrapper.pyx
+2026-11-30T07:11:15.0512812Z [67/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/ir_mutator_with_analyzer.cc.o
+2026-11-30T07:11:15.0542507Z [68/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/ir_visitor_with_analyzer.cc.o
+2026-11-30T07:11:15.0581577Z [69/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/iter_affine_map.cc.o
+2026-11-30T07:11:15.0592967Z [70/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/modular_set.cc.o
+2026-11-30T07:11:15.0633960Z [71/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/narrow_predicate_expression.cc.o
+2026-11-30T07:11:15.0652610Z [72/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/presburger_set.cc.o
+2026-11-30T07:11:15.0700915Z [73/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/scalable_expression.cc.o
+2026-11-30T07:11:15.0704416Z [74/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/rewrite_simplify.cc.o
+2026-11-30T07:11:15.0747260Z [75/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/solve_linear_equation.cc.o
+2026-11-30T07:11:15.0757122Z [76/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/solve_linear_inequality.cc.o
+2026-11-30T07:11:15.0794096Z [77/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/unwrap_vector_expr.cc.o
+2026-11-30T07:11:15.0809796Z [78/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/arith/transitive_comparison_analyzer.cc.o
+2026-11-30T07:11:15.0832317Z [79/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/analysis.cc.o
+2026-11-30T07:11:15.0862174Z [80/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/apply_pass_to_function.cc.o
+2026-11-30T07:11:15.0870968Z [81/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/attrs.cc.o
+2026-11-30T07:11:15.0912105Z [82/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/diagnostic.cc.o
+2026-11-30T07:11:15.0929738Z [83/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/env_func.cc.o
+2026-11-30T07:11:15.0954408Z [84/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/expr.cc.o
+2026-11-30T07:11:15.0986718Z [85/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/function.cc.o
+2026-11-30T07:11:15.1001053Z [86/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/global_info.cc.o
+2026-11-30T07:11:15.1025204Z [87/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/global_var_supply.cc.o
+2026-11-30T07:11:15.1065450Z [88/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/instrument.cc.o
+2026-11-30T07:11:15.1081388Z [89/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/module.cc.o
+2026-11-30T07:11:15.1112284Z [90/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/name_supply.cc.o
+2026-11-30T07:11:15.1121189Z [91/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/op.cc.o
+2026-11-30T07:11:15.1157957Z [92/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/replace_global_vars.cc.o
+2026-11-30T07:11:15.1169909Z [93/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/repr.cc.o
+2026-11-30T07:11:15.1206356Z [94/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/script_printer.cc.o
+2026-11-30T07:11:15.1210150Z [95/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/serialization.cc.o
+2026-11-30T07:11:15.1251775Z [96/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/source_map.cc.o
+2026-11-30T07:11:15.1259412Z [97/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/structural_equal.cc.o
+2026-11-30T07:11:15.1303379Z [98/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/structural_hash.cc.o
+2026-11-30T07:11:15.1311679Z [99/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/transform.cc.o
+2026-11-30T07:11:15.1352236Z [100/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/type.cc.o
+2026-11-30T07:11:15.1354650Z [101/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/ir/type_functor.cc.o
+2026-11-30T07:11:15.1390208Z [102/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/collect_call_map.cc.o
+2026-11-30T07:11:15.1400332Z [103/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/analysis.cc.o
+2026-11-30T07:11:15.1440079Z [104/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/computable_at_compile_time.cc.o
+2026-11-30T07:11:15.1457636Z [105/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/detect_recursion.cc.o
+2026-11-30T07:11:15.1465889Z [106/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/graph_partitioner.cc.o
+2026-11-30T07:11:15.1500126Z [107/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/layout_transformation.cc.o
+2026-11-30T07:11:15.1515778Z [108/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/shape_analysis.cc.o
+2026-11-30T07:11:15.1549674Z [109/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/struct_info_analysis.cc.o
+2026-11-30T07:11:15.1575093Z [110/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/tir_op_pattern_kind.cc.o
+2026-11-30T07:11:15.1585984Z [111/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/udchain.cc.o
+2026-11-30T07:11:15.1625025Z [112/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/well_formed.cc.o
+2026-11-30T07:11:15.1668116Z [113/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/analysis/var2value.cc.o
+2026-11-30T07:11:15.1675822Z [114/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/adreno/annotate_custom_storage.cc.o
+2026-11-30T07:11:15.1712749Z [115/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/adreno/fold_vdevice_scope_change.cc.o
+2026-11-30T07:11:15.1730528Z [116/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/contrib/utils.cc.o
+2026-11-30T07:11:15.1751791Z [117/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/pattern_registry.cc.o
+2026-11-30T07:11:15.1790665Z [118/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/task_extraction.cc.o
+2026-11-30T07:11:15.1795676Z [119/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/vm/codegen_vm.cc.o
+2026-11-30T07:11:15.1842374Z [120/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/vm/codegen_vm_tir.cc.o
+2026-11-30T07:11:15.1844914Z [121/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/vm/exec_builder.cc.o
+2026-11-30T07:11:15.1892482Z [122/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/vm/vm_shape_lower.cc.o
+2026-11-30T07:11:15.1902671Z [123/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/backend/vm/lower_runtime_builtin.cc.o
+2026-11-30T07:11:15.1932643Z [124/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/axis_group_graph.cc.o
+2026-11-30T07:11:15.1949859Z [125/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/global_info.cc.o
+2026-11-30T07:11:15.1980236Z [126/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/struct_info.cc.o
+2026-11-30T07:11:15.2002154Z [127/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/transform/legalize_redistribute.cc.o
+2026-11-30T07:11:15.2039662Z [128/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/transform/lower_distir.cc.o
+2026-11-30T07:11:15.2062241Z [129/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/transform/lower_global_view_to_local_view.cc.o
+2026-11-30T07:11:15.2096205Z [130/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/transform/propagate_sharding.cc.o
+2026-11-30T07:11:15.2098520Z [131/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/distributed/transform/utils.cc.o
+2026-11-30T07:11:15.2144130Z [132/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/block_builder.cc.o
+2026-11-30T07:11:15.2151734Z [133/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/binding_rewrite.cc.o
+2026-11-30T07:11:15.2192927Z [134/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/dataflow_block_rewriter.cc.o
+2026-11-30T07:11:15.2235904Z [135/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/dataflow_expr_rewriter.cc.o
+2026-11-30T07:11:15.2252644Z [136/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/dataflow_matcher.cc.o
+2026-11-30T07:11:15.2289992Z [137/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/dataflow_pattern.cc.o
+2026-11-30T07:11:15.2301945Z [138/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/dataflow_pattern_functor.cc.o
+2026-11-30T07:11:15.2331512Z [139/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/emit_te.cc.o
+2026-11-30T07:11:15.2372758Z [140/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/expr_functor.cc.o
+2026-11-30T07:11:15.2380587Z [141/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/expr.cc.o
+2026-11-30T07:11:15.2433686Z [142/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/py_expr_functor.cc.o
+2026-11-30T07:11:15.2436763Z [143/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/struct_info.cc.o
+2026-11-30T07:11:15.2477124Z [144/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/struct_info_functor.cc.o
+2026-11-30T07:11:15.2480827Z [145/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/tir_pattern.cc.o
+2026-11-30T07:11:15.2526812Z [146/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/transform.cc.o
+2026-11-30T07:11:15.2535610Z [147/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/ir/type.cc.o
+2026-11-30T07:11:15.2574511Z [148/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/binary.cc.o
+2026-11-30T07:11:15.2577763Z [149/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/ccl/ccl.cc.o
+2026-11-30T07:11:15.2610171Z [150/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/ccl.cc.o
+2026-11-30T07:11:15.2641418Z [151/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/distributed.cc.o
+2026-11-30T07:11:15.2649398Z [152/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/linear_algebra.cc.o
+2026-11-30T07:11:15.2693171Z [153/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/manipulate.cc.o
+2026-11-30T07:11:15.2701970Z [154/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/nn.cc.o
+2026-11-30T07:11:15.2718169Z [155/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/op.cc.o
+2026-11-30T07:11:15.2753572Z [156/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/statistical.cc.o
+2026-11-30T07:11:15.2756269Z [157/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/unary.cc.o
+2026-11-30T07:11:15.2802386Z [158/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/distributed/utils.cc.o
+2026-11-30T07:11:15.2812521Z [159/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/image/resize.cc.o
+2026-11-30T07:11:15.2841470Z [160/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/memory/view.cc.o
+2026-11-30T07:11:15.2865653Z [161/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/nn/attention.cc.o
+2026-11-30T07:11:15.2892902Z [162/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/nn/convolution.cc.o
+2026-11-30T07:11:15.2937422Z [163/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/nn/nn.cc.o
+2026-11-30T07:11:15.2940430Z [164/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/nn/pooling.cc.o
+2026-11-30T07:11:15.2985781Z [165/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/op_common.cc.o
+2026-11-30T07:11:15.3002454Z [166/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/op.cc.o
+2026-11-30T07:11:15.3041594Z [167/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/binary.cc.o
+2026-11-30T07:11:15.3046153Z [168/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/create.cc.o
+2026-11-30T07:11:15.3091548Z [169/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/datatype.cc.o
+2026-11-30T07:11:15.3095995Z [170/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/grad.cc.o
+2026-11-30T07:11:15.3145359Z [171/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/inspect.cc.o
+2026-11-30T07:11:15.3148500Z [172/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/index.cc.o
+2026-11-30T07:11:15.3194125Z [173/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/linear_algebra.cc.o
+2026-11-30T07:11:15.3225463Z [174/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/manipulate.cc.o
+2026-11-30T07:11:15.3246028Z [175/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/qdq.cc.o
+2026-11-30T07:11:15.3265358Z [176/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/sampling.cc.o
+2026-11-30T07:11:15.3300285Z [177/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/search.cc.o
+2026-11-30T07:11:15.3303395Z [178/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/set.cc.o
+2026-11-30T07:11:15.3352076Z [179/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/sorting.cc.o
+2026-11-30T07:11:15.3354997Z [180/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/statistical.cc.o
+2026-11-30T07:11:15.3400330Z [181/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/ternary.cc.o
+2026-11-30T07:11:15.3403260Z [182/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/tensor/unary.cc.o
+2026-11-30T07:11:15.3450344Z [183/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/vision/multibox_transform_loc.cc.o
+2026-11-30T07:11:15.3453529Z [184/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/vision/nms.cc.o
+2026-11-30T07:11:15.3502043Z [185/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/vision/roi_align.cc.o
+2026-11-30T07:11:15.3505386Z [186/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/op/vision/roi_pool.cc.o
+2026-11-30T07:11:15.3546102Z [187/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/builder/distributed.cc.o
+2026-11-30T07:11:15.3557870Z [188/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/builder/frame.cc.o
+2026-11-30T07:11:15.3589722Z [189/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/builder/ir.cc.o
+2026-11-30T07:11:15.3619649Z [190/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/binding.cc.o
+2026-11-30T07:11:15.3626202Z [191/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/call.cc.o
+2026-11-30T07:11:15.3671184Z [192/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/distributed.cc.o
+2026-11-30T07:11:15.3673792Z [193/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/expr.cc.o
+2026-11-30T07:11:15.3713250Z [194/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/region.cc.o
+2026-11-30T07:11:15.3729757Z [195/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/function.cc.o
+2026-11-30T07:11:15.3767059Z [196/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/struct_info.cc.o
+2026-11-30T07:11:15.3773596Z [197/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/tir.cc.o
+2026-11-30T07:11:15.3810217Z [198/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/script/printer/type.cc.o
+2026-11-30T07:11:15.3829568Z [199/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/testing/transform.cc.o
+2026-11-30T07:11:15.3851481Z [200/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/training/utils.cc.o
+2026-11-30T07:11:15.3879617Z [201/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/adjust_matmul_order.cc.o
+2026-11-30T07:11:15.3891105Z [202/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/allocate_workspace.cc.o
+2026-11-30T07:11:15.3924192Z [203/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/alter_op_impl.cc.o
+2026-11-30T07:11:15.3926981Z [204/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/annotate_tir_op_pattern.cc.o
+2026-11-30T07:11:15.3970245Z [205/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/attach_attr_layout_free_buffers.cc.o
+2026-11-30T07:11:15.3973068Z [206/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/attach_global_symbol.cc.o
+2026-11-30T07:11:15.4019154Z [207/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/bind_params.cc.o
+2026-11-30T07:11:15.4022300Z [208/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/bind_symbolic_vars.cc.o
+2026-11-30T07:11:15.4066825Z [209/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/bundle_model_params.cc.o
+2026-11-30T07:11:15.4070685Z [210/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/call_tir_rewrite.cc.o
+2026-11-30T07:11:15.4114290Z [211/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/canonicalize_bindings.cc.o
+2026-11-30T07:11:15.4122409Z [212/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/combine_parallel_matmul.cc.o
+2026-11-30T07:11:15.4162460Z [213/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/compute_prim_value.cc.o
+2026-11-30T07:11:15.4172043Z [214/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/convert_dataflow.cc.o
+2026-11-30T07:11:15.4209855Z [215/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/convert_layout.cc.o
+2026-11-30T07:11:15.4236315Z [216/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/dataflow_inplace.cc.o
+2026-11-30T07:11:15.4244361Z [217/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/dead_code_elimination.cc.o
+2026-11-30T07:11:15.4283263Z [218/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/eliminate_common_subexpr.cc.o
+2026-11-30T07:11:15.4286312Z [219/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/decompose_ops.cc.o
+2026-11-30T07:11:15.4328479Z [220/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/expand_matmul_of_sum.cc.o
+2026-11-30T07:11:15.4333641Z [221/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/expand_tuple_arguments.cc.o
+2026-11-30T07:11:15.4376591Z [222/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/fold_constant.cc.o
+2026-11-30T07:11:15.4402195Z [223/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/fuse_ops.cc.o
+2026-11-30T07:11:15.4444092Z [224/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/fuse_tir.cc.o
+2026-11-30T07:11:15.4447979Z [225/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/gradient.cc.o
+2026-11-30T07:11:15.4482206Z [226/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/infer_amp_utils.cc.o
+2026-11-30T07:11:15.4490865Z [227/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/gradient_simplifier.cc.o
+2026-11-30T07:11:15.4532422Z [228/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/infer_layout_utils.cc.o
+2026-11-30T07:11:15.4542009Z [229/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/inline_functions.cc.o
+2026-11-30T07:11:15.4574369Z [230/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/kill_after_last_use.cc.o
+2026-11-30T07:11:15.4595213Z [231/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/lambda_lift.cc.o
+2026-11-30T07:11:15.4640142Z [232/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/lazy_transform_params.cc.o
+2026-11-30T07:11:15.4648109Z [233/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/legalize_ops.cc.o
+2026-11-30T07:11:15.4663341Z [234/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/lift_transform_params.cc.o
+2026-11-30T07:11:15.4700994Z [235/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/lower_alloc_tensor.cc.o
+2026-11-30T07:11:15.4704324Z [236/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/merge_composite_functions.cc.o
+2026-11-30T07:11:15.4745402Z [237/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/normalize.cc.o
+2026-11-30T07:11:15.4771481Z [238/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/meta_schedule.cc.o
+2026-11-30T07:11:15.4794130Z [239/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/realize_vdevice.cc.o
+2026-11-30T07:11:15.4810153Z [240/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/remove_purity_checking.cc.o
+2026-11-30T07:11:15.4846392Z [241/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/remove_unused_outputs.cc.o
+2026-11-30T07:11:15.4849772Z [242/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/remove_unused_parameters.cc.o
+2026-11-30T07:11:15.4894013Z [243/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/reorder_permute_dims_after_concat.cc.o
+2026-11-30T07:11:15.4901815Z [244/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/reorder_take_after_matmul.cc.o
+2026-11-30T07:11:15.4930765Z [245/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/replace_global_vars.cc.o
+2026-11-30T07:11:15.4962516Z [246/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/rewrite_cuda_graph.cc.o
+2026-11-30T07:11:15.4971564Z [247/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/rewrite_dataflow_reshape.cc.o
+2026-11-30T07:11:15.5009776Z [248/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/run_codegen.cc.o
+2026-11-30T07:11:15.5023982Z [249/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/specialize_primfunc_based_on_callsite.cc.o
+2026-11-30T07:11:15.5073814Z [250/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/split_layout_rewrite_preproc.cc.o
+2026-11-30T07:11:15.5082723Z [251/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/split_call_tir_by_pattern.cc.o
+2026-11-30T07:11:15.5118938Z [252/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/static_plan_block_memory.cc.o
+2026-11-30T07:11:15.5150799Z [253/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/to_mixed_precision.cc.o
+2026-11-30T07:11:15.5156395Z [254/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/to_non_dataflow.cc.o
+2026-11-30T07:11:15.5189072Z [255/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/topological_sort.cc.o
+2026-11-30T07:11:15.5201836Z [256/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/update_param_struct_info.cc.o
+2026-11-30T07:11:15.5233218Z [257/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/update_vdevice.cc.o
+2026-11-30T07:11:15.5240901Z [258/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/transform/utils.cc.o
+2026-11-30T07:11:15.5279722Z [259/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/calculate_allocated_memory.cc.o
+2026-11-30T07:11:15.5284517Z [260/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/relax/utils.cc.o
+2026-11-30T07:11:15.5329414Z [261/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/estimate_flops.cc.o
+2026-11-30T07:11:15.5331810Z [262/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/find_anchor_sblock.cc.o
+2026-11-30T07:11:15.5372031Z [263/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/is_pure_function.cc.o
+2026-11-30T07:11:15.5377164Z [264/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/identify_memcpy.cc.o
+2026-11-30T07:11:15.5418264Z [265/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/sblock_access_region_detector.cc.o
+2026-11-30T07:11:15.5423883Z [266/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/oob_checker.cc.o
+2026-11-30T07:11:15.5469673Z [267/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/sblock_buffer_access_lca_detector.cc.o
+2026-11-30T07:11:15.5473469Z [268/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/analysis/verify_gpu_code.cc.o
+2026-11-30T07:11:15.5513066Z [269/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/backend/adreno/texture_flatten.cc.o
+2026-11-30T07:11:15.5517984Z [270/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/backend/adreno/inject_texture_alloc.cc.o
+2026-11-30T07:11:15.5562709Z [271/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/data_layout.cc.o
+2026-11-30T07:11:15.5585499Z [272/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/arg_info.cc.o
+2026-11-30T07:11:15.5619858Z [273/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/builder/builder.cc.o
+2026-11-30T07:11:15.5659822Z [274/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/cost_model/cost_model.cc.o
+2026-11-30T07:11:15.5685907Z [275/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/database/database.cc.o
+2026-11-30T07:11:15.5690999Z [276/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/database/database_utils.cc.o
+2026-11-30T07:11:15.5731670Z [277/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/database/memory_database.cc.o
+2026-11-30T07:11:15.5744305Z [278/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/database/json_database.cc.o
+2026-11-30T07:11:15.5774480Z [279/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/database/ordered_union_database.cc.o
+2026-11-30T07:11:15.5800366Z [280/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/database/schedule_fn_database.cc.o
+2026-11-30T07:11:15.5823161Z [281/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/database/union_database.cc.o
+2026-11-30T07:11:15.5850677Z [282/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/extracted_task.cc.o
+2026-11-30T07:11:15.5875065Z [283/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/feature_extractor/feature_extractor.cc.o
+2026-11-30T07:11:15.5914624Z [284/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/feature_extractor/per_store_feature.cc.o
+2026-11-30T07:11:15.5930005Z [285/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/measure_callback/add_to_database.cc.o
+2026-11-30T07:11:15.5967146Z [286/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/measure_callback/measure_callback.cc.o
+2026-11-30T07:11:15.5981537Z [287/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/measure_callback/remove_build_artifact.cc.o
+2026-11-30T07:11:15.6015339Z [288/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/measure_callback/update_cost_model.cc.o
+2026-11-30T07:11:15.6032087Z [289/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/module_equality.cc.o
+2026-11-30T07:11:15.6054787Z [290/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/mutator/mutate_compute_location.cc.o
+2026-11-30T07:11:15.6090252Z [291/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/mutator/mutate_parallel.cc.o
+2026-11-30T07:11:15.6095401Z [292/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/mutator/mutate_thread_binding.cc.o
+2026-11-30T07:11:15.6136460Z [293/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/mutator/mutate_unroll.cc.o
+2026-11-30T07:11:15.6147078Z [294/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/mutator/mutate_tile_size.cc.o
+2026-11-30T07:11:15.6180720Z [295/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/mutator/mutator.cc.o
+2026-11-30T07:11:15.6207493Z [296/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/disallow_async_strided_mem_copy.cc.o
+2026-11-30T07:11:15.6232989Z [297/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/disallow_dynamic_loop.cc.o
+2026-11-30T07:11:15.6256521Z [298/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/postproc.cc.o
+2026-11-30T07:11:15.6287767Z [299/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/rewrite_cooperative_fetch.cc.o
+2026-11-30T07:11:15.6312934Z [300/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/rewrite_layout.cc.o
+2026-11-30T07:11:15.6341821Z [301/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/rewrite_parallel_vectorize_unroll.cc.o
+2026-11-30T07:11:15.6365692Z [302/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/rewrite_reduction_block.cc.o
+2026-11-30T07:11:15.6411698Z [303/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/rewrite_tensorize.cc.o
+2026-11-30T07:11:15.6423883Z [304/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/rewrite_unbound_block.cc.o
+2026-11-30T07:11:15.6463736Z [305/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/verify_gpu_code.cc.o
+2026-11-30T07:11:15.6475227Z [306/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/postproc/verify_vtcm_limit.cc.o
+2026-11-30T07:11:15.6512899Z [307/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/profiler.cc.o
+2026-11-30T07:11:15.6536449Z [308/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/runner/runner.cc.o
+2026-11-30T07:11:15.6556572Z [309/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule/cpu/winograd.cc.o
+2026-11-30T07:11:15.6590544Z [310/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule/cuda/thread_bind.cc.o
+2026-11-30T07:11:15.6597996Z [311/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule/cuda/winograd.cc.o
+2026-11-30T07:11:15.6629726Z [312/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule/generic/winograd.cc.o
+2026-11-30T07:11:15.6659660Z [313/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/add_rfactor.cc.o
+2026-11-30T07:11:15.6673402Z [314/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/apply_custom_rule.cc.o
+2026-11-30T07:11:15.6710258Z [315/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/auto_bind.cc.o
+2026-11-30T07:11:15.6716486Z [316/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/auto_inline.cc.o
+2026-11-30T07:11:15.6755620Z [317/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/cross_thread_reduction.cc.o
+2026-11-30T07:11:15.6778251Z [318/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/multi_level_tiling.cc.o
+2026-11-30T07:11:15.6812792Z [319/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/multi_level_tiling_tensor_core.cc.o
+2026-11-30T07:11:15.6833004Z [320/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/multi_level_tiling_wide_vector.cc.o
+2026-11-30T07:11:15.6871935Z [321/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/multi_level_tiling_with_intrin.cc.o
+2026-11-30T07:11:15.6875508Z [322/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/parallel_vectorize_unroll.cc.o
+2026-11-30T07:11:15.6928596Z [323/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/random_compute_location.cc.o
+2026-11-30T07:11:15.6932561Z [324/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/schedule_rule/schedule_rule.cc.o
+2026-11-30T07:11:15.6983691Z [325/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/search_strategy/replay_func.cc.o
+2026-11-30T07:11:15.6986984Z [326/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/search_strategy/evolutionary_search.cc.o
+2026-11-30T07:11:15.7026041Z [327/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/search_strategy/replay_trace.cc.o
+2026-11-30T07:11:15.7049918Z [328/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/search_strategy/search_strategy.cc.o
+2026-11-30T07:11:15.7077412Z [329/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/space_generator/post_order_apply.cc.o
+2026-11-30T07:11:15.7122424Z [330/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/space_generator/schedule_fn.cc.o
+2026-11-30T07:11:15.7141301Z [331/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/space_generator/space_generator.cc.o
+2026-11-30T07:11:15.7173031Z [332/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/space_generator/space_generator_union.cc.o
+2026-11-30T07:11:15.7191261Z [333/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/task_scheduler/gradient_based.cc.o
+2026-11-30T07:11:15.7224700Z [334/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/task_scheduler/round_robin.cc.o
+2026-11-30T07:11:15.7252682Z [335/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/task_scheduler/task_scheduler.cc.o
+2026-11-30T07:11:15.7277071Z [336/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/trace_apply.cc.o
+2026-11-30T07:11:15.7311883Z [337/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/meta_schedule/tune_context.cc.o
+2026-11-30T07:11:15.7332109Z [338/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/sblock_dependence_info.cc.o
+2026-11-30T07:11:15.7357342Z [339/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/sblock_scope.cc.o
+2026-11-30T07:11:15.7391610Z [340/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/analysis/layout.cc.o
+2026-11-30T07:11:15.7409621Z [341/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/analysis/analysis.cc.o
+2026-11-30T07:11:15.7444011Z [342/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/analysis/reducer.cc.o
+2026-11-30T07:11:15.7452491Z [343/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/analysis/verify.cc.o
+2026-11-30T07:11:15.7500538Z [344/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/concrete_schedule.cc.o
+2026-11-30T07:11:15.7503587Z [345/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/error.cc.o
+2026-11-30T07:11:15.7677624Z [346/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/instruction.cc.o
+2026-11-30T07:11:15.7678696Z [347/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/ir_comparator.cc.o
+2026-11-30T07:11:15.7679596Z [348/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/annotate.cc.o
+2026-11-30T07:11:15.7680274Z [349/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/annotate_buffer_access.cc.o
+2026-11-30T07:11:15.7680989Z [350/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/block_annotate.cc.o
+2026-11-30T07:11:15.7714636Z [351/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/blockize_tensorize.cc.o
+2026-11-30T07:11:15.7726656Z [352/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/cache_index.cc.o
+2026-11-30T07:11:15.7767017Z [353/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/cache_index_helpers.cc.o
+2026-11-30T07:11:15.7791579Z [354/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/cache_read_write.cc.o
+2026-11-30T07:11:15.7830843Z [355/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/compute_at.cc.o
+2026-11-30T07:11:15.7845480Z [356/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/compute_inline.cc.o
+2026-11-30T07:11:15.7884884Z [357/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/for_kind.cc.o
+2026-11-30T07:11:15.7891415Z [358/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/decompose_padding.cc.o
+2026-11-30T07:11:15.7929835Z [359/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/get_block_loop.cc.o
+2026-11-30T07:11:15.7945916Z [360/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/hide_buffer_access.cc.o
+2026-11-30T07:11:15.8002113Z [361/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/layout_transformation.cc.o
+2026-11-30T07:11:15.8019749Z [362/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/loop_transformation.cc.o
+2026-11-30T07:11:15.8059300Z [363/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/pad_einsum.cc.o
+2026-11-30T07:11:15.8080653Z [364/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/read_write_at.cc.o
+2026-11-30T07:11:15.8119186Z [365/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/reduction.cc.o
+2026-11-30T07:11:15.8134686Z [366/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/reorder_block_iter_var.cc.o
+2026-11-30T07:11:15.8166702Z [367/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/rolling_buffer.cc.o
+2026-11-30T07:11:15.8193626Z [368/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/primitive/sampling.cc.o
+2026-11-30T07:11:15.8232630Z [369/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/schedule.cc.o
+2026-11-30T07:11:15.8253167Z [370/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/state.cc.o
+2026-11-30T07:11:15.8291813Z [371/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/trace.cc.o
+2026-11-30T07:11:15.8304976Z [372/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/traced_schedule.cc.o
+2026-11-30T07:11:15.8350117Z [373/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/schedule/transform.cc.o
+2026-11-30T07:11:15.8353629Z [374/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/annotate_irregular_loop.cc.o
+2026-11-30T07:11:15.8391072Z [375/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/canonicalize_loop.cc.o
+2026-11-30T07:11:15.8402057Z [376/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/bound_checker.cc.o
+2026-11-30T07:11:15.8442904Z [377/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/compact_buffer_region.cc.o
+2026-11-30T07:11:15.8444123Z In file included from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/s_tir/transform/compact_buffer_region.cc:32:
+2026-11-30T07:11:15.8446363Z /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/include/tvm/tirx/stmt_functor.h:154:16: warning: ‘virtual void tvm::tirx::StmtVisitor::VisitBufferDef(const tvm::tirx::Buffer&, bool)’ was hidden [-Woverloaded-virtual=]
+2026-11-30T07:11:15.8447547Z   154 |   virtual void VisitBufferDef(const Buffer& buffer, bool alloc_data);
+2026-11-30T07:11:15.8448064Z       |                ^~~~~~~~~~~~~~
+2026-11-30T07:11:15.8450183Z /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/s_tir/transform/compact_buffer_region.cc:339:8: note:   by ‘void tvm::s_tir::BufferAccessRegionCollector::VisitBufferDef(const tvm::tirx::Var&)’
+2026-11-30T07:11:15.8451115Z   339 |   void VisitBufferDef(const Var& buffer_data) {
+2026-11-30T07:11:15.8451458Z       |        ^~~~~~~~~~~~~~
+2026-11-30T07:11:15.8452013Z [378/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/convert_blocks_to_opaque.cc.o
+2026-11-30T07:11:15.8485705Z [379/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/decorate_device_scope.cc.o
+2026-11-30T07:11:15.8495931Z [380/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/default_gpu_schedule.cc.o
+2026-11-30T07:11:15.8539172Z [381/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/inject_double_buffer.cc.o
+2026-11-30T07:11:15.8551482Z [382/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/hoist_expression.cc.o
+2026-11-30T07:11:15.8591043Z [383/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/inject_permuted_layout.cc.o
+2026-11-30T07:11:15.8596655Z [384/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/inject_ptx_async_copy.cc.o
+2026-11-30T07:11:15.8641109Z [385/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/inject_ptx_ldg32.cc.o
+2026-11-30T07:11:15.8645069Z [386/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/inject_software_pipeline.cc.o
+2026-11-30T07:11:15.8696289Z [387/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lift_thread_binding.cc.o
+2026-11-30T07:11:15.8701625Z [388/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/inject_virtual_thread.cc.o
+2026-11-30T07:11:15.8751988Z [389/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lower_async_dma.cc.o
+2026-11-30T07:11:15.8756442Z [390/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/loop_partition.cc.o
+2026-11-30T07:11:15.8806783Z [391/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lower_cross_thread_reduction.cc.o
+2026-11-30T07:11:15.8809664Z [392/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lower_init_block.cc.o
+2026-11-30T07:11:15.8848615Z [393/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lower_match_buffer.cc.o
+2026-11-30T07:11:15.8869649Z [394/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lower_opaque_block.cc.o
+2026-11-30T07:11:15.8897010Z [395/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lower_thread_allreduce.cc.o
+2026-11-30T07:11:15.8913979Z [396/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/lower_vtcm_alloc.cc.o
+2026-11-30T07:11:15.8951427Z [397/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/manifest_shared_memory_local_stage.cc.o
+2026-11-30T07:11:15.8962988Z [398/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/memhammer_coalesce.cc.o
+2026-11-30T07:11:15.8991689Z [399/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/memhammer_intermediate_stage.cc.o
+2026-11-30T07:11:15.9027553Z [400/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/memhammer_lower_auto_copy.cc.o
+2026-11-30T07:11:15.9037075Z [401/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/memhammer_tensorcore_rewrite.cc.o
+2026-11-30T07:11:15.9078357Z [402/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/plan_update_buffer_allocation_location.cc.o
+2026-11-30T07:11:15.9099670Z [403/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/merge_shared_memory_allocations.cc.o
+2026-11-30T07:11:15.9130074Z [404/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/profile_instrumentation.cc.o
+2026-11-30T07:11:15.9159769Z [405/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/remove_store_undef.cc.o
+2026-11-30T07:11:15.9179722Z [406/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/remove_weight_layout_rewrite_block.cc.o
+2026-11-30T07:11:15.9196432Z [407/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/renew_defs.cc.o
+2026-11-30T07:11:15.9233445Z [408/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/renormalize_split_pattern.cc.o
+2026-11-30T07:11:15.9237045Z [409/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/rewrite_unsafe_select.cc.o
+2026-11-30T07:11:15.9273680Z [410/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/storage_access.cc.o
+2026-11-30T07:11:15.9286600Z [411/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/tensorcore_infer_fragment.cc.o
+2026-11-30T07:11:15.9317270Z [412/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/thread_storage_sync.cc.o
+2026-11-30T07:11:15.9334204Z [413/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/transform_mma_buffer_layout.cc.o
+2026-11-30T07:11:15.9335717Z [414/693] Generating tilelang_deepgemm_heuristics.c
+2026-11-30T07:11:15.9360109Z [415/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/unify_thread_binding.cc.o
+2026-11-30T07:11:15.9382781Z [416/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/ir_builder/base.cc.o
+2026-11-30T07:11:15.9387561Z [417/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/s_tir/transform/using_assume_to_reduce_branches.cc.o
+2026-11-30T07:11:15.9400610Z [418/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/ir_builder/ir/frame.cc.o
+2026-11-30T07:11:15.9423662Z [419/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/ir_builder/ir/ir.cc.o
+2026-11-30T07:11:15.9429451Z [420/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/config.cc.o
+2026-11-30T07:11:15.9464379Z [421/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/doc.cc.o
+2026-11-30T07:11:15.9467708Z [422/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/doc_printer/base_doc_printer.cc.o
+2026-11-30T07:11:15.9470763Z [423/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/doc_printer/python_doc_printer.cc.o
+2026-11-30T07:11:15.9509331Z [424/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/ir/ir.cc.o
+2026-11-30T07:11:15.9514669Z [425/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/ir/misc.cc.o
+2026-11-30T07:11:15.9517067Z [426/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/ir/distributed.cc.o
+2026-11-30T07:11:15.9555466Z [427/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/script/printer/ir_docsifier.cc.o
+2026-11-30T07:11:15.9569809Z [428/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/te/operation/compute_op.cc.o
+2026-11-30T07:11:15.9591517Z [429/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/te/operation/create_primfunc.cc.o
+2026-11-30T07:11:15.9594832Z [430/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/te/operation/extern_op.cc.o
+2026-11-30T07:11:15.9603681Z [431/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/te/operation/graph.cc.o
+2026-11-30T07:11:15.9931229Z [432/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/te/operation/scan_op.cc.o
+2026-11-30T07:11:15.9933749Z [433/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/te/operation/placeholder_op.cc.o
+2026-11-30T07:11:15.9936317Z [434/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/te/tensor.cc.o
+2026-11-30T07:11:15.9967880Z [435/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/check_contains.cc.o
+2026-11-30T07:11:15.9983156Z [436/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/collect_call_map.cc.o
+2026-11-30T07:11:15.9993693Z [437/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/control_flow_graph.cc.o
+2026-11-30T07:11:16.0009568Z [438/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/deep_equal.cc.o
+2026-11-30T07:11:16.0035834Z [439/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/expr_complexity.cc.o
+2026-11-30T07:11:16.0039053Z [440/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/side_effect.cc.o
+2026-11-30T07:11:16.0045560Z [441/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/stmt_finding.cc.o
+2026-11-30T07:11:16.0074661Z [442/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/var_touch.cc.o
+2026-11-30T07:11:16.0085675Z [443/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/var_use_def_analysis.cc.o
+2026-11-30T07:11:16.0089568Z [444/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/verify_memory.cc.o
+2026-11-30T07:11:16.0122009Z [445/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/verify_ssa.cc.o
+2026-11-30T07:11:16.0128926Z [446/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/analysis/verify_well_formed.cc.o
+2026-11-30T07:11:16.0145641Z [447/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/buffer.cc.o
+2026-11-30T07:11:16.0179748Z [448/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/data_type_rewriter.cc.o
+2026-11-30T07:11:16.0202003Z [449/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/expr_functor.cc.o
+2026-11-30T07:11:16.0213516Z [450/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/function.cc.o
+2026-11-30T07:11:16.0216387Z [451/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/expr.cc.o
+2026-11-30T07:11:16.0254397Z [452/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/index_map.cc.o
+2026-11-30T07:11:16.0256854Z [453/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/script/script_complete.cc.o
+2026-11-30T07:11:16.0301063Z [454/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/py_functor.cc.o
+2026-11-30T07:11:16.0309705Z [455/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/specialize.cc.o
+2026-11-30T07:11:16.0317361Z [456/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/stmt.cc.o
+2026-11-30T07:11:16.0350302Z [457/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/tir_visitor_with_path.cc.o
+2026-11-30T07:11:16.0362433Z [458/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/stmt_functor.cc.o
+2026-11-30T07:11:16.0366110Z [459/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/ir/transform.cc.o
+2026-11-30T07:11:16.0402002Z [460/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/op/builtin.cc.o
+2026-11-30T07:11:16.0409966Z [461/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/op/runtime.cc.o
+2026-11-30T07:11:16.0428059Z [462/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/op/op.cc.o
+2026-11-30T07:11:16.0436732Z [463/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/builder/frame.cc.o
+2026-11-30T07:11:16.0437658Z In file included from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/tirx/script/builder/frame.cc:24:
+2026-11-30T07:11:16.0438682Z /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/tirx/script/builder/./utils.h:81:1: warning: "/*" within comment [-Wcomment]
+2026-11-30T07:11:16.0439593Z    81 | /*!
+2026-11-30T07:11:16.0439891Z       |  
+2026-11-30T07:11:16.0481672Z [464/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/printer/buffer.cc.o
+2026-11-30T07:11:16.0485438Z [465/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/printer/block.cc.o
+2026-11-30T07:11:16.0490696Z [466/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/builder/ir.cc.o
+2026-11-30T07:11:16.0491339Z In file included from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/tirx/script/builder/ir.cc:28:
+2026-11-30T07:11:16.0492130Z /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/tirx/script/builder/./utils.h:81:1: warning: "/*" within comment [-Wcomment]
+2026-11-30T07:11:16.0492732Z    81 | /*!
+2026-11-30T07:11:16.0492921Z       |  
+2026-11-30T07:11:16.0535561Z [467/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/printer/for_loop.cc.o
+2026-11-30T07:11:16.0539721Z [468/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/printer/function.cc.o
+2026-11-30T07:11:16.0550014Z [469/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/printer/expr.cc.o
+2026-11-30T07:11:16.0586571Z [470/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/annotate_device_regions.cc.o
+2026-11-30T07:11:16.0597384Z [471/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/printer/ir.cc.o
+2026-11-30T07:11:16.0598588Z [472/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/script/printer/stmt.cc.o
+2026-11-30T07:11:16.0633102Z [473/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/common_subexpr_elim.cc.o
+2026-11-30T07:11:16.0641344Z [474/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/bind_target.cc.o
+2026-11-30T07:11:16.0643592Z [475/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/dtype_conversion.cc.o
+2026-11-30T07:11:16.0678612Z [476/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/flatten_buffer.cc.o
+2026-11-30T07:11:16.0683074Z [477/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/force_narrow_index_to_i32.cc.o
+2026-11-30T07:11:16.0699604Z [478/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/inline_private_functions.cc.o
+2026-11-30T07:11:16.0728998Z [479/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/ir_utils.cc.o
+2026-11-30T07:11:16.0733188Z [480/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/lower_custom_datatypes.cc.o
+2026-11-30T07:11:16.0752159Z [481/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/lower_device_kernel_launch.cc.o
+2026-11-30T07:11:16.0785068Z [482/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/lower_intrin.cc.o
+2026-11-30T07:11:16.0787372Z [483/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/lower_tvm_builtin.cc.o
+2026-11-30T07:11:16.0796978Z [484/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/lower_warp_memory.cc.o
+2026-11-30T07:11:16.0827973Z [485/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/make_packed_api.cc.o
+2026-11-30T07:11:16.0840857Z [486/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/narrow_datatype.cc.o
+2026-11-30T07:11:16.0843267Z [487/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/primfunc_utils.cc.o
+2026-11-30T07:11:16.0874491Z [488/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/remap_thread_axis.cc.o
+2026-11-30T07:11:16.0881907Z [489/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/remove_assume.cc.o
+2026-11-30T07:11:16.0899983Z [490/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/remove_no_op.cc.o
+2026-11-30T07:11:16.0916567Z [491/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/replace_global_vars.cc.o
+2026-11-30T07:11:16.0926223Z [492/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/replace_selected_expr.cc.o
+2026-11-30T07:11:16.0944089Z [493/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/simplify.cc.o
+2026-11-30T07:11:16.0956756Z [494/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/skip_assert.cc.o
+2026-11-30T07:11:16.0971399Z [495/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/split_host_device.cc.o
+2026-11-30T07:11:16.0997890Z [496/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/storage_rewrite.cc.o
+2026-11-30T07:11:16.1009043Z [497/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/tvm_ffi_binder.cc.o
+2026-11-30T07:11:16.1031845Z [498/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/unroll_loop.cc.o
+2026-11-30T07:11:16.1056811Z [499/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/unsupported_dtype_legalize.cc.o
+2026-11-30T07:11:16.1059842Z [500/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/update_pointer_storage_scope.cc.o
+2026-11-30T07:11:16.1076636Z [501/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/tirx/transform/vectorize_loop.cc.o
+2026-11-30T07:11:16.1111627Z [502/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/einsum.cc.o
+2026-11-30T07:11:16.1119275Z [503/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/broadcast.cc.o
+2026-11-30T07:11:16.1121492Z [504/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/elemwise.cc.o
+2026-11-30T07:11:16.1157477Z [505/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/reduction.cc.o
+2026-11-30T07:11:16.1193015Z [506/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/nn.cc.o
+2026-11-30T07:11:16.1195229Z [507/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/transform.cc.o
+2026-11-30T07:11:16.1197568Z [508/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/utils.cc.o
+2026-11-30T07:11:16.1232661Z [509/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/canonicalizer/llvm/arm_aprofile.cc.o
+2026-11-30T07:11:16.1238666Z [510/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/topi/vision.cc.o
+2026-11-30T07:11:16.1240875Z [511/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/canonicalizer/llvm/arm_mprofile.cc.o
+2026-11-30T07:11:16.1275703Z [512/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/canonicalizer/llvm/canonicalize.cc.o
+2026-11-30T07:11:16.1291555Z [513/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/codegen.cc.o
+2026-11-30T07:11:16.1294512Z [514/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/cuda/codegen_cuda.cc.o
+2026-11-30T07:11:16.1316032Z [515/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/cuda/cuda_fallback_module.cc.o
+2026-11-30T07:11:16.1328303Z [516/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/cuda/ptx.cc.o
+2026-11-30T07:11:16.1337871Z [517/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/cuda/intrin_rule_cuda.cc.o
+2026-11-30T07:11:16.1362021Z [518/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/hexagon/hexagon_fallback_module.cc.o
+2026-11-30T07:11:16.1371600Z [519/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/intrin_rule.cc.o
+2026-11-30T07:11:16.1381164Z [520/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/metal/codegen_metal.cc.o
+2026-11-30T07:11:16.1405247Z [521/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/metal/intrin_rule_metal.cc.o
+2026-11-30T07:11:16.1411656Z [522/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/metal/metal_fallback_module.cc.o
+2026-11-30T07:11:16.1432122Z [523/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/opencl/codegen_opencl.cc.o
+2026-11-30T07:11:16.1444173Z [524/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/opencl/intrin_rule_opencl.cc.o
+2026-11-30T07:11:16.1452635Z [525/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/opencl/opencl_fallback_module.cc.o
+2026-11-30T07:11:16.1474550Z [526/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/rocm/rocm_fallback_module.cc.o
+2026-11-30T07:11:16.1491372Z [527/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/source/codegen_c.cc.o
+2026-11-30T07:11:16.1493137Z /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/target/source/codegen_c.cc: In member function ‘virtual void tvm::codegen::CodeGenC::VisitExpr_(const tvm::tirx::StringImmNode*, std::ostream&)’:
+2026-11-30T07:11:16.1495184Z /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/target/source/codegen_c.cc:511:21: warning: ‘tvm::ffi::String tvm::ffi::EscapeString(const String&)’ is deprecated: Use EscapeStringJSON instead [-Wdeprecated-declarations]
+2026-11-30T07:11:16.1496240Z   511 |   os << EscapeString(op->value);
+2026-11-30T07:11:16.1496716Z       |         ~~~~~~~~~~~~^~~~~~~~~~~
+2026-11-30T07:11:16.1497345Z In file included from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/tvm-ffi/include/tvm/ffi/any.h:27,
+2026-11-30T07:11:16.1498223Z                  from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/tvm-ffi/include/tvm/ffi/function.h:40,
+2026-11-30T07:11:16.1499470Z                  from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/include/tvm/ir/op.h:29,
+2026-11-30T07:11:16.1500289Z                  from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/target/source/codegen_c.h:27,
+2026-11-30T07:11:16.1501281Z                  from /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/src/target/source/codegen_c.cc:23:
+2026-11-30T07:11:16.1502316Z /home/runner/work/tilelang/tilelang/source/3rdparty/tvm/3rdparty/tvm-ffi/include/tvm/ffi/string.h:883:62: note: declared here
+2026-11-30T07:11:16.1503360Z   883 | [[deprecated("Use EscapeStringJSON instead")]] inline String EscapeString(const String& value) {
+2026-11-30T07:11:16.1504054Z       |                                                              ^~~~~~~~~~~~
+2026-11-30T07:11:16.1504709Z [528/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/source/codegen_c_host.cc.o
+2026-11-30T07:11:16.1515534Z [529/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/source/codegen_params.cc.o
+2026-11-30T07:11:16.1539857Z [530/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/source/codegen_source_base.cc.o
+2026-11-30T07:11:16.1548315Z [531/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/source/source_module.cc.o
+2026-11-30T07:11:16.1555357Z [532/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/tag.cc.o
+2026-11-30T07:11:16.1584692Z [533/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/target.cc.o
+2026-11-30T07:11:16.1592009Z [534/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/virtual_device.cc.o
+2026-11-30T07:11:16.1603300Z [535/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/target_kind.cc.o
+2026-11-30T07:11:16.1625896Z [536/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/vulkan/vulkan_fallback_module.cc.o
+2026-11-30T07:11:16.1641026Z [537/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/webgpu/codegen_webgpu.cc.o
+2026-11-30T07:11:16.1647001Z [538/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/webgpu/intrin_rule_webgpu.cc.o
+2026-11-30T07:11:16.1669552Z [539/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/webgpu/webgpu_fallback_module.cc.o
+2026-11-30T07:11:16.1677304Z [540/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/datatype/registry.cc.o
+2026-11-30T07:11:16.1684692Z [541/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/datatype/myfloat/myfloat.cc.o
+2026-11-30T07:11:16.1721094Z [542/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/backend/common/codegen/codegen_c_host.cc.o
+2026-11-30T07:11:16.1740711Z [543/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/backend/common/codegen/codegen_py.cc.o
+2026-11-30T07:11:16.1747967Z [544/693] Building CXX object tvm/CMakeFiles/tvm_objs.dir/src/target/z3/z3_prover_on.cc.o
+2026-11-30T07:11:16.1750829Z [545/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/backend/common/codegen/codegen_utils.cc.o
+2026-11-30T07:11:16.1777667Z [546/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/backend/common/target_utils.cc.o
+2026-11-30T07:11:16.1815433Z [547/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/layout/gemm_layouts.cc.o
+2026-11-30T07:11:16.1829879Z [548/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/ir.cc.o
+2026-11-30T07:11:16.1830838Z [549/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/layout/cute_layout.cc.o
+2026-11-30T07:11:16.1869172Z [550/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/layout/swizzle_mode.cc.o
+2026-11-30T07:11:16.1874381Z [551/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/layout/layout.cc.o
+2026-11-30T07:11:16.1882840Z [552/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/layout/tcgen05_layout.cc.o
+2026-11-30T07:11:16.1904869Z [553/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/layout/utils.cc.o
+2026-11-30T07:11:16.1931457Z [554/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/atomic_add.cc.o
+2026-11-30T07:11:16.1939723Z [555/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/atomic_reduce.cc.o
+2026-11-30T07:11:16.1951488Z [556/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/builtin.cc.o
+2026-11-30T07:11:16.1979657Z [557/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/fill.cc.o
+2026-11-30T07:11:16.1989758Z [558/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/copy.cc.o
+2026-11-30T07:11:16.2011428Z [559/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/gemm.cc.o
+2026-11-30T07:11:16.2021968Z [560/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/gemm_blockscaled.cc.o
+2026-11-30T07:11:16.2032262Z [561/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/gemm_sp.cc.o
+2026-11-30T07:11:16.2053595Z [562/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/logical.cc.o
+2026-11-30T07:11:16.2064027Z [563/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/math.cc.o
+2026-11-30T07:11:16.2075684Z [564/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/operator.cc.o
+2026-11-30T07:11:16.2113967Z [565/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/parallel.cc.o
+2026-11-30T07:11:16.2116369Z [566/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/reduce.cc.o
+2026-11-30T07:11:16.2119386Z [567/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/reducer.cc.o
+2026-11-30T07:11:16.2155499Z [568/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/utils.cc.o
+2026-11-30T07:11:16.2162066Z [569/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/scan.cc.o
+2026-11-30T07:11:16.2164448Z [570/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/op/transpose.cc.o
+2026-11-30T07:11:16.2199134Z [571/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/span_utils.cc.o
+2026-11-30T07:11:16.2202566Z [572/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/annotate_read_only_params.cc.o
+2026-11-30T07:11:16.2208210Z [573/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/annotate_device_regions.cc.o
+2026-11-30T07:11:16.2243047Z [574/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/common/assume.cc.o
+2026-11-30T07:11:16.2250585Z [575/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/config_index_bitwidth.cc.o
+2026-11-30T07:11:16.2264217Z [576/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/canonicalize_legacy_reducer.cc.o
+2026-11-30T07:11:16.2285650Z [577/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/constr_set_analysis.cc.o
+2026-11-30T07:11:16.2303072Z [578/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/flatten_buffer.cc.o
+2026-11-30T07:11:16.2308026Z [579/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/frontend_legalize.cc.o
+2026-11-30T07:11:16.2325162Z [580/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/hoist_global_buffer_allocations.cc.o
+2026-11-30T07:11:16.2349435Z [581/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/hoist_nonrestrict_params.cc.o
+2026-11-30T07:11:16.2368179Z [582/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/if_stmt_binding.cc.o
+2026-11-30T07:11:16.2369353Z [583/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/inject_assumes.cc.o
+2026-11-30T07:11:16.2414846Z [584/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/layout_inference/layout_cost_model.cc.o
+2026-11-30T07:11:16.2422040Z [585/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/layout_inference/layout_inference.cc.o
+2026-11-30T07:11:16.2439731Z [586/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/inject_pipeline.cc.o
+2026-11-30T07:11:16.2465929Z [587/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/legalize_negative_index.cc.o
+2026-11-30T07:11:16.2470904Z [588/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/legalize_safe_memory_access.cc.o
+2026-11-30T07:11:16.2479906Z [589/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/legalize_vectorized_loop.cc.o
+2026-11-30T07:11:16.2512901Z [590/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/loop_partition.cc.o
+2026-11-30T07:11:16.2524960Z [591/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/loop_unswitching.cc.o
+2026-11-30T07:11:16.2542333Z [592/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/loop_vectorize.cc.o
+2026-11-30T07:11:16.2562007Z [593/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/lower_access_ptr.cc.o
+2026-11-30T07:11:16.2582138Z [594/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/lower_device_kernel_launch.cc.o
+2026-11-30T07:11:16.2590997Z [595/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/lower_intrin.cc.o
+2026-11-30T07:11:16.2633053Z [596/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/lower_opaque_block.cc.o
+2026-11-30T07:11:16.2642679Z [597/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/lower_thread_allreduce.cc.o
+2026-11-30T07:11:16.2652599Z [598/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/lower_tile_op.cc.o
+2026-11-30T07:11:16.2683877Z [599/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/make_packed_api.cc.o
+2026-11-30T07:11:16.2692173Z [600/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/materialize_kernel_launch.cc.o
+2026-11-30T07:11:16.2699008Z [601/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/merge_if_stmt.cc.o
+2026-11-30T07:11:16.2742049Z [602/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/merge_shared_memory_allocations.cc.o
+2026-11-30T07:11:16.2745010Z [603/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/pipeline_planning.cc.o
+2026-11-30T07:11:16.2754528Z [604/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/plan_update_buffer_allocation_location.cc.o
+2026-11-30T07:11:16.2799606Z [605/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/simplify.cc.o
+2026-11-30T07:11:16.2810044Z [606/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/reducer_plan_materialize.cc.o
+2026-11-30T07:11:16.2814232Z [607/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/split_host_device.cc.o
+2026-11-30T07:11:16.2857619Z [608/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/thread_storage_sync.cc.o
+2026-11-30T07:11:16.2860550Z [609/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/storage_rewrite.cc.o
+2026-11-30T07:11:16.2866471Z [610/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/tvm_ffi_binder.cc.o
+2026-11-30T07:11:16.2904857Z [611/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/unroll_loop.cc.o
+2026-11-30T07:11:16.2915721Z [612/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/vectorize_loop.cc.o
+2026-11-30T07:11:16.2918945Z [613/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/verify_buffer_init.cc.o
+2026-11-30T07:11:16.2949649Z [614/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/verify_parallel_loop.cc.o
+2026-11-30T07:11:16.2962973Z [615/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/verify_reducer_consumed.cc.o
+2026-11-30T07:11:16.2967138Z [616/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/transform/verify_reducer_epoch.cc.o
+2026-11-30T07:11:16.2990132Z [617/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/runtime/error_helpers.cc.o
+2026-11-30T07:11:16.3019936Z [618/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/codegen/codegen_c.cc.o
+2026-11-30T07:11:16.3020894Z [619/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/codegen/rt_mod_c.cc.o
+2026-11-30T07:11:16.3032794Z [620/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/atomic_add.cc.o
+2026-11-30T07:11:16.3057248Z [621/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/atomic_reduce.cc.o
+2026-11-30T07:11:16.3064705Z [622/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/builtin.cc.o
+2026-11-30T07:11:16.3081330Z [623/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/copy.cc.o
+2026-11-30T07:11:16.3090261Z [624/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/fill.cc.o
+2026-11-30T07:11:16.3097104Z [625/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/gemm.cc.o
+2026-11-30T07:11:16.3126666Z [626/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/reduce.cc.o
+2026-11-30T07:11:16.3136049Z [627/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/op/transpose.cc.o
+2026-11-30T07:11:16.3143659Z [628/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/target_utils.cc.o
+2026-11-30T07:11:16.3175658Z [629/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/transform/lower_cpu_atomics.cc.o
+2026-11-30T07:11:16.3178499Z [630/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/transform/lower_cpu_any_all.cc.o
+2026-11-30T07:11:16.3184893Z [631/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/transform/lower_cpu_kernel_launch.cc.o
+2026-11-30T07:11:16.3219189Z [632/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/transform/mark_cpu_atomics.cc.o
+2026-11-30T07:11:16.3227991Z [633/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cuda/codegen/intrin_rule_cuda.cc.o
+2026-11-30T07:11:16.3231126Z [634/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/transform/materialize_cpu_parallel_grid.cc.o
+2026-11-30T07:11:16.3274702Z [635/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cuda/op/builtin.cc.o
+2026-11-30T07:11:16.3277651Z [636/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cuda/op/copy_analysis.cc.o
+2026-11-30T07:11:16.3280674Z [637/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cuda/target_utils.cc.o
+2026-11-30T07:11:16.3315844Z [638/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/cuda/transform/ptx_async_copy_injector.cc.o
+2026-11-30T07:11:16.3321562Z [639/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/rocm/op/builtin.cc.o
+2026-11-30T07:11:16.3323911Z [640/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/rocm/codegen/intrin_rule_hip.cc.o
+2026-11-30T07:11:16.3358377Z [641/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/metal/op/builtin.cc.o
+2026-11-30T07:11:16.3360743Z [642/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/rocm/target_utils.cc.o
+2026-11-30T07:11:16.3389480Z [643/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/metal/codegen/codegen_metal.cc.o
+2026-11-30T07:11:16.3399854Z [644/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/metal/op/fill.cc.o
+2026-11-30T07:11:16.3409661Z [645/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/metal/op/copy.cc.o
+2026-11-30T07:11:16.3434442Z [646/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/metal/op/gemm.cc.o
+2026-11-30T07:11:16.3442482Z [647/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/metal/target_utils.cc.o
+2026-11-30T07:11:16.3449947Z [648/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/metal/op/transpose.cc.o
+2026-11-30T07:11:16.3479496Z [649/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/webgpu/op/copy.cc.o
+2026-11-30T07:11:16.3487242Z [650/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/webgpu/op/fill.cc.o
+2026-11-30T07:11:16.3503188Z [651/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/webgpu/op/transpose.cc.o
+2026-11-30T07:11:16.3513734Z [652/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/ascend/ir.cc.o
+2026-11-30T07:11:16.3533266Z [653/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/ascend/layout/ascend_layouts.cc.o
+2026-11-30T07:11:16.3540304Z [654/693] Building CXX object CMakeFiles/tilelang_objs.dir/src/ascend/target_utils.cc.o
+2026-11-30T07:11:16.4705015Z [655/693] Building CXX object CMakeFiles/tilelang_ascend_npu_exchange.dir/tilelang_ascend_npu_exchange.cpp.o
+2026-11-30T07:11:16.4708440Z [656/693] Building CXX object CMakeFiles/tilelang_cython_wrapper.dir/tilelang_cython_wrapper.cpp.o
+2026-11-30T07:11:16.4712470Z [657/693] Building CXX object CMakeFiles/tilelang_pto_wrapper.dir/tilelang_pto_wrapper.cpp.o
+2026-11-30T07:11:16.4757956Z [658/693] Building C object CMakeFiles/tilelang_deepgemm_heuristics.dir/tilelang_deepgemm_heuristics.c.o
+2026-11-30T07:11:16.4930738Z [659/693] Linking CXX shared module lib/tilelang_pto_wrapper.cpython-312-x86_64-linux-gnu.so
+2026-11-30T07:11:16.4979482Z [660/693] Linking CXX shared module lib/tilelang_cython_wrapper.cpython-312-x86_64-linux-gnu.so
+2026-11-30T07:11:16.5029485Z [661/693] Linking CXX shared module lib/tilelang_ascend_npu_exchange.cpython-312-x86_64-linux-gnu.so
+2026-11-30T07:11:16.5050182Z [662/693] Linking C shared module lib/tilelang_deepgemm_heuristics.cpython-312-x86_64-linux-gnu.so
+2026-11-30T07:11:27.5297533Z [663/693] Performing configure step for 'project_libbacktrace'
+2026-11-30T07:11:29.1328333Z [664/693] Performing build step for 'project_libbacktrace'
+2026-11-30T07:11:29.1739354Z [665/693] Performing install step for 'project_libbacktrace'
+2026-11-30T07:11:29.1794253Z [666/693] Completed 'project_libbacktrace'
+2026-11-30T07:11:29.1839990Z [667/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/backtrace_win.cc.o
+2026-11-30T07:11:29.1848106Z [668/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/error.cc.o
+2026-11-30T07:11:29.1862844Z [669/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/object.cc.o
+2026-11-30T07:11:29.1879566Z [670/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/backtrace.cc.o
+2026-11-30T07:11:29.1909922Z [671/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/function.cc.o
+2026-11-30T07:11:29.1910654Z [672/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/dtype.cc.o
+2026-11-30T07:11:29.1911305Z [673/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/tensor.cc.o
+2026-11-30T07:11:29.1912049Z [674/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/container.cc.o
+2026-11-30T07:11:29.1912653Z [675/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/init_once.cc.o
+2026-11-30T07:11:29.1937113Z [676/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/structural_hash.cc.o
+2026-11-30T07:11:29.1940893Z [677/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/structural_equal.cc.o
+2026-11-30T07:11:29.1979950Z [678/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/json_writer.cc.o
+2026-11-30T07:11:29.1981089Z [679/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/json_parser.cc.o
+2026-11-30T07:11:29.1997548Z [680/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/serialization.cc.o
+2026-11-30T07:11:29.2002813Z [681/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/dataclass.cc.o
+2026-11-30T07:11:29.2010070Z [682/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/reflection_extra.cc.o
+2026-11-30T07:11:29.2010929Z [683/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/module.cc.o
+2026-11-30T07:11:29.2045672Z [684/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/library_module.cc.o
+2026-11-30T07:11:29.2046712Z [685/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/library_module_system_lib.cc.o
+2026-11-30T07:11:29.2047882Z [686/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/env_context.cc.o
+2026-11-30T07:11:29.2054996Z [687/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/library_module_dynamic_lib.cc.o
+2026-11-30T07:11:29.2076303Z [688/693] Building CXX object tvm/3rdparty/tvm-ffi/CMakeFiles/tvm_ffi_objs.dir/src/ffi/extra/env_c_api.cc.o
+2026-11-30T07:11:29.2677143Z [689/693] Linking CXX shared library lib/libtvm_ffi.so
+2026-11-30T07:11:29.3584251Z [690/693] Linking CXX shared library lib/libtvm_runtime.so
+2026-11-30T07:11:30.5996544Z [691/693] Linking CXX shared library lib/libtvm_compiler.so
+2026-11-30T07:11:30.9536572Z [692/693] Linking CXX shared library lib/libtilelang.so
+2026-11-30T07:11:30.9728098Z ##[group]Run cp ../reports/new-regression.py testing/python/cpu/test_tilelang_cpu_local_allocations.py
+2026-11-30T07:11:30.9728661Z [36;1mcp ../reports/new-regression.py testing/python/cpu/test_tilelang_cpu_local_allocations.py[0m
+2026-11-30T07:11:30.9729732Z [36;1mulimit -s 8192[0m
+2026-11-30T07:11:30.9729928Z [36;1mset +e[0m
+2026-11-30T07:11:30.9730414Z [36;1mpython -m pytest -q -p no:cacheprovider testing/python/cpu/test_tilelang_cpu_local_allocations.py --junitxml=../reports/baseline.xml > ../reports/baseline.log 2>&1[0m
+2026-11-30T07:11:30.9730955Z [36;1mbaseline_status=$?[0m
+2026-11-30T07:11:30.9731134Z [36;1mset -e[0m
+2026-11-30T07:11:30.9731298Z [36;1mtail -60 ../reports/baseline.log[0m
+2026-11-30T07:11:30.9731511Z [36;1mtest "$baseline_status" = 1[0m
+2026-11-30T07:11:30.9731716Z [36;1mpython - <<'PY'[0m
+2026-11-30T07:11:30.9731911Z [36;1mimport xml.etree.ElementTree as ET[0m
+2026-11-30T07:11:30.9732130Z [36;1mfrom pathlib import Path[0m
+2026-11-30T07:11:30.9732444Z [36;1mcases=list(ET.parse("../reports/baseline.xml").iter("testcase"))[0m
+2026-11-30T07:11:30.9732797Z [36;1mfailed=[case for case in cases if case.find("failure") is not None][0m
+2026-11-30T07:11:30.9733068Z [36;1mexpected = {[0m
+2026-11-30T07:11:30.9733324Z [36;1m    "test_large_local_normalization_completes_in_native_subprocess",[0m
+2026-11-30T07:11:30.9733639Z [36;1m    "test_multiple_live_buffers_share_the_stack_budget",[0m
+2026-11-30T07:11:30.9733912Z [36;1m    "test_heap_owner_alignment_and_unwinding",[0m
+2026-11-30T07:11:30.9734390Z [36;1m} | {f"test_heap_local_storage_preserves_scalar_dtype[{dtype}]" for dtype in[0m
+2026-11-30T07:11:30.9734722Z [36;1m     ("float16", "float64", "int32", "int64", "bool")}[0m
+2026-11-30T07:11:30.9735042Z [36;1massert len(cases)==10 and {case.attrib["name"] for case in failed} == expected[0m
+2026-11-30T07:11:30.9735466Z [36;1massert all(case.find("error") is None and case.find("skipped") is None for case in cases)[0m
+2026-11-30T07:11:30.9735895Z [36;1mlarge = next(case for case in failed if case.attrib["name"].startswith("test_large_local"))[0m
+2026-11-30T07:11:30.9736299Z [36;1massert "-11" in large.find("failure").text, large.find("failure").text[0m
+2026-11-30T07:11:30.9736751Z [36;1mprint("Baseline: 12 MiB normalization SIGSEGV at an 8 MiB stack limit; eight regressions fail and two controls pass.")[0m
+2026-11-30T07:11:30.9737122Z [36;1mPY[0m
+2026-11-30T07:11:30.9737341Z [36;1mrm testing/python/cpu/test_tilelang_cpu_local_allocations.py[0m
+2026-11-30T07:11:30.9761862Z shell: /usr/bin/bash -e {0}
+2026-11-30T07:11:30.9762057Z env:
+2026-11-30T07:11:30.9762210Z   OMP_NUM_THREADS: 1
+2026-11-30T07:11:30.9762383Z   MKL_NUM_THREADS: 1
+2026-11-30T07:11:30.9762543Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:11:30.9762716Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:11:30.9762901Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:11:30.9763139Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:11:30.9763440Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:30.9763742Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:11:30.9764042Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:30.9764325Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:30.9764598Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:30.9764875Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:11:30.9765109Z ##[endgroup]
+2026-11-30T07:11:52.5501185Z         if capture_output:
+2026-11-30T07:11:52.5501717Z             if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+2026-11-30T07:11:52.5502196Z                 raise ValueError('stdout and stderr arguments may not be used '
+2026-11-30T07:11:52.5502586Z                                  'with capture_output.')
+2026-11-30T07:11:52.5502862Z             kwargs['stdout'] = PIPE
+2026-11-30T07:11:52.5503355Z             kwargs['stderr'] = PIPE
+2026-11-30T07:11:52.5503538Z     
+2026-11-30T07:11:52.5503718Z         with Popen(*popenargs, **kwargs) as process:
+2026-11-30T07:11:52.5503926Z             try:
+2026-11-30T07:11:52.5504151Z                 stdout, stderr = process.communicate(input, timeout=timeout)
+2026-11-30T07:11:52.5504419Z             except TimeoutExpired as exc:
+2026-11-30T07:11:52.5504621Z                 process.kill()
+2026-11-30T07:11:52.5504796Z                 if _mswindows:
+2026-11-30T07:11:52.5505020Z                     # Windows accumulates the output in a single blocking
+2026-11-30T07:11:52.5505300Z                     # read() call run on child threads, with the timeout
+2026-11-30T07:11:52.5505575Z                     # being done in a join() on those threads.  communicate()
+2026-11-30T07:11:52.5505860Z                     # _after_ kill() is required to collect that and add it
+2026-11-30T07:11:52.5506101Z                     # to the exception.
+2026-11-30T07:11:52.5506335Z                     exc.stdout, exc.stderr = process.communicate()
+2026-11-30T07:11:52.5506558Z                 else:
+2026-11-30T07:11:52.5506762Z                     # POSIX _communicate already populated the output so
+2026-11-30T07:11:52.5507024Z                     # far into the TimeoutExpired exception.
+2026-11-30T07:11:52.5507244Z                     process.wait()
+2026-11-30T07:11:52.5507418Z                 raise
+2026-11-30T07:11:52.5507642Z             except:  # Including KeyboardInterrupt, communicate handled that.
+2026-11-30T07:11:52.5507903Z                 process.kill()
+2026-11-30T07:11:52.5508217Z                 # We don't call process.wait() as .__exit__ does that for us.
+2026-11-30T07:11:52.5508450Z                 raise
+2026-11-30T07:11:52.5508616Z             retcode = process.poll()
+2026-11-30T07:11:52.5509036Z             if check and retcode:
+2026-11-30T07:11:52.5509260Z >               raise CalledProcessError(retcode, process.args,
+2026-11-30T07:11:52.5509521Z                                          output=stdout, stderr=stderr)
+2026-11-30T07:11:52.5510395Z E               subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-I/home/runner/work/tilelang/tilelang/source/3rdparty/../src', '/tmp/pytest-of-runner/pytest-0/test_heap_owner_alignment_and_0/heap_owner.cc', '-o', '/tmp/pytest-of-runner/pytest-0/test_heap_owner_alignment_and_0/heap_owner']' returned non-zero exit status 1.
+2026-11-30T07:11:52.5511172Z 
+2026-11-30T07:11:52.5511366Z /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/subprocess.py:571: CalledProcessError
+2026-11-30T07:11:52.5511785Z =========================== short test summary info ============================
+2026-11-30T07:11:52.5512548Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_large_local_normalization_completes_in_native_subprocess - AssertionError: (-11, '', 'Loading tilelang libs from dev root: /home/runner/work/tilelang/tilelang/source/build
+2026-11-30T07:11:52.5513173Z   ')
+2026-11-30T07:11:52.5513315Z assert -11 == 0
+2026-11-30T07:11:52.5514170Z  +  where -11 = CompletedProcess(args=['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python', '/home/runner/work/tilelang/tilelang/source/testing/python/cpu/test_tilelang_cpu_local_allocations.py', '--large-normalization'], returncode=-11, stdout='', stderr='Loading tilelang libs from dev root: /home/runner/work/tilelang/tilelang/source/build\n').returncode
+2026-11-30T07:11:52.5516719Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_multiple_live_buffers_share_the_stack_budget - assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B) {\n  float first[8192];\n  float second[8192];\n  float third[8192];\n  for (int32_t i = 0; i < 2048; ++i) {\n    *(float4*)(first + (i * 4)) = *(float4*)(A + (i * 4));\n  }\n  for (int32_t i_1 = 0; i_1 < 8192; ++i_1) {\n    second[i_1] = (A[i_1] * 2.000000e+00f);\n    third[i_1] = (A[i_1] * 3.000000e+00f);\n  }\n  for (int32_t i_2 = 0; i_2 < 8192; ++i_2) {\n    B[i_2] = ((first[i_2] + second[i_2]) + third[i_2]);\n  }\n  return 0;\n}\n\n'
+2026-11-30T07:11:52.5519966Z  +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t combine_kernel(float* A, float* B) {\n  float first[8192];\n  float second[8192];\n  float third[8192];\n  for (int32_t i = 0; i < 2048; ++i) {\n    *(float4*)(first + (i * 4)) = *(float4*)(A + (i * 4));\n  }\n  for (int32_t i_1 = 0; i_1 < 8192; ++i_1) {\n    second[i_1] = (A[i_1] * 2.000000e+00f);\n    third[i_1] = (A[i_1] * 3.000000e+00f);\n  }\n  for (int32_t i_2 = 0; i_2 < 8192; ++i_2) {\n    B[i_2] = ((first[i_2] + second[i_2]) + third[i_2]);\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+2026-11-30T07:11:52.5521570Z  +    where get_kernel_source = <tilelang.jit.kernel.JITKernel object at 0x7f097722e240>.get_kernel_source
+2026-11-30T07:11:52.5523123Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_heap_local_storage_preserves_scalar_dtype[float16] - assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B) {\n  half local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+2026-11-30T07:11:52.5525349Z  +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(half* A, half* B) {\n  half local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+2026-11-30T07:11:52.5526521Z  +    where get_kernel_source = <tilelang.jit.kernel.JITKernel object at 0x7f0976e30530>.get_kernel_source
+2026-11-30T07:11:52.5528022Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_heap_local_storage_preserves_scalar_dtype[float64] - assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B) {\n  double local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+2026-11-30T07:11:52.5530349Z  +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(double* A, double* B) {\n  double local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+2026-11-30T07:11:52.5531569Z  +    where get_kernel_source = <tilelang.jit.kernel.JITKernel object at 0x7f0976cb6780>.get_kernel_source
+2026-11-30T07:11:52.5533158Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_heap_local_storage_preserves_scalar_dtype[int32] - assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B) {\n  int32_t local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+2026-11-30T07:11:52.5535347Z  +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int32_t* A, int32_t* B) {\n  int32_t local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+2026-11-30T07:11:52.5536546Z  +    where get_kernel_source = <tilelang.jit.kernel.JITKernel object at 0x7f0976e32000>.get_kernel_source
+2026-11-30T07:11:52.5538015Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_heap_local_storage_preserves_scalar_dtype[int64] - assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B) {\n  int64_t local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n'
+2026-11-30T07:11:52.5540573Z  +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int64_t* A, int64_t* B) {\n  int64_t local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = A[i];\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = local[i_1];\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+2026-11-30T07:11:52.5541885Z  +    where get_kernel_source = <tilelang.jit.kernel.JITKernel object at 0x7f0976cd3680>.get_kernel_source
+2026-11-30T07:11:52.5543515Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_heap_local_storage_preserves_scalar_dtype[bool] - assert 'CPUHeapBuffer' in '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B) {\n  int8_t local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = ((int8_t)((bool)A[i]));\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = ((int8_t)((bool)local[i_1]));\n  }\n  return 0;\n}\n\n'
+2026-11-30T07:11:52.5545813Z  +  where '// tilelang target: {"kind":"c","tag":"","keys":["cpu"],"host":{"kind":"c","tag":"","keys":["cpu"]}}\n#include <tl_templates/cpp/common.h>\n\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B);\n#ifdef __cplusplus\nextern "C"\n#endif\nint32_t copy_local_kernel(int8_t* A, int8_t* B) {\n  int8_t local[65537];\n  for (int32_t i = 0; i < 65537; ++i) {\n    local[i] = ((int8_t)((bool)A[i]));\n  }\n  for (int32_t i_1 = 0; i_1 < 65537; ++i_1) {\n    B[i_1] = ((int8_t)((bool)local[i_1]));\n  }\n  return 0;\n}\n\n' = get_kernel_source()
+2026-11-30T07:11:52.5547139Z  +    where get_kernel_source = <tilelang.jit.kernel.JITKernel object at 0x7f0976cd2ea0>.get_kernel_source
+2026-11-30T07:11:52.5548356Z FAILED testing/python/cpu/test_tilelang_cpu_local_allocations.py::test_heap_owner_alignment_and_unwinding - subprocess.CalledProcessError: Command '['/usr/bin/g++', '-std=c++17', '-I/home/runner/work/tilelang/tilelang/source/3rdparty/../src', '/tmp/pytest-of-runner/pytest-0/test_heap_owner_alignment_and_0/heap_owner.cc', '-o', '/tmp/pytest-of-runner/pytest-0/test_heap_owner_alignment_and_0/heap_owner']' returned non-zero exit status 1.
+2026-11-30T07:11:52.5549582Z 8 failed, 2 passed in 19.47s
+2026-11-30T07:11:52.5693244Z Baseline: 12 MiB normalization SIGSEGV at an 8 MiB stack limit; eight regressions fail and two controls pass.
+2026-11-30T07:11:52.5759183Z ##[group]Run git checkout --detach 673e2d21e259489a60651f778a7fb2e8dfc63d4a
+2026-11-30T07:11:52.5759589Z [36;1mgit checkout --detach 673e2d21e259489a60651f778a7fb2e8dfc63d4a[0m
+2026-11-30T07:11:52.5759864Z [36;1mcmake --build build -j 4[0m
+2026-11-30T07:11:52.5760130Z [36;1mtest "$(git rev-parse HEAD)" = 673e2d21e259489a60651f778a7fb2e8dfc63d4a[0m
+2026-11-30T07:11:52.5760408Z [36;1mgit diff --exit-code[0m
+2026-11-30T07:11:52.5760687Z [36;1msha256sum build/lib/libtilelang.so > ../reports/candidate-native.sha256[0m
+2026-11-30T07:11:52.5761313Z [36;1msha256sum src/cpu/codegen/codegen_c.cc src/cpu/codegen/codegen_c.h src/tl_templates/cpp/common.h testing/python/cpu/test_tilelang_cpu_local_allocations.py > ../reports/source.sha256[0m
+2026-11-30T07:11:52.5785089Z shell: /usr/bin/bash -e {0}
+2026-11-30T07:11:52.5785295Z env:
+2026-11-30T07:11:52.5785446Z   OMP_NUM_THREADS: 1
+2026-11-30T07:11:52.5785606Z   MKL_NUM_THREADS: 1
+2026-11-30T07:11:52.5785806Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:11:52.5785980Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:11:52.5786163Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:11:52.5786401Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:11:52.5786698Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:52.5786994Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:11:52.5787295Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:52.5787576Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:52.5787852Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:52.5788132Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:11:52.5788369Z ##[endgroup]
+2026-11-30T07:11:52.6440828Z Previous HEAD position was 20f39b9 [CI] Fix release asset JSON parsing in nightly wheel publishing (#4488)
+2026-11-30T07:11:52.6456449Z HEAD is now at 673e2d2 fix(cpu): keep large local buffers off the native stack
+2026-11-30T07:11:52.7452693Z [0/2] Re-checking globbed directories...
+2026-11-30T07:11:58.6463911Z [1/4] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/codegen/rt_mod_c.cc.o
+2026-11-30T07:11:59.1380200Z [2/4] Building CXX object CMakeFiles/tilelang_objs.dir/src/cpu/codegen/codegen_c.cc.o
+2026-11-30T07:11:59.4941999Z [3/4] Linking CXX shared library lib/libtilelang.so
+2026-11-30T07:11:59.5489831Z ##[group]Run ulimit -s 8192
+2026-11-30T07:11:59.5490078Z [36;1mulimit -s 8192[0m
+2026-11-30T07:11:59.5490344Z [36;1mtest "$(git rev-parse HEAD^{tree})" = 1b95df298e9a2a2ecb93990cc157897e4f0a52fa[0m
+2026-11-30T07:11:59.5490876Z [36;1mpython -m pytest -q -p no:cacheprovider testing/python/cpu --junitxml=../reports/candidate-cpu.xml | tee ../reports/candidate-cpu.log[0m
+2026-11-30T07:11:59.5491320Z [36;1mgit diff --exit-code[0m
+2026-11-30T07:11:59.5491508Z [36;1mccache --show-stats[0m
+2026-11-30T07:11:59.5513923Z shell: /usr/bin/bash -e {0}
+2026-11-30T07:11:59.5514134Z env:
+2026-11-30T07:11:59.5514293Z   OMP_NUM_THREADS: 1
+2026-11-30T07:11:59.5514453Z   MKL_NUM_THREADS: 1
+2026-11-30T07:11:59.5514611Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:11:59.5514783Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:11:59.5514969Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:11:59.5515201Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:11:59.5515599Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:59.5515906Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:11:59.5516213Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:59.5516499Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:59.5516768Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:11:59.5517051Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:11:59.5517276Z ##[endgroup]
+2026-11-30T07:12:27.9271885Z ...............................ss....................................... [ 31%]
+2026-11-30T07:12:42.4728008Z ...............................................................s.s...... [ 62%]
+2026-11-30T07:12:59.0939594Z ...........s.s.......................................................... [ 93%]
+2026-11-30T07:13:02.6590470Z ..............                                                           [100%]
+2026-11-30T07:13:02.6590951Z =============================== warnings summary ===============================
+2026-11-30T07:13:02.6591502Z testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+2026-11-30T07:13:02.6592119Z testing/python/cpu/test_tilelang_cpu_while_repro.py::test_cpu_kernel_source_generation_with_while
+2026-11-30T07:13:02.6592943Z   /home/runner/work/tilelang/tilelang/source/tilelang/utils/deprecated.py:34: DeprecationWarning: T.Buffer(...) is deprecated, use T.Tensor(...) instead
+2026-11-30T07:13:02.6593910Z     deprecated_warning(method_name, new_method_name, phaseout_version)
+2026-11-30T07:13:02.6594173Z 
+2026-11-30T07:13:02.6594388Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-11-30T07:13:02.6594763Z 224 passed, 6 skipped, 2 warnings in 62.08s (0:01:02)
+2026-11-30T07:13:02.9625244Z Cacheable calls:    1345 / 1345 (100.0%)
+2026-11-30T07:13:02.9625569Z   Hits:              671 / 1345 (49.89%)
+2026-11-30T07:13:02.9625818Z     Direct:          671 /  671 (100.0%)
+2026-11-30T07:13:02.9626019Z     Preprocessed:      0 /  671 ( 0.00%)
+2026-11-30T07:13:02.9626211Z   Misses:            674 / 1345 (50.11%)
+2026-11-30T07:13:02.9626401Z Local storage:
+2026-11-30T07:13:02.9626561Z   Cache size (GiB):  0.1 /  5.0 ( 1.48%)
+2026-11-30T07:13:02.9626750Z   Hits:              671 / 1345 (49.89%)
+2026-11-30T07:13:02.9627069Z   Misses:            674 / 1345 (50.11%)
+2026-11-30T07:13:02.9669080Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T07:13:02.9669305Z with:
+2026-11-30T07:13:02.9669476Z   name: cpu-local-storage-native-evidence
+2026-11-30T07:13:02.9669695Z   path: reports
+2026-11-30T07:13:02.9669858Z   if-no-files-found: warn
+2026-11-30T07:13:02.9670034Z   compression-level: 6
+2026-11-30T07:13:02.9670194Z   overwrite: false
+2026-11-30T07:13:02.9670352Z   include-hidden-files: false
+2026-11-30T07:13:02.9670536Z env:
+2026-11-30T07:13:02.9670670Z   OMP_NUM_THREADS: 1
+2026-11-30T07:13:02.9670826Z   MKL_NUM_THREADS: 1
+2026-11-30T07:13:02.9670978Z   OPENBLAS_NUM_THREADS: 1
+2026-11-30T07:13:02.9671151Z   TILELANG_DISABLE_CACHE: 1
+2026-11-30T07:13:02.9671330Z   TVM_FFI_DISABLE_TORCH_C_DLPACK: 1
+2026-11-30T07:13:02.9671558Z   CCACHE_DIR: /home/runner/work/tilelang/tilelang/.ccache
+2026-11-30T07:13:02.9671835Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:13:02.9672147Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-11-30T07:13:02.9672491Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:13:02.9672762Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:13:02.9673034Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-11-30T07:13:02.9673313Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-11-30T07:13:02.9673554Z ##[endgroup]
+2026-11-30T07:13:03.0853119Z (node:9744) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T07:13:03.0853676Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T07:13:03.0911907Z With the provided path, there will be 13 files uploaded
+2026-11-30T07:13:03.0916495Z Artifact name is valid!
+2026-11-30T07:13:03.0916737Z Root directory input is valid!
+2026-11-30T07:13:03.4485762Z Beginning upload of artifact content to blob storage
+2026-11-30T07:13:03.4801480Z (node:9744) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T07:13:03.8813970Z Uploaded bytes 26143
+2026-11-30T07:13:03.9711010Z Finished uploading artifact content to blob storage!
+2026-11-30T07:13:03.9711487Z SHA256 digest of uploaded artifact zip is d8df6d680fd127e02c8381f7bdfa7695b02b55a97a132bf27ae1e59fde15403e
+2026-11-30T07:13:03.9712149Z Finalizing artifact upload
+2026-11-30T07:13:04.3573496Z Artifact cpu-local-storage-native-evidence.zip successfully finalized. Artifact ID 15355145940
+2026-11-30T07:13:04.3574115Z Artifact cpu-local-storage-native-evidence has been successfully uploaded! Final size is 26143 bytes. Artifact ID is 15355145940
+2026-11-30T07:13:04.3578691Z Artifact download URL: https://github.com/Afloat16/tilelang/actions/runs/46371534764/artifacts/15355145940
+2026-11-30T07:13:04.3723307Z Post job cleanup.
+2026-11-30T07:13:04.4615126Z (node:9756) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T07:13:04.4616221Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T07:13:04.4724289Z Post job cleanup.
+2026-11-30T07:13:04.5393019Z [command]/usr/bin/git version
+2026-11-30T07:13:04.5423075Z git version 2.56.1
+2026-11-30T07:13:04.5447817Z Temporarily overriding HOME='/home/runner/work/_temp/9d6dd5f2-e307-45c3-b62f-bbf87ed8692b' before making global git config changes
+2026-11-30T07:13:04.5448665Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T07:13:04.5452007Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang/source
+2026-11-30T07:13:04.5482096Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:13:04.5506095Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:13:04.5667229Z Entering '3rdparty/cutlass'
+2026-11-30T07:13:04.5721240Z Entering '3rdparty/tvm'
+2026-11-30T07:13:04.5810693Z Entering '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:13:04.5840636Z Entering '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:13:04.5880652Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:13:04.5950891Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:13:04.5995187Z Entering '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:13:04.6033069Z Entering '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:13:04.6068714Z Entering '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:13:04.6100183Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:13:04.6138405Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:13:04.6190188Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:13:04.6229376Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:13:04.6372209Z Entering '3rdparty/cutlass'
+2026-11-30T07:13:04.6408230Z Entering '3rdparty/tvm'
+2026-11-30T07:13:04.6438043Z Entering '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:13:04.6469752Z Entering '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:13:04.6507074Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:13:04.6536617Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:13:04.6573145Z Entering '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:13:04.6602679Z Entering '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:13:04.6640104Z Entering '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:13:04.6670427Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:13:04.6701472Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:13:04.6745079Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.6770228Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:13:04.6917064Z Entering '3rdparty/cutlass'
+2026-11-30T07:13:04.6930270Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/cutlass/config	remote.origin.url
+2026-11-30T07:13:04.6950146Z Entering '3rdparty/tvm'
+2026-11-30T07:13:04.6963141Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/config	remote.origin.url
+2026-11-30T07:13:04.6977242Z Entering '3rdparty/tvm/3rdparty/OpenCL-Headers'
+2026-11-30T07:13:04.6992200Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/OpenCL-Headers/config	remote.origin.url
+2026-11-30T07:13:04.7002690Z Entering '3rdparty/tvm/3rdparty/cutlass'
+2026-11-30T07:13:04.7016203Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass/config	remote.origin.url
+2026-11-30T07:13:04.7037157Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm'
+2026-11-30T07:13:04.7051392Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/config	remote.origin.url
+2026-11-30T07:13:04.7063082Z Entering '3rdparty/tvm/3rdparty/cutlass_fpA_intB_gemm/cutlass'
+2026-11-30T07:13:04.7076751Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/modules/cutlass/config	remote.origin.url
+2026-11-30T07:13:04.7095258Z Entering '3rdparty/tvm/3rdparty/libflash_attn'
+2026-11-30T07:13:04.7110408Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/config	remote.origin.url
+2026-11-30T07:13:04.7121872Z Entering '3rdparty/tvm/3rdparty/libflash_attn/cutlass'
+2026-11-30T07:13:04.7134358Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/modules/cutlass/config	remote.origin.url
+2026-11-30T07:13:04.7153113Z Entering '3rdparty/tvm/3rdparty/tvm-ffi'
+2026-11-30T07:13:04.7168506Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/config	remote.origin.url
+2026-11-30T07:13:04.7180326Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/dlpack'
+2026-11-30T07:13:04.7194596Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/dlpack/config	remote.origin.url
+2026-11-30T07:13:04.7207690Z Entering '3rdparty/tvm/3rdparty/tvm-ffi/3rdparty/libbacktrace'
+2026-11-30T07:13:04.7221051Z file:/home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/libbacktrace/config	remote.origin.url
+2026-11-30T07:13:04.7246612Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7273180Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7294724Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/OpenCL-Headers/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7316022Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7337644Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7359585Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/cutlass_fpA_intB_gemm/modules/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7381313Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7404328Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/libflash_attn/modules/cutlass/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7426155Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7447597Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/dlpack/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7469541Z [command]/usr/bin/git config --file /home/runner/work/tilelang/tilelang/source/.git/modules/3rdparty/tvm/modules/3rdparty/tvm-ffi/modules/3rdparty/libbacktrace/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.7590410Z Post job cleanup.
+2026-11-30T07:13:04.8224715Z [command]/usr/bin/git version
+2026-11-30T07:13:04.8252335Z git version 2.56.1
+2026-11-30T07:13:04.8276990Z Temporarily overriding HOME='/home/runner/work/_temp/e237f643-d0aa-4efc-8e9f-59dbeea4ac16' before making global git config changes
+2026-11-30T07:13:04.8277875Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T07:13:04.8281545Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/tilelang/tilelang
+2026-11-30T07:13:04.8309216Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T07:13:04.8333505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T07:13:04.8532134Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T07:13:04.8570385Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T07:13:04.8742136Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T07:13:04.8764311Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T07:13:04.9045887Z Cleaning up orphan processes
+2026-11-30T07:13:04.9320385Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache/restore@v4, actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

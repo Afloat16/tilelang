@@ -1,0 +1,25 @@
+## Problem
+
+CPU C codegen emits every constant local buffer as an automatic C++ array. On base `20f39b93`, a public C/Cython kernel that copies 3,145,728 float32 activations into `T.alloc_local`, reduces their sum and writes normalized output compiles successfully but exits with SIGSEGV at an 8 MiB thread-stack limit. Its 12 MiB local array exceeds that stack.
+
+## Approach
+
+Track a cumulative 64 KiB local-array payload budget per generated function. Arrays that fit retain their existing stack emission; larger arrays use an aligned aggregate owned by a scoped `std::unique_ptr`. Keeping the small-array path avoids adding heap allocations to ordinary small kernels.
+
+The heap aggregate preserves default initialization, honors requested and natural alignment, and is released on normal return and exception unwinding. Check constant positive extents and size multiplications before emitting storage. Reset the payload counter between functions and account for the actual emitted scalar/lane storage sizes.
+
+The same 12 MiB normalization now executes twice and matches its reference exactly. New allocation-specific coverage checks small-array emission, three simultaneously live 32 KiB buffers, five scalar dtypes, per-function reset, alignment and cleanup after body/partial-construction exceptions. These behaviors were not covered by the existing CPU tests, so they are grouped in one local-allocation regression file.
+
+## Validation and scope
+
+The workflow pins this independent source commit and its complete tree, builds the exact original CPU/TVM native libraries, reproduces the failures, then rebuilds the candidate native backend.
+
+- Baseline: 8 new-test failures / 2 passing controls. The large normalization exits -11; the other failures identify the absent storage path/helper.
+- Candidate: full CPU suite, 224 passed / 6 LLVM-dependent skips / 2 existing warnings.
+- Project `format.sh`, source/parent/tree assertions and native builds pass.
+- CI: https://github.com/Afloat16/tilelang/actions/runs/46371534764
+
+The budget bounds tracked array payload, not the entire native stack frame. Large arrays allocate per invocation. This is a CPU C/Cython correctness fix, with no general speedup, GPU/LLVM execution or allocation-failure recovery claim.
+
+Complete native logs, exact workflow, source hashes, supplemental local reproduction and all-fork/prior-patch audit:
+https://github.com/Afloat16/tilelang/tree/verification/cpu-local-storage-20261130b/contribution-validation/20261130b-cpu-local-storage
