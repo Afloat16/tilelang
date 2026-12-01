@@ -11,6 +11,8 @@ import tilelang.testing
 from tilelang.autotuner import set_autotune_inputs
 import tilelang.language as T
 import torch
+from tilelang.autotuner import AutoTuner
+from tilelang.autotuner.param import AutotuneResult
 
 
 def get_configs():
@@ -144,6 +146,72 @@ def test_do_not_specialize_all_specialized_params_same_cache():
 
     assert new1 == 1
     assert new2 == 0, f"All non-specialized params (M, threads) are same → should reuse cache, got {new2} new entries"
+
+
+def test_do_not_specialize_reuses_config_for_current_static_shape(monkeypatch):
+    import tilelang.cpu.language as C
+
+    tuning_runs = []
+
+    def select_first_config(tuner, *args, **kwargs):
+        # The regression concerns reuse after tuning, not timing or selection.
+        # Compile and execute real CPU kernels while selecting deterministically.
+        config = tuner.configs[0]
+        tuning_runs.append(config)
+        return AutotuneResult(kernel=tuner.jit_compile(**config), config=config)
+
+    monkeypatch.setattr(AutoTuner, "run", select_first_config)
+
+    @tilelang.autotune(configs=[{"block": 4}], do_not_specialize=["N"])
+    @tilelang.jit(out_idx=-1, target="c", execution_backend="cython")
+    def add_value(N, increment=1.0, block=None):
+        @C.prim_func
+        def main(A: C.Tensor((N,), "float32"), B: C.Tensor((N,), "float32")):
+            with C.Kernel(C.ceildiv(N, block)) as bx:
+                for i in C.serial(block):
+                    if bx * block + i < N:
+                        B[bx * block + i] = A[bx * block + i] + increment
+
+        return main
+
+    for n in (8, 16, 16, 8):
+        inputs = torch.arange(n, dtype=torch.float32)
+        torch.testing.assert_close(add_value(n)(inputs), inputs + 1)
+    assert len(tuning_runs) == 1
+
+    inputs = torch.arange(16, dtype=torch.float32)
+    torch.testing.assert_close(add_value(16, increment=2.0)(inputs), inputs + 2)
+    assert len(tuning_runs) == 2
+
+
+def test_do_not_specialize_reuses_config_for_eager_tensor_shapes(monkeypatch):
+    import tilelang.cpu.language as C
+
+    tuning_runs = []
+
+    def select_first_config(tuner, *args, **kwargs):
+        config = tuner.configs[0]
+        tuning_runs.append(config)
+        return AutotuneResult(kernel=tuner.jit_compile(**config), config=config)
+
+    monkeypatch.setattr(AutoTuner, "run", select_first_config)
+
+    @tilelang.autotune(configs=[{"block": 4}], do_not_specialize=["A"])
+    @tilelang.jit(target="c", execution_backend="cython")
+    def add_one(A, block=None):
+        N = C.const("N")
+        A: C.Tensor((N,), "float32")
+        B = C.empty((N,), "float32")
+        with C.Kernel(C.ceildiv(N, block)) as bx:
+            for i in C.serial(block):
+                if bx * block + i < N:
+                    B[bx * block + i] = A[bx * block + i] + 1.0
+        return B
+
+    for n in (8, 16, 8):
+        inputs = torch.arange(n, dtype=torch.float32)
+        torch.testing.assert_close(add_one(inputs), inputs + 1)
+    assert len(tuning_runs) == 1
 
 
 if __name__ == "__main__":

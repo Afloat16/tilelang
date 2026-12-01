@@ -1319,7 +1319,8 @@ class AutoTuneImpl(Generic[_P, _T]):
             norm_args = _normalize_value(args, sort_dict_items=True)
             norm_kwargs = _normalize_value(kwargs, sort_dict_items=True)
         key = (norm_args, norm_kwargs)
-        if key not in self._tuner_cache:
+        cache_hit = key in self._tuner_cache
+        if not cache_hit:
 
             def jit_elaborate(**config_arg):
                 config_arg.pop(_PASS_CONFIGS_KEY, None)
@@ -1335,6 +1336,11 @@ class AutoTuneImpl(Generic[_P, _T]):
             self._tuner_cache[key] = artifact.kernel, artifact.config
 
         best_kernel, best_config = self._tuner_cache[key]
+        if cache_hit and self.do_not_specialize:
+            # Reuse the selected configuration, but let JIT specialize it for
+            # the current arguments. Excluded tuning arguments may still
+            # determine static buffer shapes or constants in the kernel.
+            best_kernel = self._make_jit_compile_func(mode, args, kwargs)(**(best_config or {}))
 
         if mode == "lazy":
             return best_kernel
