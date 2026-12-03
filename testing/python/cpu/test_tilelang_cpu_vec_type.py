@@ -14,6 +14,7 @@ results.
 
 import re
 
+import pytest
 import torch
 
 import tilelang
@@ -85,3 +86,37 @@ def test_vec_type_arith_compiles_and_executes_on_cpu():
     torch.testing.assert_close(sub, a - b)
     torch.testing.assert_close(mul, a * b)
     torch.testing.assert_close(div, a / b)
+
+
+@pytest.mark.parametrize("dtype", ["float16", "float32", "float64", "int32"])
+def test_vec_type_minmax_and_clamp_compile_and_execute_on_cpu(dtype):
+    size = 32
+
+    @T.prim_func
+    def extrema(
+        A: T.Tensor((size,), dtype),
+        B: T.Tensor((size,), dtype),
+        Minimum: T.Tensor((size,), dtype),
+        Maximum: T.Tensor((size,), dtype),
+        Clamped: T.Tensor((size,), dtype),
+    ):
+        for i in T.Parallel(size):
+            Minimum[i] = T.min(A[i], B[i])
+        for i in T.Parallel(size):
+            Maximum[i] = T.max(A[i], B[i])
+        for i in T.Parallel(size):
+            Clamped[i] = T.clamp(A[i], T.cast(-1, dtype), T.cast(1, dtype))
+
+    kernel = tilelang.compile(extrema, target="c", target_host="c", execution_backend="cython")
+    source = kernel.get_kernel_source()
+    assert re.search(r"\b(?:half|float|double|int32_t)(?:2|4|8|16)\b", source), source
+
+    # Alternate the selected operand within each vector, including a nested min/max in clamp.
+    a = torch.tensor([-4, 3, -1, 5], dtype=getattr(torch, dtype), device="cpu").repeat(size // 4)
+    b = torch.tensor([2, -2, 3, 1], dtype=getattr(torch, dtype), device="cpu").repeat(size // 4)
+    minimum, maximum, clamped = (torch.empty_like(a) for _ in range(3))
+    kernel(a, b, minimum, maximum, clamped)
+
+    torch.testing.assert_close(minimum, torch.minimum(a, b))
+    torch.testing.assert_close(maximum, torch.maximum(a, b))
+    torch.testing.assert_close(clamped, torch.clamp(a, -1, 1))

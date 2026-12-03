@@ -495,11 +495,19 @@ void CodeGenTileLangC::VisitStmt_(const ForNode *op) {
 
 void CodeGenTileLangC::VisitExpr_(const MinNode *op,
                                   std::ostream &os) { // NOLINT(*)
+  if (op->dtype.lanes() > 1) {
+    PrintVecBinaryOp("tl::Min", op->dtype, op->a, op->b, os);
+    return;
+  }
   PrintTernaryCondExpr(op, "<", os);
 }
 
 void CodeGenTileLangC::VisitExpr_(const MaxNode *op,
                                   std::ostream &os) { // NOLINT(*)
+  if (op->dtype.lanes() > 1) {
+    PrintVecBinaryOp("tl::Max", op->dtype, op->a, op->b, os);
+    return;
+  }
   PrintTernaryCondExpr(op, ">", os);
 }
 

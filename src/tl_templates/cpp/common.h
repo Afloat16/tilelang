@@ -66,6 +66,28 @@ template <typename T, int N> struct vec_type {
   }
 };
 
+namespace tl {
+
+template <typename T, int N>
+inline vec_type<T, N> Min(const vec_type<T, N> &lhs,
+                          const vec_type<T, N> &rhs) {
+  vec_type<T, N> result;
+  for (int i = 0; i < N; ++i)
+    result.data[i] = lhs.data[i] < rhs.data[i] ? lhs.data[i] : rhs.data[i];
+  return result;
+}
+
+template <typename T, int N>
+inline vec_type<T, N> Max(const vec_type<T, N> &lhs,
+                          const vec_type<T, N> &rhs) {
+  vec_type<T, N> result;
+  for (int i = 0; i < N; ++i)
+    result.data[i] = lhs.data[i] > rhs.data[i] ? lhs.data[i] : rhs.data[i];
+  return result;
+}
+
+} // namespace tl
+
 #define TL_DEFINE_VEC(T)                                                       \
   using T##2 = vec_type<T, 2>;                                                 \
   using T##4 = vec_type<T, 4>;                                                 \
