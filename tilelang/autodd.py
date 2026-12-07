@@ -15,7 +15,9 @@ import contextlib
 import io
 import multiprocessing
 import queue
+import runpy
 import subprocess
+import sys
 import tempfile
 import time
 import os
@@ -747,18 +749,21 @@ def _worker_loop(input_queue, output_queue):
             capture_out = io.StringIO()
             capture_err = io.StringIO()
             success = False
-            with tempfile.NamedTemporaryFile("w", suffix=".py", delete=True) as f:
-                f.write(task)
-                f.flush()
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "candidate.py"
+                path.write_text(task, encoding="utf-8")
+                original_argv = sys.argv
                 try:
+                    sys.argv = [str(path)]
                     with contextlib.redirect_stdout(capture_out), contextlib.redirect_stderr(capture_err):
-                        code = compile(task, f.name, "exec")
-                        exec(code, {"__builtins__": __builtins__})
+                        runpy.run_path(str(path), run_name="__main__")
                     success = True
                 except SystemExit as e:
                     capture_err.write(f"SystemExit: Code {e.code}\n")
                 except Exception:
                     traceback.print_exc(file=capture_err)
+                finally:
+                    sys.argv = original_argv
 
             output_queue.put((capture_out.getvalue(), capture_err.getvalue(), success))
         except KeyboardInterrupt:

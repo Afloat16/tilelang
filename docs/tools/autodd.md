@@ -55,6 +55,10 @@ native runtime state can persist between candidates. Use `subproc` when the
 failure depends on process-global state, a worker exits unexpectedly, or the
 faster backend produces inconsistent results.
 
+Each candidate runs as `__main__`, with `__file__` and `sys.argv[0]` referring
+to its temporary source file. AutoDD's own command-line arguments are not
+forwarded to the candidate.
+
 Increasing `--jobs` can shorten a reduction, but each worker may compile and
 run a kernel independently. Limit concurrency when candidates compete for the
 same GPU or consume substantial host memory.
