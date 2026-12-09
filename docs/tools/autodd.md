@@ -45,7 +45,7 @@ python -m tilelang.autodd source --err-msg MSG -o OUTPUT \
 | `--err-msg MSG` | Case-sensitive substring searched in stdout and stderr | Required |
 | `-o OUTPUT`, `--output OUTPUT` | File updated with the best accepted candidate | Required |
 | `--backend runner` | Execute candidates in reusable spawned worker processes | `runner` |
-| `--backend subproc` | Execute every candidate with a fresh `python3` process | - |
+| `--backend subproc` | Execute every candidate with a fresh process using the current Python interpreter | - |
 | `--timeout SEC` | Per-candidate execution timeout in seconds | `60` |
 | `-j N`, `--jobs N` | Number of candidates evaluated concurrently | `1` |
 
