@@ -1012,12 +1012,16 @@ class AutoTuner:
         # use another device or input supplier even with the same signature.
         main_thread_benchmark_state = _BenchmarkWorkerState(shared_best_latency=shared_best_latency_ref)
 
-        def _record_benchmark_result(latency: float, config: dict[str, Any], jit_kernel: tilelang.JITKernel, idx: int, progress_bar):
-            nonlocal best_latency, best_config, best_kernel
+        def _record_benchmark_result(
+            latency: float, worker_ref_latency: float | None, jit_kernel: tilelang.JITKernel, idx: int, progress_bar
+        ):
+            nonlocal best_latency, best_config, best_kernel, ref_latency
             if latency < best_latency:
                 best_latency = latency
                 best_config = dict(self.configs[idx])
                 best_kernel = jit_kernel
+                # Each benchmark worker times the reference on its own device.
+                ref_latency = worker_ref_latency
                 if shared_best_latency_ref is not None:
                     shared_best_latency_ref[0] = latency
 
@@ -1054,8 +1058,8 @@ class AutoTuner:
             benchmark_expected_results += 1
 
         def _process_benchmark_result(result_item, progress_bar):
-            nonlocal benchmark_processed_results, ref_latency
-            idx, config, jit_kernel, latency, worker_ref_latency, status, error_text = result_item
+            nonlocal benchmark_processed_results
+            idx, _, jit_kernel, latency, worker_ref_latency, status, error_text = result_item
             benchmark_processed_results += 1
             progress_bar.update(1)
 
@@ -1070,10 +1074,8 @@ class AutoTuner:
                     logger.debug(f"Error: {error_text}")
                 return
 
-            if worker_ref_latency is not None:
-                ref_latency = worker_ref_latency
             assert latency is not None
-            _record_benchmark_result(latency=latency, config=config, jit_kernel=jit_kernel, idx=idx, progress_bar=progress_bar)
+            _record_benchmark_result(latency, worker_ref_latency, jit_kernel, idx, progress_bar)
             validation = "passed" if not self.profile_args.skip_check and self.profile_args.ref_prog is not None else "not_run"
             reporter.emit("ok", idx, self.configs[idx], latency=latency, validation=validation)
 
