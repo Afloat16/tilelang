@@ -298,7 +298,8 @@ def z3_schedule_loop_python(
     Each start time is represented as ``k * II + r``. Directed dependencies
     constrain absolute start times, while resource and owner exclusions choose
     a non-overlapping modulo order. The solver finds the minimum feasible II by
-    binary search.
+    binary search. If the search fails, a sequential fallback is checked against
+    the same constraints. An unsat or unknown fallback raises ``RuntimeError``.
 
     Parameters
     ----------
@@ -428,8 +429,21 @@ def z3_schedule_loop_python(
     if verbose:
         print(f"[Python Z3 Loop] Binary search range: [{ii_lower}, {ii_upper})")
 
-    while ii_lower < ii_upper:
-        ii_mid = (ii_lower + ii_upper) // 2
+    while ii_lower < ii_upper or best_model is None:
+        sequential_fallback = ii_lower >= ii_upper
+        if sequential_fallback:
+            if manual_schedule:
+                raise RuntimeError(
+                    "Manual schedule constraints are infeasible; check per-pipe source order, T.Stage values, dependencies, and resource usage"
+                )
+            # Search exhaustion (including an unknown solver result) does not
+            # prove that an index-order, single-version schedule is valid.
+            # Check that concrete fallback against the same constraints below.
+            ii_mid = max(sum(latencies), 1)
+            if verbose:
+                print("[Python Z3 Loop] No feasible II found; checking sequential fallback")
+        else:
+            ii_mid = (ii_lower + ii_upper) // 2
         if verbose:
             print(f"[Python Z3 Loop] Testing II = {ii_mid}")
 
@@ -467,6 +481,14 @@ def z3_schedule_loop_python(
             idxs = group[1:]
             if idxs:
                 solver.add(z3.Sum([buffer_vars[i] * buffer_sizes[i] for i in idxs]) <= cap)
+
+        if sequential_fallback:
+            start_time = 0
+            for i in range(n):
+                solver.add(start_vars[i] == start_time)
+                start_time += latencies[i]
+            for buffer_var in buffer_vars:
+                solver.add(buffer_var == 1)
 
         for u, v, wrap, gap in register_phase_deps:
             solver.add(r_vars[v] + wrap * ii_mid >= r_vars[u] + gap)
@@ -547,7 +569,10 @@ def z3_schedule_loop_python(
         # Check feasibility
         if verbose:
             print(f"[Python Z3 Loop] Checking feasibility for II = {ii_mid}...")
-        if solver.check() == z3.sat:
+        result = solver.check()
+        if sequential_fallback and result != z3.sat:
+            raise RuntimeError(f"Z3 loop scheduling failed: sequential fallback could not be verified (solver returned {result})")
+        if result == z3.sat:
             if verbose:
                 print(f"[Python Z3 Loop] II = {ii_mid} is feasible")
             best_ii = ii_mid
@@ -555,6 +580,8 @@ def z3_schedule_loop_python(
             best_start_vars = start_vars
             best_k_vars = k_vars
             best_buffer_vars = buffer_vars
+            if sequential_fallback:
+                break
             # Try smaller II
             ii_upper = ii_mid
         else:
@@ -563,53 +590,35 @@ def z3_schedule_loop_python(
             # Need larger II
             ii_lower = ii_mid + 1
 
-    if best_model is None:
-        if manual_schedule:
-            raise RuntimeError(
-                "Manual schedule constraints are infeasible; check per-pipe source order, T.Stage values, dependencies, and resource usage"
-            )
-        # No feasible II found. Fall back to a trivial sequential (non-pipelined)
-        # schedule: each task starts right after the previous one finishes, in
-        # index order. II = sum(latencies) makes successive loop iterations
-        # non-overlapping. best_ii is clamped to >= 1 to avoid downstream
-        # division by zero.
-        if verbose:
-            print("[Python Z3 Loop] No feasible II found; falling back to sequential schedule")
-        start_times = [0] * n
-        for i in range(1, n):
-            start_times[i] = start_times[i - 1] + latencies[i - 1]
-        best_ii = max(sum(latencies), 1)
-        buffer_versions = [1] * len(buffer_sizes)
+    if verbose:
+        print(f"[Python Z3 Loop] Minimal feasible II = {best_ii}")
+
+    # Extract start times from best model. Normalize by the smallest k so the
+    # earliest iteration starts at 0.
+    start_times = []
+    k_vars = [best_model.eval(best_k_vars[i]).as_long() for i in range(n)]
+    offset = min(k_vars)
+    for i in range(n):
+        start_time = best_model.eval(best_start_vars[i]).as_long() - offset * best_ii
+        start_times.append(start_time)
+
+    # Extract buffer versions from best model
+    if recalculate_buffer_versions:
+        # if recalculation is true, we recalculate based on the schedule and dependencies
+        buffer_versions = len(buffer_sizes) * [1]
+        for u, v, distance, latency in data_deps:
+            if distance < 0:
+                buffer_var_id = -distance - 1
+                from math import ceil
+
+                buffer_versions[buffer_var_id] = max(
+                    buffer_versions[buffer_var_id], ceil((latency + start_times[u] - start_times[v]) / best_ii)
+                )
     else:
-        if verbose:
-            print(f"[Python Z3 Loop] Minimal feasible II = {best_ii}")
-
-        # Extract start times from best model. Normalize by the smallest k so the
-        # earliest iteration starts at 0.
-        start_times = []
-        k_vars = [best_model.eval(best_k_vars[i]).as_long() for i in range(n)]
-        offset = min(k_vars)
-        for i in range(n):
-            start_time = best_model.eval(best_start_vars[i]).as_long() - offset * best_ii
-            start_times.append(start_time)
-
-        # Extract buffer versions from best model
-        if recalculate_buffer_versions:
-            # if recalculation is true, we recalculate based on the schedule and dependencies
-            buffer_versions = len(buffer_sizes) * [1]
-            for u, v, distance, latency in data_deps:
-                if distance < 0:
-                    buffer_var_id = -distance - 1
-                    from math import ceil
-
-                    buffer_versions[buffer_var_id] = max(
-                        buffer_versions[buffer_var_id], ceil((latency + start_times[u] - start_times[v]) / best_ii)
-                    )
-        else:
-            buffer_versions = []
-            for i in range(len(buffer_sizes)):
-                buffer_var = best_model.eval(best_buffer_vars[i]).as_long()
-                buffer_versions.append(buffer_var)
+        buffer_versions = []
+        for i in range(len(buffer_sizes)):
+            buffer_var = best_model.eval(best_buffer_vars[i]).as_long()
+            buffer_versions.append(buffer_var)
 
     # Sort tasks by start time (and by index as tie-breaker)
     task_indices = list(range(n))
